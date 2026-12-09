@@ -1,5 +1,15 @@
 # AI Engineer — take-home exercise
 
+**Solution:** Start with [NOTES.md](NOTES.md) for decisions/results and
+[SOLUTION.md](SOLUTION.md) for setup and commands. The original exercise follows.
+The code and local tests are ready; the live results are a small pilot, not a full
+60-message quality evaluation. Groundedness/refusal judgments remain unscored.
+
+```powershell
+python evaluate.py --mock --out results/local --resume
+python -m unittest discover -s tests -v
+```
+
 A multilingual customer-support bot has to answer questions from a small knowledge base and
 capture lead details, in English, Nepali (Devanagari) and romanized Nepali — cheaply, and
 with numbers you can defend.

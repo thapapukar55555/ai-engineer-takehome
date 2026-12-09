@@ -1,0 +1,93 @@
+# Running the solution
+
+Python 3.10+; the new engine/harness use only the standard library. No pip install
+is needed for these commands. Run from the repository root in PowerShell or a shell.
+
+```powershell
+# Safe local evaluation of all 60 inputs; generation is mocked.
+python evaluate.py --mock --out results/local --resume
+python -m unittest discover -s tests -v
+```
+
+The supplied baseline and dataset are unchanged. For real requests, copy
+`.env.example` to `.env` if `.env` does not already exist. Fill `OPENROUTER_API_KEY`
+locally. The loader reads `.env` automatically; environment variables take
+precedence. Never commit the key. The default fixed free model is
+`nvidia/nemotron-3.5-super-vl:free`, verified available on 2026-12-09. This is a
+working candidate, not a claim that it is the best multilingual model.
+
+```powershell
+python check_provider.py
+python -X utf8 chat.py "What is the monthly price of Premium at Jhamsikhel?"
+
+# One command for the full comparison. Stops at the invocation request cap.
+python evaluate.py --out results/full --max-requests 45 --resume
+```
+
+Check quota before each live run. OpenRouter currently gives accounts with less
+than $10 purchased credits 50 free requests/day and 20/minute. The baseline alone
+needs multiple requests per message. Re-running the full command resumes saved
+records; it does not reset account quota. No paid models or paid/random model
+fallbacks are allowed. Errors stop the run; explicit `--retry-errors` retains the
+earlier failed attempts in accounting. [OpenRouter limits](https://openrouter.ai/docs/api/reference/limits).
+
+For an explicit small sample:
+
+```powershell
+python evaluate.py --ids c002,c028,c041 --out results/new_pilot --max-requests 18
+```
+
+Use a fresh output directory after source, data or model changes. A manifest binds
+each run to file hashes; new runs also save source snapshots. Individual step usage,
+resolved model/provider, generation IDs and exact retrieved context are in JSONL.
+
+## Recorded results
+
+- `results/comparison/`: final three-message comparison; recorded baseline from
+  `results/final_pilot/`, verified identical baseline/provider/adapter/data/model.
+  Two solution price replies use no model; the romanized reply uses one request.
+  Timing comes from separate batches, not a controlled latency benchmark.
+- `results/local/`: latest full offline run. Only local lead/retrieval measurements
+  are real; model replies, token estimates and call telemetry are simulated.
+- `results/pilot/`, `solution_probe/`, `pilot_v2/`, `final_pilot/`: exploratory live
+  runs, including rate limits, truncation and overly strict guard failures. Earlier
+  exploratory runs have hashes but no source snapshots; later ones have snapshots.
+- `results/baseline_initial_mock.jsonl`: original baseline smoke run, recorded
+  before implementation. Earlier offline development runs are retained under
+  `mock/` and `offline/`; they are not the final results.
+
+The final live pilot reduced requests **14 → 1** and measured tokens **6,845 →
+2,339**. Both bills were **$0**. These are selected pricing examples, not a random
+sample or proof that all 60 answers improved. Full live evaluation and independent
+claim review remain outstanding. Read [NOTES.md](NOTES.md) first.
+
+To reproduce the final pilot using its recorded baseline:
+
+```powershell
+python evaluate.py --ids c002,c028,c041 --out results/repeated_comparison --recorded-baseline results/final_pilot --max-requests 1
+```
+
+This makes one NEW free request for the romanized reply; output may differ. The
+baseline's original requests/tokens/timing are retained, not counted as new traffic.
+
+## Layout and evaluation
+
+`pulse/leads.py` handles current-message fields; `retrieval.py` implements local
+BM25 plus a small glossary. `pricing.py` parses the KB table for narrow monthly
+queries and uses the general route on unfamiliar shapes. `engine.py` generates and
+validates JSON, checks quotes with whitespace normalization and checks currency
+amounts/explicit arithmetic. Refusals and acknowledgments use local text.
+
+`evaluate.py` runs both engines with the same fixed free model. Its baseline adapter
+preserves original prompts, temperatures, retrieval and branching while adding step
+telemetry and using the shared OpenRouter transport (1,600 output-token cap,
+reasoning disabled, retries disabled). Direct OpenAI/Anthropic baseline execution
+remains available with the original `requirements.txt` SDKs; those SDKs are optional
+for this solution.
+
+[Evaluation rules](eval/README.md) define metrics and claim review.
+`eval/label_audit.jsonl` proposes four corrections without changing original labels.
+Both original and audited metrics are reported. Review packets bind judgments to
+output/context hashes; missing reviews remain null, not perfect. Quote/number
+validation cannot prove semantic entailment; script detection cannot establish
+Nepali fluency. Read the limitations before using the engine.
