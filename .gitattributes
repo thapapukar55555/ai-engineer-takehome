@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.png binary
+# Run manifests are byte-hashed by provenance records; preserve their exact bytes.
+results/**/manifest.json -text whitespace=cr-at-eol

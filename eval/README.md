@@ -56,7 +56,8 @@ they must not be labelled independent human review. Have a Nepali-speaking perso
 review fluency and disagreements before treating the scores as validated.
 
 Run `python evaluate.py --out <run> --resume --report-only` (add the same `--ids`
-or `--limit` and `--mock` as the original run) to incorporate reviews. The tests
+or `--limit`, `--engine`, `--recorded-baseline` and `--mock` as the original run)
+to incorporate reviews. The tests
 include deliberately wrong prices, missing quotes and stale review hashes. These
 validate accounting/guard behavior, not semantic entailment or Nepali fluency.
 

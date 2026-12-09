@@ -1,0 +1,50 @@
+{
+  "created_at_utc": "2026-12-09T14:52:07.335981+00:00",
+  "configuration": {
+    "mode": "live",
+    "ids": [
+      "c002",
+      "c028",
+      "c041",
+      "c060"
+    ],
+    "engine": "solution",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "files": {
+      "baseline.py": "92d44a2d2d7088ab97725937527632d984f5c1a5623350a3cf632c3795c90e82",
+      "evaluate.py": "3dc2f2925499217d46d8b35438b4aca74df6a3e4ab9f478b09b9fcd61f497f68",
+      "pulse/__init__.py": "80eb8c667b815c04a4b586f364f775bf5075300ab5ed95e36118436727552f37",
+      "pulse/engine.py": "efc2de5c2b9983996b2218accf7ab9ff5fc09aa934c31a3ad687279ac2eb888e",
+      "pulse/leads.py": "0869b202e6b1b53cc09ade93aec1ba2d5b1644bd9e8fe7cd040f5c0c6bc91831",
+      "pulse/provider.py": "50067bbca59c56cdd60f5c2ec642255bbc3324921cf8c41e949c8ab7680fe924",
+      "pulse/retrieval.py": "6323328d24fc9afb662d33f89d71f45e6e543dadb4ffd4078b4ca658d4a910a3",
+      "conversations.jsonl": "86f71ab234a3cc880e0b300a2533d59ac0eec41b76812aa9f49e8f29abb824f9",
+      "business_profile.json": "3d459fc750d0372ec06104f9212d21efd4f2cb2c123458bf3a871a6e43842a4a",
+      "kb/01-about.md": "34055556c76ccbd49602fb4026b7d89abaa025f9fb2091724a5d397fbd814078",
+      "kb/02-locations.md": "81bef866752414cb0a59121af536ed73b82e383c3dc30c0e8c44aa6226878076",
+      "kb/03-opening-hours.md": "83feda9c1c609d38a6d07d24eb5ac24a402169ac992b6e24e49c234b5faf4a52",
+      "kb/04-membership-pricing.md": "6b106d28140c0c3dbbfd87449a3a999b5be1be7abb513f657c034e1c540632f3",
+      "kb/05-mulya-suchi-ne.md": "2f9d459c686d800da794844133934f64a3174e633de7ca645e42c7baf641aa06",
+      "kb/06-samaya-ne.md": "3dcbbe5c259f2abc7b12c94b4f38a69915ae0ae5d0b71f0f5a3c884fd65c59ea",
+      "kb/07-free-trial.md": "f0204444f672d01829a8a864c690d356999c5cd9ae1906ee4a6dbecfa965dd5c",
+      "kb/08-nishulka-parikshan-ne.md": "a03eac2bfbc57b3e5bd80dce42be0534b80438010b5554e269e9051b74d24362",
+      "kb/09-group-classes.md": "673293cc1a69ec3693641ef476fb4a4e2559f20cdf6a854207ac08652a1344ed",
+      "kb/10-class-schedule.md": "3276627e4a5bb34bb921da86d366a04746eefc369a55667270f11bb9a1129688",
+      "kb/11-personal-training.md": "09f2b57dbf69443a080a1a33a72d9447a58220e55cb7d3f416135857b7f83b4a",
+      "kb/12-vyaktigat-prashikshan-ne.md": "62e552a4b76941f1a3bd4ff709e5aacb661cdaab4c09e826b4bda0d03d136964",
+      "kb/13-payment-methods.md": "c63e0bd7e9acde51be4be186da3d92ec3d1014363e59b345913da8cd604bb530",
+      "kb/14-bhuktani-ne.md": "aa619947412193956ac5487c9f14a69f88cd2f4705186f9a6f3b66d29c0b90ee",
+      "kb/15-freeze-policy.md": "ee6a5e6345bf90256788ad8202958eab53b60d68c7fe18db5d3509817108dd05",
+      "kb/16-cancellation-refund.md": "7a375f876d97e31a591eb5be42808290aca0d489e8935f7309253c0a55afa055",
+      "kb/17-rad-ra-firta-ne.md": "2e105afc35ecb069f019faae0227f0265e5044d6789948c7afe9c1fd899f62c6",
+      "kb/18-membership-transfer.md": "33edf9e7d8310f3404d55c77c6ea71256cc064f2c07568637b8b1954bc5133ed",
+      "kb/19-amenities.md": "5877a54f701f37f86b58f07a439f67cde6a2701034ae34bf96ec1d79ec2abc6c",
+      "kb/20-parking.md": "1948cb602b60435350e67d45d7e9f7228f83aece4bf39955091f482fd2cc162e",
+      "kb/21-age-health-policy.md": "5952a1a597907a36f158d5290042802a29645ba4361ea3e547f6b41cdf2fcb89",
+      "kb/22-women-only-hours.md": "934a2a4ef4f59953afb2ada12afdee4bf1f91d317b487c46596f3402beb7ad72",
+      "kb/23-mahila-samaya-ne.md": "e06c1c504ddb8f0486a31252cc112e4a28b3a9f65369fa2dc3c8ede6a31a3c84",
+      "kb/24-referral-corporate.md": "d8b5bb26a8723bcf9ef5393ac9422ddc9a76275c413f8d8ac6e6f908069e7362",
+      "kb/25-contact.md": "60b5485c275965046633cc3545f0bbef8b76f610480cdc79d7ed50de5fdc7c13"
+    }
+  }
+}
