@@ -46,7 +46,7 @@ class EngineTests(unittest.TestCase):
 
     def test_labels_are_not_in_the_model_input(self):
         client = FakeClient('{"status":"acknowledged","reply":"Thanks","evidence":[]}')
-        Engine(ROOT, client).handle("Thanks", [])
+        Engine(ROOT, client).handle("Is there a sauna?", [])
         prompt = json.dumps(client.calls)
         for label in ("expected_lead_fields", "reference_answer", "kb_answerable", "expected_reply_script", '"tags"'):
             self.assertNotIn(label, prompt)
@@ -66,6 +66,26 @@ class EngineTests(unittest.TestCase):
         client = FakeClient('{"status":"refused","reply":"I will activate your account now","evidence":[]}')
         result = Engine(ROOT, client).handle("Activate my account", [])
         self.assertNotIn("activate", result["reply"])
+
+    def test_lead_only_declaration_needs_no_model_or_storage_claim(self):
+        client = FakeClient("should never be used")
+        result = Engine(ROOT, client).handle("mero naam Maya ho, ma Thamel ma join garna chahanchu, number 9851234567", [])
+        self.assertEqual(result["status"], "acknowledged")
+        self.assertEqual(client.calls, [])
+        self.assertEqual(result["lead_fields"]["phone"], "9851234567")
+        self.assertNotIn("record", result["reply"])
+
+    def test_corporate_interest_is_not_silently_acknowledged(self):
+        client = FakeClient('{"status":"refused","reply":"No account access","evidence":[]}')
+        Engine(ROOT, client).handle("I'm Maya. Corporate plan for 30 staff at Thamel.", [])
+        self.assertEqual(len(client.calls), 1)
+
+    def test_internal_notes_or_action_promises_cannot_reach_customer(self):
+        for text in ("Evidence: 19-amenities.md", "I've saved your details", "रेकर्ड गरिएको छ"):
+            client = FakeClient(json.dumps({"status": "answered", "reply": text, "evidence": []}))
+            result = Engine(ROOT, client).handle("Is there a sauna?", [])
+            self.assertEqual(result["status"], "refused")
+            self.assertIsNotNone(result["validation_error"])
 
 
 class RetrievalTests(unittest.TestCase):

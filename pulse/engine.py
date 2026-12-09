@@ -1,4 +1,4 @@
-"""One generation request per message, with deterministic extraction and validation."""
+"""At most one generation request per message, with local extraction and validation."""
 from __future__ import annotations
 
 import json
@@ -7,9 +7,9 @@ import re
 import time
 from decimal import Decimal
 
-from .leads import ascii_digits, extract_leads, language_mode
+from .leads import ascii_digits, extract_leads, language_mode, words
 from .provider import Client
-from .retrieval import Retriever
+from .retrieval import Retriever, tokens
 from .pricing import monthly_price
 
 SCHEMA = {
@@ -76,6 +76,28 @@ def compact(text: str) -> str:
     return " ".join(text.split())
 
 
+def acknowledgment(mode: str) -> str:
+    return {"ne_deva": "जानकारी दिनुभएकोमा धन्यवाद।", "ne_latin": "Jankari dinubhako ma dhanyabad."}.get(mode, "Thanks for your message.")
+
+
+def lead_only(message: str, fields: dict) -> bool:
+    if not any(fields.values()) and not (set(words(message)) & {"thanks", "धन्यवाद", "dhanyabad"}):
+        return False
+    question_words = {"what", "which", "when", "where", "why", "how", "can", "could", "do", "does", "is", "are",
+                      "kati", "kaha", "kahile", "kasari", "kun", "किन", "कति", "कहाँ", "कहिले", "कसरी", "कुन", "के"}
+    # 'My name IS ...' is a declaration, not an English question.
+    question_words -= {"is", "are"}
+    if "?" in message or set(words(message)) & question_words:
+        return False
+    if re.match(r"\s*(?:is|are|am|will|would|should)\b", message, re.I):
+        return False
+    # An implicit policy request (e.g. a corporate plan for 30 staff) still needs an answer.
+    topics = {"price", "monthly", "premium", "plus", "basic", "hours", "trial", "class", "sauna", "physiotherapy",
+              "parking", "pool", "payment", "instalments", "refund", "cancel", "freeze", "transfer", "discount",
+              "student", "corporate", "women", "personal", "training", "health", "pregnant", "age", "online"}
+    return not bool(set(tokens(message)) & topics)
+
+
 def unsupported_amount(reply: str, evidence: list[dict]) -> bool:
     """A narrow numeric guard, NOT an entailment judge. Only checks currency amounts."""
     number = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
@@ -102,6 +124,12 @@ class Engine:
         started = time.perf_counter()
         mode = language_mode(message)
         fields = extract_leads(message, self.profile)
+        if lead_only(message, fields):
+            return {"status": "acknowledged", "reply": acknowledgment(mode), "evidence": [],
+                    "route": "lead_acknowledgment", "lead_fields": fields, "language_mode": mode,
+                    "retrieved": [], "context": [], "validation_error": None, "rejected_response": None,
+                    "local_processing_s": round(time.perf_counter() - started, 6),
+                    "latency_s": round(time.perf_counter() - started, 6)}
         # History only helps resolve follow-up questions; it is never a lead source.
         recent = [{"role": m.get("role"), "text": str(m.get("text", ""))[:1200]} for m in history[-4:]]
         query = message
@@ -132,6 +160,10 @@ class Engine:
                 raise ValueError("invalid status")
             if not isinstance(result["reply"], str) or not result["reply"].strip() or len(result["reply"]) > 2000:
                 raise ValueError("invalid reply")
+            if re.search(r"\bEvidence\s*:|\b[\w-]+\.md\b|\"doc_id\"", result["reply"], re.I):
+                raise ValueError("internal evidence notes in customer reply")
+            if re.search(r"(?:I(?:'ve| have)|we(?:'ve| have))\s+(?:recorded|saved|booked|activated)|रेकर्ड गरिएको छ|नोट गरेँ", result["reply"], re.I):
+                raise ValueError("unsupported action confirmation")
             if not isinstance(result["evidence"], list):
                 raise ValueError("invalid evidence")
             docs = {d.id: d.text for d in context}
@@ -155,7 +187,7 @@ class Engine:
             # Deterministic refusals prevent invented activation/booking promises.
             result["reply"] = fallback(mode)
         elif result["status"] == "acknowledged":
-            result["reply"] = {"ne_deva": "जानकारी दिनुभएकोमा धन्यवाद।", "ne_latin": "Jankari dinubhako ma dhanyabad."}.get(mode, "Thanks for your message.")
+            result["reply"] = acknowledgment(mode)
         return {**result, "lead_fields": fields, "language_mode": mode,
                 "retrieved": [d.id for d in context],
                 "context": [{"doc_id": d.id, "text": d.text} for d in context],

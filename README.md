@@ -6,7 +6,7 @@ The code and local tests are ready; the live results are a small pilot, not a fu
 60-message quality evaluation. Groundedness/refusal judgments remain unscored.
 
 ```powershell
-python evaluate.py --mock --out results/local --resume
+python evaluate.py --mock --out results/local_v2 --resume
 python -m unittest discover -s tests -v
 ```
 

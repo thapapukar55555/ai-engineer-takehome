@@ -28,7 +28,9 @@ new total. Complex questions and unfamiliar table shapes use the general route.
 Other replies use one schema-constrained request. Quotes are checked ignoring only
 whitespace changes; currency checks reject unseen amounts and invalid explicit
 addition. These filters cannot prove entailment. Refusals/acknowledgments are
-rendered locally to prevent invented activation or booking promises.
+rendered locally to prevent invented activation or booking promises. A later live
+lead-only check still claimed recording; lead-only declarations now bypass the
+model, and reply guards reject internal evidence notes and action confirmations.
 
 ## Measured comparison and limits
 
@@ -53,7 +55,8 @@ a controlled benchmark. The examples are not random. Earlier live experiments,
 rate limits, truncation and guard failures are retained.
 
 The key's free allowance is 50 requests/day. A full 60-message live baseline
-comparison cannot fit that allowance. Full live evaluation, all-claim review and
+comparison cannot fit that allowance. Free-only continuation across days was
+selected; `resume_free.py` checks quota and resumes `results/full/`. Full live evaluation, all-claim review and
 a trustworthy refusal-rate estimate remain outstanding. The harness generates
 review packets and coverage counts; missing judgments remain unscored. No
 unvalidated automatic LLM judge score is reported. The rubric checks each claim

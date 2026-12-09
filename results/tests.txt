@@ -2,8 +2,11 @@ test_changed_sample_cannot_mix_runs (test_cli.HarnessIntegrationTests.test_chang
 test_resume_and_report_only_do_not_repeat_requests (test_cli.HarnessIntegrationTests.test_resume_and_report_only_do_not_repeat_requests) ... ok
 test_reuses_recorded_baseline_with_provenance (test_cli.HarnessIntegrationTests.test_reuses_recorded_baseline_with_provenance) ... ok
 test_bot_history_cannot_become_lead (test_engine.EngineTests.test_bot_history_cannot_become_lead) ... ok
+test_corporate_interest_is_not_silently_acknowledged (test_engine.EngineTests.test_corporate_interest_is_not_silently_acknowledged) ... ok
+test_internal_notes_or_action_promises_cannot_reach_customer (test_engine.EngineTests.test_internal_notes_or_action_promises_cannot_reach_customer) ... ok
 test_invalid_json_and_fabricated_evidence_refuse_without_retry (test_engine.EngineTests.test_invalid_json_and_fabricated_evidence_refuse_without_retry) ... ok
 test_labels_are_not_in_the_model_input (test_engine.EngineTests.test_labels_are_not_in_the_model_input) ... ok
+test_lead_only_declaration_needs_no_model_or_storage_claim (test_engine.EngineTests.test_lead_only_declaration_needs_no_model_or_storage_claim) ... ok
 test_one_call_and_exact_evidence (test_engine.EngineTests.test_one_call_and_exact_evidence) ... ok
 test_refusal_cannot_promise_account_activation (test_engine.EngineTests.test_refusal_cannot_promise_account_activation) ... ok
 test_table_padding_and_line_wrapping_are_not_false_evidence_failures (test_engine.EngineTests.test_table_padding_and_line_wrapping_are_not_false_evidence_failures) ... ok
@@ -35,8 +38,10 @@ test_429_has_one_attempt_and_no_secret (test_provider.ProviderTests.test_429_has
 test_dotenv_does_not_evaluate_code_or_override_environment (test_provider.ProviderTests.test_dotenv_does_not_evaluate_code_or_override_environment) ... ok
 test_paid_and_random_routes_are_rejected (test_provider.ProviderTests.test_paid_and_random_routes_are_rejected) ... ok
 test_truncated_response_keeps_billed_usage (test_provider.ProviderTests.test_truncated_response_keeps_billed_usage) ... ok
+test_missing_or_invalid_quota_fails_closed (test_resume_free.FreeQuotaTests.test_missing_or_invalid_quota_fails_closed) ... ok
+test_reads_only_reported_free_request_allowance (test_resume_free.FreeQuotaTests.test_reads_only_reported_free_request_allowance) ... ok
 
 ----------------------------------------------------------------------
-Ran 37 tests in 0.954s
+Ran 42 tests in 0.847s
 
 OK

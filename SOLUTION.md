@@ -5,7 +5,7 @@ is needed for these commands. Run from the repository root in PowerShell or a sh
 
 ```powershell
 # Safe local evaluation of all 60 inputs; generation is mocked.
-python evaluate.py --mock --out results/local --resume
+python evaluate.py --mock --out results/local_v2 --resume
 python -m unittest discover -s tests -v
 ```
 
@@ -23,6 +23,14 @@ python -X utf8 chat.py "What is the monthly price of Premium at Jhamsikhel?"
 # One command for the full comparison. Stops at the invocation request cap.
 python evaluate.py --out results/full --max-requests 45 --resume
 ```
+
+For daily free-only continuation, use `python resume_free.py`. It checks the key's
+reported free allowance first, reserves two requests, caps each invocation at 45,
+and stops without inference when fewer than five requests can be reserved.
+It resumes `results/full/` and reuses three verified recorded baseline outputs.
+`python resume_free.py --prepare` initializes the run locally without an API call.
+The user selected free-only runs across days; the full comparison will likely
+take about a week and can exceed the employer's two-day deadline.
 
 Check quota before each live run. OpenRouter currently gives accounts with less
 than $10 purchased credits 50 free requests/day and 20/minute. The baseline alone
@@ -47,14 +55,18 @@ resolved model/provider, generation IDs and exact retrieved context are in JSONL
   `results/final_pilot/`, verified identical baseline/provider/adapter/data/model.
   Two solution price replies use no model; the romanized reply uses one request.
   Timing comes from separate batches, not a controlled latency benchmark.
-- `results/local/`: latest full offline run. Only local lead/retrieval measurements
+- `results/local_v2/`: latest full offline run. Only local lead/retrieval measurements
   are real; model replies, token estimates and call telemetry are simulated.
 - `results/pilot/`, `solution_probe/`, `pilot_v2/`, `final_pilot/`: exploratory live
   runs, including rate limits, truncation and overly strict guard failures. Earlier
   exploratory runs have hashes but no source snapshots; later ones have snapshots.
 - `results/baseline_initial_mock.jsonl`: original baseline smoke run, recorded
   before implementation. Earlier offline development runs are retained under
-  `mock/` and `offline/`; they are not the final results.
+  `mock/`, `offline/` and `local/`; they are not the current offline results.
+- `results/lead_refusal_pilot/`: two additional live checks. Lead extraction passed,
+  but the lead-only reply falsely claimed recording and exposed evidence notes.
+  The subsequent local acknowledgment route and reply-format guards address that
+  observed failure. These fixes are tested locally, not presented as new live scores.
 
 The final live pilot reduced requests **14 → 1** and measured tokens **6,845 →
 2,339**. Both bills were **$0**. These are selected pricing examples, not a random
