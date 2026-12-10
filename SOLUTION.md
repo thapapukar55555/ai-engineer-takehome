@@ -1,11 +1,45 @@
 # Running the solution
 
+## Current Groq integration
+
+The Groq key has been verified through its read-only model catalog. The fixed
+candidate is `openai/gpt-oss-120b`, which supports strict JSON schema. Both engines
+use the same model in a NEW run; no OpenRouter outputs are mixed into Groq results.
+The exact proposed prompts are in `results/groq_payload_preview.jsonl`, described
+in [GROQ_DATA_PREVIEW.md](GROQ_DATA_PREVIEW.md). The user explicitly approved that
+data transfer on December 10, 2026; the pilot succeeded and the full run is started.
+
+Local commands that do not send assignment data to a provider:
+
+```powershell
+python evaluate.py --provider groq --mock --out results/local_groq_final --resume
+python -m unittest discover -s tests -v
+```
+
+The approved live command is `python evaluate.py
+--provider groq --out results/groq_full --max-requests 400 --resume`. Requests stop
+on provider/quota errors, saved records can be resumed, and Groq rate-limit
+headers guide token pacing. Output is capped at 2,048 completion tokens for both
+engines. GPT-OSS uses low reasoning effort; reasoning text is not displayed.
+Reported completion-token usage still includes reasoning when the provider does.
+
+Use a Groq Free Plan account. This program neither enables billing nor purchases
+credits. The documented free-plan models are explicitly allowed; no automatic
+model/provider fallback is configured. Groq's completion response may not expose
+billed cost: that stays **unknown**, rather than being reported as measured $0.
+
+## Previous OpenRouter workflow (archived)
+
+The commands below describe the previous provider workflow. Its completed records
+remain in `results/full/`; that daily automation has been deleted. Because source
+hashes are frozen, current source must not be mixed into that historical run.
+
 Python 3.10+; the new engine/harness use only the standard library. No pip install
 is needed for these commands. Run from the repository root in PowerShell or a shell.
 
 ```powershell
 # Safe local evaluation of all 60 inputs; generation is mocked.
-python evaluate.py --mock --out results/local_v2 --resume
+python evaluate.py --provider groq --mock --out results/local_groq_final --resume
 python -m unittest discover -s tests -v
 ```
 

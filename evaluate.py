@@ -11,6 +11,7 @@ import ast
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import statistics
@@ -248,7 +249,7 @@ def build_report(directory: Path, records: list[dict], mock: bool) -> dict:
 def recorded_baseline(directory: Path, records: list[dict], manifest: dict) -> tuple[list[dict], dict]:
     """Reuse measured outputs, not simulated calls; verify data and baseline code."""
     prior = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))["configuration"]
-    if prior["mode"] != manifest["mode"] or prior["model"] != manifest["model"]:
+    if prior["mode"] != manifest["mode"] or prior["model"] != manifest["model"] or prior.get("provider", "openrouter") != manifest.get("provider", "openrouter"):
         raise ValueError("Recorded baseline mode/model does not match")
     for key, value in manifest["files"].items():
         if key in {"baseline.py", "pulse/provider.py", "conversations.jsonl", "business_profile.json"} or key.startswith("kb/"):
@@ -272,6 +273,7 @@ def recorded_baseline(directory: Path, records: list[dict], manifest: dict) -> t
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mock", action="store_true")
+    parser.add_argument("--provider", choices=("openrouter", "groq"), default="openrouter")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--ids", help="Explicit comma-separated pilot IDs, never silently sampled")
     parser.add_argument("--out", type=Path)
@@ -293,12 +295,13 @@ def main(argv=None) -> int:
         parser.error("--limit must be nonnegative and --max-requests positive")
     if args.limit:
         records = records[:args.limit]
-    directory = (args.out or ROOT / "results" / ("mock" if args.mock else "full")).resolve()
+    directory = (args.out or ROOT / "results" / ("mock" if args.mock else "groq_full" if args.provider == "groq" else "full")).resolve()
     directory.mkdir(parents=True, exist_ok=True)
     source_paths = [ROOT / "baseline.py", ROOT / "evaluate.py", *sorted((ROOT / "pulse").glob("*.py"))]
     data_paths = [ROOT / "conversations.jsonl", ROOT / "business_profile.json", *sorted((ROOT / "kb").glob("*.md"))]
     manifest = {"mode": "mock" if args.mock else "live", "ids": [r["id"] for r in records], "engine": args.engine,
-                "model": "mock" if args.mock else __import__("os").environ.get("OPENROUTER_MODEL", "nvidia/nemotron-3.5-super-vl:free"),
+                "provider": args.provider,
+                "model": "mock" if args.mock else os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b") if args.provider == "groq" else os.environ.get("OPENROUTER_MODEL", "nvidia/nemotron-3.5-super-vl:free"),
                 "files": {str(p.relative_to(ROOT)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths + data_paths}}
     reused = []
     if args.recorded_baseline:
@@ -332,7 +335,7 @@ def main(argv=None) -> int:
         print(f"Updated {directory / 'summary.json'}")
         return 0
     try:
-        client = Client(mock=args.mock)
+        client = Client(mock=args.mock, provider=args.provider)
     except ValueError as exc:
         parser.error(str(exc))
     startup = time.perf_counter()

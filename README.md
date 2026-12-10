@@ -6,9 +6,13 @@ The code and local tests are ready; the live results are a small pilot, not a fu
 60-message quality evaluation. Groundedness/refusal judgments remain unscored.
 
 ```powershell
-python evaluate.py --mock --out results/local_v2 --resume
+python evaluate.py --provider groq --mock --out results/local_groq_final --resume
 python -m unittest discover -s tests -v
 ```
+
+Groq support is now available with `--provider groq`. Its model/data transfer is
+prepared for review in [GROQ_DATA_PREVIEW.md](GROQ_DATA_PREVIEW.md). The earlier
+OpenRouter run remains archived separately; its daily schedule was stopped.
 
 A multilingual customer-support bot has to answer questions from a small knowledge base and
 capture lead details, in English, Nepali (Devanagari) and romanized Nepali — cheaply, and

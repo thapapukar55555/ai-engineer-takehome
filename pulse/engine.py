@@ -7,7 +7,7 @@ import re
 import time
 from decimal import Decimal
 
-from .leads import ascii_digits, extract_leads, language_mode, words
+from .leads import BRANCHES, ascii_digits, extract_leads, language_mode, words
 from .provider import Client
 from .retrieval import Retriever, tokens
 from .pricing import monthly_price
@@ -46,6 +46,10 @@ Return JSON matching the schema. status:
 Reply in the customer's language mode: English, Nepali in Devanagari, romanized
 Nepali in LATIN letters, or mixed (either script). Follow the supplied mode.
 Aim for 2-4 short sentences, at most 100 words; keep essential conditions.
+Preserve policy exceptions whenever stating a rule: if a service is separately
+charged EXCEPT on a plan, include that exception. If access is restricted to a
+plan, mention the restriction. Do not turn conditional policies into blanket rules.
+Use the supplied branch_spellings for Nepali branch names; copy them exactly.
 Answer the actual question first. Ask at most ONE missing lead field only when
 it is useful for the expressed booking/joining interest. Don't ask on a simple FAQ.
 Never ask for card details. Lead fields are already extracted by code; don't change them.
@@ -145,6 +149,7 @@ class Engine:
                     "local_processing_s": round(time.perf_counter() - started, 6),
                     "latency_s": round(time.perf_counter() - started, 6)}
         payload = {"business_name": self.profile["business_name"], "language_mode": mode,
+                   "branch_spellings": {name: next(a for a in aliases if any("\u0900" <= c <= "\u097f" for c in a)) for name, aliases in BRANCHES.items()},
                    "lead_fields": fields, "recent_history": recent, "message": message,
                    "knowledge_base": [{"doc_id": d.id, "text": d.text} for d in context]}
         raw = self.client.complete([{"role": "system", "content": SYSTEM},
