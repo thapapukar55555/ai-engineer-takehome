@@ -1,0 +1,2 @@
+{"purpose": "single quota diagnosis after recorded HTTP 429", "model": "openai/gpt-oss-120b", "input_tokens": 75, "output_tokens": 24, "cost_usd": null, "latency_s": 0.55754}
+{"purpose": "determine full-size request quota failure", "model": "openai/gpt-oss-120b", "input_tokens": 75, "output_tokens": 24, "cost_usd": null, "latency_s": 0.577667}

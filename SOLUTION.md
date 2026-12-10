@@ -16,8 +16,8 @@ python evaluate.py --provider groq --mock --out results/local_groq_final --resum
 python -m unittest discover -s tests -v
 ```
 
-The approved live command is `python evaluate.py
---provider groq --out results/groq_full --max-requests 400 --resume`. Requests stop
+The approved one-command live run is `python run_groq.py --retry-errors`. It runs
+the Groq comparison and writes a separately labelled cost estimate. Requests stop
 on provider/quota errors, saved records can be resumed, and Groq rate-limit
 headers guide token pacing. Output is capped at 2,048 completion tokens for both
 engines. GPT-OSS uses low reasoning effort; reasoning text is not displayed.

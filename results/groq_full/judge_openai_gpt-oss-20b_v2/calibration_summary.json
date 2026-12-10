@@ -1,0 +1,13 @@
+{
+  "reviewed": 20,
+  "total": 20,
+  "groundedness_correct": 20,
+  "groundedness_accuracy": 1.0,
+  "unsupported_claims_missed": 0,
+  "refusal_correct": 4,
+  "refusal_total": 4,
+  "language_correct": 18,
+  "language_total": 20,
+  "passed": false,
+  "threshold": "all cases completed; at most one groundedness/language error each; zero unsupported answers accepted; all refusal fixtures correct"
+}

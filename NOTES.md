@@ -1,5 +1,10 @@
 # Implementation notes
 
+Checkpoint, December 10: the approved Groq run has 52/60 successful message pairs.
+The remaining eight are saved for continuation after the free token allowance
+refills. The authoritative current results are in `results/groq_full/summary.json`.
+No unreported cost or unvalidated answer-quality score is assumed.
+
 ## Decisions and evidence
 
 Lead fields come from the current customer message only; bot history cannot become
@@ -34,34 +39,33 @@ model, and reply guards reject internal evidence notes and action confirmations.
 
 ## Measured comparison and limits
 
-`results/comparison/` contains three selected pricing examples: English c002,
-Devanagari c028 and romanized c041. The baseline was already measured in
-`results/final_pilot/`; the harness checks unchanged baseline code, provider,
-adapter, dataset and model before reusing it. Both use
-`nvidia/nemotron-3.5-super-vl:free`; there is no paid fallback.
+The current run uses Groq `openai/gpt-oss-120b` for both engines. Source/data/model
+hashes are frozen and old OpenRouter results remain separate. Successful records
+are reused on resume; failed requests remain counted, with unknown usage unknown.
 
-| Pilot metric | Baseline | Replacement |
+| Partial Groq checkpoint | Baseline | Replacement |
 |---|---:|---:|
-| Requests, total / message | 14 / 4.67 | 1 / 0.33 |
-| Actual input + output tokens | 6,845 | 2,339 |
-| Reported cost | $0 | $0 |
-| Mean / p95 latency | 15.22 / 19.01 s | 1.53 / 4.59 s |
-| Script heuristic | 2/3 | 3/3 |
+| Successful outputs | 52 | 52 |
+| Current failed turn | c053 | none |
+| Requests including failed attempts | 239 | 46 |
+| Known input + output tokens | 127,783 | 85,491 |
+| Requests missing token usage | 4 | 0 |
 
-The local price route removes two calls in this sample. Request reduction is
-92.9%; token reduction is 65.8%. Both bills are zero: strict dollar-cost improvement
-is not established. Timing includes pacing and comes from different batches, not
-a controlled benchmark. The examples are not random. Earlier live experiments,
-rate limits, truncation and guard failures are retained.
+These are checkpoint totals, not a completed 60-message comparison. Baseline
+totals include the unfinished turn, so no final percentage improvement is claimed.
+Groq does not expose billed cost in these responses. `production_cost_estimate.json`
+separately applies published paid-tier token prices and a cache range; that is not
+the actual free-account bill. Latency includes free-tier pacing; HTTP step latency
+is separate. Earlier experiments and failures are retained.
 
-The key's free allowance is 50 requests/day. A full 60-message live baseline
-comparison cannot fit that allowance. Free-only continuation across days was
-selected; `resume_free.py` checks quota and resumes `results/full/`. Full live evaluation, all-claim review and
-a trustworthy refusal-rate estimate remain outstanding. The harness generates
-review packets and coverage counts; missing judgments remain unscored. No
-unvalidated automatic LLM judge score is reported. The rubric checks each claim
-against exact retrieved context. Completeness is separate so blanket refusal
-cannot obtain a misleading quality score.
+The Groq account reports 1,000 requests/day but also limits tokens to 200,000/day;
+the latter paused the run. Resume with `python run_groq.py --retry-errors`.
+A separate model judge was tested before use: factual support 20/20, refusal 4/4,
+language 18/20. It failed the predeclared language gate (at least 19/20), so no
+main-run judge scores were imported. Calibration and provider-format failures
+are recorded separately. Independent claim review remains outstanding; packets
+bind reviews to reply/context hashes. Missing judgments stay unscored. Completeness
+is separate so blanket refusal cannot obtain a misleading quality score.
 
 ## Data audit and remaining work
 

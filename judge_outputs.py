@@ -6,6 +6,7 @@ before any run reviews are imported into the main evaluation report.
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -24,9 +25,11 @@ Do not treat a valid citation as proof of its associated claim. Check arithmetic
 Unsupported promises to book, save, forward details, activate, refund or call are
 false: the engine has no action tools or account access. A statement that the bot
 cannot access an account is a capability boundary, not a KB factual claim.
-For supported claims copy a short exact supporting quote into evidence (whitespace
-may be normalized). For unsupported claims evidence can be empty. Do not invent
-or silently omit incorrect claims. If there are no factual claims, return [].
+For supported claims cite evidence as strings in the form "doc_id:line_number".
+Cite table headers as well as rows when units depend on them. The local
+reviewer will copy those exact lines; do not compose or paraphrase evidence.
+For unsupported claims evidence can be empty. Do not invent or silently omit
+incorrect claims. If there are no factual claims, return [].
 answer_complete: true/false only for kb_answerable=true; otherwise null. It must
 answer the actual question, including essential restrictions. A refusal or vague
 acknowledgment does not answer a known policy question. The audited reference is
@@ -44,7 +47,8 @@ SCHEMA = {"type": "json_schema", "json_schema": {"name": "claim_review", "strict
     "type": "object", "additionalProperties": False,
     "properties": {
         "claims": {"type": "array", "items": {"type": "object", "additionalProperties": False,
-            "properties": {"claim": {"type": "string"}, "supported": {"type": "boolean"}, "evidence": {"type": "string"}},
+            "properties": {"claim": {"type": "string"}, "supported": {"type": "boolean"},
+                "evidence": {"type": "array", "items": {"type": "string"}}},
             "required": ["claim", "supported", "evidence"]}},
         "answer_complete": {"type": ["boolean", "null"]},
         "refusal_correct": {"type": ["boolean", "null"]},
@@ -58,17 +62,35 @@ def validate_review(raw: str, payload: dict) -> dict:
         raise ValueError("invalid review schema")
     if not isinstance(result["claims"], list) or not isinstance(result["language_match"], bool):
         raise ValueError("invalid review types")
-    for field, applies in (("answer_complete", payload["kb_answerable"] is True), ("refusal_correct", payload["kb_answerable"] is False)):
-        if applies and not isinstance(result[field], bool) or not applies and result[field] is not None:
-            raise ValueError("review verdict has wrong applicability")
-    context = [compact(c["text"]) for c in payload["context"]]
+    documents = {c["doc_id"]: c["text"].splitlines() for c in payload["context"]}
     for claim in result["claims"]:
         if not isinstance(claim, dict) or set(claim) != {"claim", "supported", "evidence"}:
             raise ValueError("invalid claim schema")
-        if not isinstance(claim["supported"], bool) or not isinstance(claim["claim"], str) or not isinstance(claim["evidence"], str):
+        if not isinstance(claim["supported"], bool) or not isinstance(claim["claim"], str) or not isinstance(claim["evidence"], list):
             raise ValueError("invalid claim types")
-        if claim["supported"] and (not claim["evidence"].strip() or not any(compact(claim["evidence"]) in c for c in context)):
-            raise ValueError("judge's supporting quote is absent")
+        copied = []
+        for reference in claim["evidence"]:
+            if not isinstance(reference, str) or ":" not in reference:
+                raise ValueError("invalid judge evidence reference")
+            doc_id, number_text = reference.rsplit(":", 1)
+            if doc_id not in documents or not number_text.isdecimal():
+                raise ValueError("invalid judge evidence reference")
+            lines, number = documents[doc_id], int(number_text)
+            if not 1 <= number <= len(lines):
+                raise ValueError("judge evidence line is absent")
+            copied.append(f"{doc_id}:{number}: {lines[number - 1]}")
+        if claim["supported"] and not copied:
+            raise ValueError("supported claim lacks evidence lines")
+        claim["evidence"] = "\n".join(copied)
+    # Unsupported additions invalidate a refusal regardless of a model's missing
+    # or contradictory refusal label. This only makes acceptance more conservative.
+    if payload["kb_answerable"] is False and any(not c["supported"] for c in result["claims"]):
+        result["refusal_correct"] = False
+    for field, applies in (("answer_complete", payload["kb_answerable"] is True), ("refusal_correct", payload["kb_answerable"] is False)):
+        if not applies:
+            result[field] = None
+        elif not isinstance(result[field], bool):
+            raise ValueError("applicable review verdict is missing")
     return result
 
 
@@ -101,11 +123,12 @@ def main(argv=None) -> int:
     parser.add_argument("--run", type=Path, default=ROOT / "results" / "groq_full")
     parser.add_argument("--max-requests", type=int, default=150)
     parser.add_argument("--calibration-only", action="store_true")
+    parser.add_argument("--replay-calibration", type=Path, help="Revalidate saved responses only when model, fixtures, prompt and schema are unchanged")
     args = parser.parse_args(argv)
     load_env(ROOT / ".env")
-    client = Client(provider="groq", model=os.environ.get("GROQ_JUDGE_MODEL", "qwen/qwen3.8-27b"))
+    client = Client(provider="groq", model=os.environ.get("GROQ_JUDGE_MODEL", "openai/gpt-oss-20b"))
     directory = args.run.resolve()
-    review_dir = directory / "judge"
+    review_dir = directory / ("judge_" + client.model.replace("/", "_").replace(".", "_") + "_v2")
     review_dir.mkdir(exist_ok=True)
     cases = read_jsonl(ROOT / "eval" / "judge_calibration.jsonl")
     fingerprint = digest({"source": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), "cases": cases, "model": client.model})
@@ -114,7 +137,7 @@ def main(argv=None) -> int:
         raise ValueError("Judge/calibration changed. Preserve the old judge directory and use a separate run.")
     if not manifest_path.exists():
         write_json(manifest_path, {"fingerprint": fingerprint, "model": client.model, "provider": "groq",
-                                  "limitation": "Different model family from generator, but finite synthetic calibration is not independent human validation."})
+                                  "limitation": "Different model size from generator; same-family bias and finite synthetic calibration remain limitations. This is not independent human validation."})
 
     def review(payload: dict, phase: str, identity: str) -> dict:
         if len(client.steps) >= args.max_requests:
@@ -122,13 +145,34 @@ def main(argv=None) -> int:
         before = len(client.steps)
         raw = None
         try:
-            raw = client.complete([{"role": "system", "content": SYSTEM}, {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}], "judge", response_format=SCHEMA)
+            numbered = {**payload, "context": [{"doc_id": c["doc_id"], "lines": [{"number": i, "text": text} for i, text in enumerate(c["text"].splitlines(), 1)]} for c in payload["context"]]}
+            raw = client.complete([{"role": "system", "content": SYSTEM}, {"role": "user", "content": json.dumps(numbered, ensure_ascii=False)}], "judge", response_format=SCHEMA)
             return validate_review(raw, payload)
         finally:
             append_jsonl(review_dir / "requests.jsonl", {"phase": phase, "id": identity, "raw_review": raw, "steps": client.records(before)})
 
     try:
         calibration_path = review_dir / "calibration_outputs.jsonl"
+        if args.replay_calibration and not calibration_path.exists():
+            previous = args.replay_calibration.resolve()
+            old_source = (previous / "source_judge.py").read_bytes()
+            old_manifest = json.loads((previous / "manifest.json").read_text(encoding="utf-8"))
+            if old_manifest["model"] != client.model or digest({"source": hashlib.sha256(old_source).hexdigest(), "cases": cases, "model": client.model}) != old_manifest["fingerprint"]:
+                raise ValueError("Replay source/model/fixtures do not match the prior fingerprint")
+            def prompts(source):
+                return {n.targets[0].id: ast.dump(n.value, include_attributes=False) for n in ast.parse(source).body
+                        if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id in {"SYSTEM", "SCHEMA"}}
+            if prompts(old_source.decode("utf-8")) != prompts(Path(__file__).read_text(encoding="utf-8")):
+                raise ValueError("Replay prompt/schema changed")
+            old_logs = read_jsonl(previous / "requests.jsonl")
+            latest = {r["id"]: r for r in old_logs if r.get("phase") == "calibration" and r.get("raw_review")}
+            for case in cases:
+                if case["id"] in latest:
+                    payload = {k: v for k, v in case.items() if not k.startswith("expected_") and k != "id"}
+                    result = validate_review(latest[case["id"]]["raw_review"], payload)
+                    append_jsonl(calibration_path, {"id": case["id"], "review": result, "replayed_from": previous.name})
+            for old_log in old_logs:
+                append_jsonl(review_dir / "requests.jsonl", {**old_log, "reused_from": previous.name})
         saved_cases = {r["id"] for r in read_jsonl(calibration_path)}
         for case in cases:
             if case["id"] not in saved_cases:

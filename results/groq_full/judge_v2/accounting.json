@@ -1,0 +1,7 @@
+{
+  "provider_requests": 1,
+  "known_tokens": 0,
+  "requests_missing_usage": 1,
+  "runtime_budget_inclusion": false,
+  "role": "evaluation overhead, reported separately from chatbot requests"
+}

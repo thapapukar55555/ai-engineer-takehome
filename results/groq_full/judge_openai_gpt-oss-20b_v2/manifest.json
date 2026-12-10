@@ -1,0 +1,6 @@
+{
+  "fingerprint": "b5554151892dcf8107a8fa702aae8d984f816327caade5d92c540e8ab42800c7",
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "limitation": "Different model size from generator; same-family bias and finite synthetic calibration remain limitations. This is not independent human validation."
+}

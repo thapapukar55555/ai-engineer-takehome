@@ -1,0 +1,6 @@
+{
+  "fingerprint": "87df9dddb4e1e34d12c08647e20368674bc8a09bbec2620a5cf9c2582507cea0",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "limitation": "Different model family from generator, but finite synthetic calibration is not independent human validation."
+}

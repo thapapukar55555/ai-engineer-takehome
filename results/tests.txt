@@ -1,6 +1,9 @@
 test_changed_sample_cannot_mix_runs (test_cli.HarnessIntegrationTests.test_changed_sample_cannot_mix_runs) ... ok
 test_resume_and_report_only_do_not_repeat_requests (test_cli.HarnessIntegrationTests.test_resume_and_report_only_do_not_repeat_requests) ... ok
 test_reuses_recorded_baseline_with_provenance (test_cli.HarnessIntegrationTests.test_reuses_recorded_baseline_with_provenance) ... ok
+test_refuses_mixed_models (test_cost_estimate.CostEstimateTests.test_refuses_mixed_models) ... ok
+test_unknown_usage_does_not_become_zero_total (test_cost_estimate.CostEstimateTests.test_unknown_usage_does_not_become_zero_total) ... ok
+test_uses_separate_input_output_prices_and_step_attribution (test_cost_estimate.CostEstimateTests.test_uses_separate_input_output_prices_and_step_attribution) ... ok
 test_bot_history_cannot_become_lead (test_engine.EngineTests.test_bot_history_cannot_become_lead) ... ok
 test_corporate_interest_is_not_silently_acknowledged (test_engine.EngineTests.test_corporate_interest_is_not_silently_acknowledged) ... ok
 test_internal_notes_or_action_promises_cannot_reach_customer (test_engine.EngineTests.test_internal_notes_or_action_promises_cannot_reach_customer) ... ok
@@ -23,6 +26,12 @@ test_reviews_bind_to_reply_and_context (test_evaluation.MetricTests.test_reviews
 test_stale_review_is_unscored (test_evaluation.MetricTests.test_stale_review_is_unscored) ... ok
 test_unknown_usage_is_not_zero (test_evaluation.MetricTests.test_unknown_usage_is_not_zero) ... ok
 test_wrong_prediction_is_both_fp_and_fn (test_evaluation.MetricTests.test_wrong_prediction_is_both_fp_and_fn) ... ok
+test_copies_evidence_from_verified_line_numbers (test_judge.JudgeValidationTests.test_copies_evidence_from_verified_line_numbers) ... ok
+test_judge_cannot_accept_unsupported_calibration_answers (test_judge.JudgeValidationTests.test_judge_cannot_accept_unsupported_calibration_answers) ... ok
+test_partial_calibration_never_passes (test_judge.JudgeValidationTests.test_partial_calibration_never_passes) ... ok
+test_refusal_and_completeness_have_separate_denominators (test_judge.JudgeValidationTests.test_refusal_and_completeness_have_separate_denominators) ... ok
+test_supporting_quote_must_exist_in_actual_context (test_judge.JudgeValidationTests.test_supporting_quote_must_exist_in_actual_context) ... ok
+test_unsupported_addition_cannot_be_a_correct_refusal (test_judge.JudgeValidationTests.test_unsupported_addition_cannot_be_a_correct_refusal) ... ok
 test_branch_suffixes_and_ambiguity (test_leads.NameBranchTests.test_branch_suffixes_and_ambiguity) ... ok
 test_names (test_leads.NameBranchTests.test_names) ... ok
 test_non_names (test_leads.NameBranchTests.test_non_names) ... ok
@@ -36,12 +45,16 @@ test_surcharge_and_registration (test_pricing.PricingTests.test_surcharge_and_re
 test_unknown_schema_falls_back (test_pricing.PricingTests.test_unknown_schema_falls_back) ... ok
 test_429_has_one_attempt_and_no_secret (test_provider.ProviderTests.test_429_has_one_attempt_and_no_secret) ... ok
 test_dotenv_does_not_evaluate_code_or_override_environment (test_provider.ProviderTests.test_dotenv_does_not_evaluate_code_or_override_environment) ... ok
+test_groq_has_no_implicit_model_fallback (test_provider.ProviderTests.test_groq_has_no_implicit_model_fallback) ... ok
+test_groq_paces_from_provider_token_headers (test_provider.ProviderTests.test_groq_paces_from_provider_token_headers) ... ok
+test_groq_payload_uses_its_endpoint_and_preserves_unknown_billing (test_provider.ProviderTests.test_groq_payload_uses_its_endpoint_and_preserves_unknown_billing) ... ok
 test_paid_and_random_routes_are_rejected (test_provider.ProviderTests.test_paid_and_random_routes_are_rejected) ... ok
+test_rate_limit_duration_parser (test_provider.ProviderTests.test_rate_limit_duration_parser) ... ok
 test_truncated_response_keeps_billed_usage (test_provider.ProviderTests.test_truncated_response_keeps_billed_usage) ... ok
 test_missing_or_invalid_quota_fails_closed (test_resume_free.FreeQuotaTests.test_missing_or_invalid_quota_fails_closed) ... ok
 test_reads_only_reported_free_request_allowance (test_resume_free.FreeQuotaTests.test_reads_only_reported_free_request_allowance) ... ok
 
 ----------------------------------------------------------------------
-Ran 42 tests in 0.847s
+Ran 55 tests in 0.608s
 
 OK
