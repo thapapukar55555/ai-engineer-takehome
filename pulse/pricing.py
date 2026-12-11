@@ -14,16 +14,16 @@ from .retrieval import Document, tokens
 def monthly_price(message: str, mode: str, branch: str | None, documents: list[Document]) -> dict | None:
     query = set(tokens(message))
     raw_words = set(words(message))
-    if not {"price", "monthly"} <= query:
+    if "monthly" not in query or not ("price" in query or {"how", "much"} <= raw_words):
         return None
     if raw_words & {"and", "or", "including", "include", "includes", "र", "वा", "ra"}:
         return None
     if query & {"discount", "refund", "cancel", "freeze", "sauna", "class", "personal", "transfer", "payment", "corporate"}:
         return None
     selected = query & {"premium", "plus", "basic"}
-    if len(selected) != 1:
+    if len(selected) > 1:
         return None
-    plan = selected.pop().title()
+    plan = selected.pop().title() if selected else None
     doc = next((d for d in documents if d.id == "04-membership-pricing.md"), None)
     if not doc:
         return None
@@ -38,8 +38,21 @@ def monthly_price(message: str, mode: str, branch: str | None, documents: list[D
                 table[cells[0]] = int(cells[2].replace(",", "")) if re.fullmatch(r"[0-9,]+", cells[2]) else None
     fee = re.search(r"\| Registration fee\s*\|\s*([0-9,]+)\s*\| One time, per member\. Waived on 12-month plans\.", doc.text)
     surcharge = re.search(r"Premium membership at \*\*([^*]+)\*\* costs an extra \*\*NPR ([0-9,]+) per month\*\*", doc.text)
-    if not table.get(plan) or not fee or not surcharge:
+    if any(not table.get(p) for p in ("Basic", "Plus", "Premium")) or not fee or not surcharge:
         return None
+    if plan is None:
+        amounts = ", ".join(f"{p} NPR {table[p]:,}" for p in ("Basic", "Plus", "Premium"))
+        extra = int(surcharge[2].replace(",", ""))
+        registration = int(fee[1].replace(",", ""))
+        if mode == "ne_latin":
+            text = f"Monthly membership: {amounts}. {surcharge[1]} ma Premium ko NPR {table['Premium']:,} + {extra:,} = {table['Premium'] + extra:,} parchha. Monthly plan ma ek patak NPR {registration:,} registration fee lagchha."
+        elif mode == "ne_deva":
+            text = f"मासिक सदस्यता: बेसिक रु. {table['Basic']:,}, प्लस रु. {table['Plus']:,}, प्रिमियम रु. {table['Premium']:,}। झम्सिखेलमा प्रिमियमको रु. {table['Premium']:,} + {extra:,} = {table['Premium'] + extra:,} हुन्छ। मासिक योजनामा एक पटक रु. {registration:,} दर्ता शुल्क लाग्छ।"
+            text = text.translate(str.maketrans("0123456789", "०१२३४५६७८९"))
+        else:
+            text = f"Monthly membership: {amounts}. Premium at {surcharge[1]} costs NPR {table['Premium']:,} + {extra:,} = {table['Premium'] + extra:,} per month. A one-time NPR {registration:,} registration fee applies to monthly plans."
+        return {"status": "answered", "reply": text, "evidence": [{"doc_id": doc.id, "quote": doc.text}],
+                "route": "monthly_price_overview", "validation_error": None, "rejected_response": None}
     # A branch is needed if the selected plan has a branch-dependent rate.
     if plan == "Premium" and not branch:
         return None

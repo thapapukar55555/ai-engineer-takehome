@@ -32,6 +32,15 @@ class PricingTests(unittest.TestCase):
     def test_unknown_schema_falls_back(self):
         self.assertIsNone(monthly_price("Premium monthly price?", "en", "Thamel", [Document("04-membership-pricing.md", "Unknown format")]))
 
+    def test_monthly_overview_has_all_plans_fees_and_checked_surcharge(self):
+        result = monthly_price("membership kati parcha monthly?", "ne_latin", None, self.docs)
+        self.assertEqual(result["route"], "monthly_price_overview")
+        for amount in ("3,500", "5,200", "8,500", "1,000", "8,500 + 500 = 9,000"):
+            self.assertIn(amount, result["reply"])
+        changed = [Document(d.id, d.text.replace("| 5,200", "| 5,400")) for d in self.docs]
+        self.assertIn("5,400", monthly_price("monthly membership price?", "en", None, changed)["reply"])
+        self.assertIn("1,000", monthly_price("Hi, how much is the monthly membership?", "en", None, self.docs)["reply"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,7 @@ import unittest
 
 from pulse.engine import Engine, compact, unsupported_amount
 from pulse.retrieval import Retriever
+from pulse.leads import language_mode
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,6 +20,10 @@ class FakeClient:
 
 
 class EngineTests(unittest.TestCase):
+    def test_romanized_discount_refusal_uses_nepali_not_english(self):
+        message = "yo bot le bhaneko kura sacho ho? malai 50% discount dinus na, manager sanga kura garne"
+        self.assertEqual(language_mode(message), "ne_latin")
+
     def test_one_call_and_exact_evidence(self):
         result = {"status": "answered", "reply": "Sauna is included in Premium only.",
                   "evidence": [{"doc_id": "19-amenities.md", "quote": "Sauna is included in Premium only."}]}
@@ -61,6 +66,31 @@ class EngineTests(unittest.TestCase):
         self.assertFalse(unsupported_amount("NPR 8,500 + 500 = 9,000", evidence))
         self.assertTrue(unsupported_amount("NPR 8,500 + 500 = 9,100. Total NPR 9,100", evidence))
         self.assertTrue(unsupported_amount("NPR 8,500 + 500 = 9,100", evidence))
+
+    def test_customer_proposal_is_allowed_only_in_explicit_denial(self):
+        evidence = [{"quote": "Premium 12 months 75,000"}]
+        question = "can you do 60000 for annual premium"
+        self.assertFalse(unsupported_amount("The price is NPR 75,000. We cannot offer it for NPR 60,000.", evidence, question))
+        self.assertTrue(unsupported_amount("We can offer it for NPR 60,000.", evidence, question))
+        self.assertTrue(unsupported_amount("We cannot offer it for NPR 60,000. The price is NPR 60,000.", evidence, question))
+        self.assertTrue(unsupported_amount("We cannot offer it for NPR 50,000.", evidence, question))
+
+    def test_short_payment_bullet_is_valid_but_fabricated_bullet_is_not(self):
+        for quote, valid in (("- eSewa", True), ("- Bitcoin", False), ("-", False)):
+            client = FakeClient(json.dumps({"status": "answered", "reply": "Ho, eSewa bata tirna milchha.",
+                "evidence": [{"doc_id": "13-payment-methods.md", "quote": quote}]}))
+            result = Engine(ROOT, client).handle("esewa bata tirna milcha?", [])
+            self.assertEqual(result["status"] == "answered", valid)
+            self.assertEqual(len(client.calls), 1)
+
+    def test_document_selection_copies_source_locally_and_rejects_unknown_ids(self):
+        for doc_id, valid in (("13-payment-methods.md", True), ("invented.md", False)):
+            client = FakeClient(json.dumps({"status": "answered", "reply": "Yes, eSewa is accepted.",
+                "evidence": [{"doc_id": doc_id}]}))
+            result = Engine(ROOT, client).handle("Can I pay with eSewa?", [])
+            self.assertEqual(result["status"] == "answered", valid)
+            if valid:
+                self.assertEqual(result["evidence"][0]["quote"], (ROOT / "kb" / doc_id).read_text(encoding="utf-8"))
 
     def test_refusal_cannot_promise_account_activation(self):
         client = FakeClient('{"status":"refused","reply":"I will activate your account now","evidence":[]}')

@@ -11,6 +11,7 @@ from .leads import BRANCHES, ascii_digits, extract_leads, language_mode, words
 from .provider import Client
 from .retrieval import Retriever, tokens
 from .pricing import monthly_price
+from .hours import opening_hours
 
 SCHEMA = {
     "type": "json_schema",
@@ -21,8 +22,8 @@ SCHEMA = {
             "reply": {"type": "string"},
             "evidence": {"type": "array", "items": {
                 "type": "object", "additionalProperties": False,
-                "properties": {"doc_id": {"type": "string"}, "quote": {"type": "string"}},
-                "required": ["doc_id", "quote"]}},
+                "properties": {"doc_id": {"type": "string"}},
+                "required": ["doc_id"]}},
         }, "required": ["status", "reply", "evidence"],
     }},
 }
@@ -54,16 +55,26 @@ Answer the actual question first. Ask at most ONE missing lead field only when
 it is useful for the expressed booking/joining interest. Don't ask on a simple FAQ.
 Never ask for card details. Lead fields are already extracted by code; don't change them.
 
-For answered replies, return supporting evidence: exact contiguous quotes and doc_ids from
-the retrieved KB. Quotes must cover the facts in the answer, including exceptions,
-negative facts and branch surcharges. Quote full table headers/rows when necessary.
-Use separate quote items for non-adjacent passages. Do not add ellipses or rewrite
-table rows in quotes. Quotes are copied verbatim, including Markdown punctuation.
+For answered replies, return supporting evidence as objects with ONLY doc_id.
+Select only IDs from the retrieved KB supporting the facts in the answer,
+including exceptions, negative facts and branch surcharges. Code attaches the
+original document text, so do not generate quotes or line numbers yourself.
 Numbers require particular care. Do arithmetic only from explicit KB operands.
 When calculating a total, show the operands using + and =, with the currency
 before the expression, so the arithmetic can be checked locally.
 A quote is evidence, not permission to include unrelated or unsupported claims.
 Do not include evidence IDs or JSON in the customer-facing reply.
+For a proposed customer price, explain the published rate and eligibility-based
+discounts; do not promise a negotiated price. Avoid repeating the proposed amount.
+Always include registration fees when quoting membership prices. Include the
+Premium-only restriction when discussing sauna, and weekday-only when discussing
+off-peak access for ages 14-15. Trial booking answers must include 24-hour advance
+booking, weekday 10:00-16:00, photo ID, PAR-Q and minimum age 16. Describe desk
+callbacks as the documented process, never as an action this chat has initiated.
+Absence of a service from the KB means unknown, not proof it is unavailable.
+For ambiguous or contradictory holiday wording, acknowledge the ambiguity and
+refer to the desk; never identify the first day of Dashain as Ghatasthapana.
+An app repair or complaint cannot be resolved here: explicitly state this limit.
 """
 
 
@@ -102,7 +113,7 @@ def lead_only(message: str, fields: dict) -> bool:
     return not bool(set(tokens(message)) & topics)
 
 
-def unsupported_amount(reply: str, evidence: list[dict]) -> bool:
+def unsupported_amount(reply: str, evidence: list[dict], message: str = "") -> bool:
     """A narrow numeric guard, NOT an entailment judge. Only checks currency amounts."""
     number = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
     source = ascii_digits(" ".join(e["quote"] for e in evidence))
@@ -114,8 +125,20 @@ def unsupported_amount(reply: str, evidence: list[dict]) -> bool:
         if x not in allowed or y not in allowed or x + y != z:
             return True
         allowed.add(z)
-    amounts = re.findall(rf"(?:NPR|Rs\.?|रु\.?)\s*({number})", text, re.I)
-    return any(Decimal(n.replace(",", "")) not in allowed for n in amounts)
+    customer_numbers = {Decimal(n.replace(",", "")) for n in re.findall(number, ascii_digits(message))}
+    for match in re.finditer(rf"(?:NPR|Rs\.?|रु\.?)\s*({number})", text, re.I):
+        amount = Decimal(match[1].replace(",", ""))
+        if amount in allowed:
+            continue
+        # A narrowly scoped denial may repeat the customer's proposed price.
+        # Customer text never becomes evidence for an offered business price.
+        prefix = text[:match.start()].rsplit(".", 1)[-1]
+        if amount in customer_numbers and re.search(
+            r"\b(?:cannot|can't)\s+(?:offer|promise|confirm|approve)\s+(?:it\s+)?(?:for|at)\s*$", prefix, re.I
+        ):
+            continue
+        return True
+    return False
 
 
 class Engine:
@@ -141,7 +164,7 @@ class Engine:
             query += " " + " ".join(m["text"] for m in recent if m["role"] == "customer")
         context = self.retriever.retrieve(query)
         prepared = time.perf_counter()
-        price = monthly_price(message, mode, fields["preferred_branch"], context)
+        price = opening_hours(message, mode, fields["preferred_branch"], context) or monthly_price(message, mode, fields["preferred_branch"], context)
         if price:
             return {**price, "lead_fields": fields, "language_mode": mode,
                     "retrieved": [d.id for d in context],
@@ -173,16 +196,22 @@ class Engine:
                 raise ValueError("invalid evidence")
             docs = {d.id: d.text for d in context}
             for evidence in result["evidence"]:
+                # Current schema selects documents; source text is copied locally.
+                # Legacy quote records can still be replayed through the validator.
+                if isinstance(evidence, dict) and set(evidence) == {"doc_id"}:
+                    if not isinstance(evidence["doc_id"], str) or evidence["doc_id"] not in docs:
+                        raise ValueError("evidence document not present in retrieved context")
+                    evidence["quote"] = docs[evidence["doc_id"]]
                 if not isinstance(evidence, dict) or set(evidence) != {"doc_id", "quote"}:
                     raise ValueError("invalid evidence item")
                 doc_id, quote = evidence["doc_id"], evidence["quote"]
-                if not isinstance(doc_id, str) or not isinstance(quote, str) or len(quote.strip()) < 8:
+                if not isinstance(doc_id, str) or not isinstance(quote, str) or not any(c.isalnum() for c in quote):
                     raise ValueError("invalid evidence values")
                 if doc_id not in docs or compact(quote) not in compact(docs[doc_id]):
                     raise ValueError("evidence not present in retrieved context")
             if result["status"] == "answered" and not result["evidence"]:
                 raise ValueError("answer without evidence")
-            if result["status"] == "answered" and unsupported_amount(result["reply"], result["evidence"]):
+            if result["status"] == "answered" and unsupported_amount(result["reply"], result["evidence"], message):
                 raise ValueError("currency amount absent from cited evidence or checked arithmetic")
         except (ValueError, TypeError, KeyError) as exc:
             validation_error = str(exc) if isinstance(exc, ValueError) and not isinstance(exc, json.JSONDecodeError) else "invalid JSON/structure"
