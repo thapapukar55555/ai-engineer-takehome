@@ -46,6 +46,9 @@ Return JSON matching the schema. status:
 
 Reply in the customer's language mode: English, Nepali in Devanagari, romanized
 Nepali in LATIN letters, or mixed (either script). Follow the supplied mode.
+The current message determines reply language, not earlier bot replies. Use
+history only for a clearly dependent follow-up; do not carry unrelated topics
+into a new question.
 Aim for 2-4 short sentences, at most 100 words; keep essential conditions.
 Preserve policy exceptions whenever stating a rule: if a service is separately
 charged EXCEPT on a plan, include that exception. If access is restricted to a
@@ -76,6 +79,37 @@ For ambiguous or contradictory holiday wording, acknowledge the ambiguity and
 refer to the desk; never identify the first day of Dashain as Ghatasthapana.
 An app repair or complaint cannot be resolved here: explicitly state this limit.
 """
+
+LANGUAGE_RULES = {
+    "en": "Write the reply in English.",
+    "ne_deva": "Write the reply in Nepali using Devanagari script. Brand names and acronyms may retain their spelling.",
+    "ne_latin": """Write the reply in ROMANIZED NEPALI: Nepali grammar and words written
+with Latin letters. This is NOT English and NOT Devanagari. Every full sentence
+must be in romanized Nepali, even though the KB and earlier replies are English.
+Use natural forms such as 'Ho, ... milchha.', '... upalabdha chhaina.',
+'... garnuhos.' These are style examples, not business facts. Keep brand names,
+branch names, plan names, amounts and acronyms unchanged. Do not merely prefix
+an English sentence with 'Ho'. Do not include an English translation.""",
+    "mixed": "Reply naturally to the mixed Nepali/English message; either script is acceptable.",
+}
+LANGUAGE_ERROR = "reply is not in requested romanized Nepali"
+
+
+def wrong_romanized_language(reply: str) -> bool:
+    """Catch obvious script/English drift; this is not a Nepali fluency judge."""
+    if re.fullmatch(r"(?:yes|no|thanks|thank you|not available|available|accepted|not accepted)[.!]?", reply.strip(), re.I):
+        return True
+    if any("\u0900" <= c <= "\u097f" and c.isalpha() for c in reply):
+        return True
+    if re.search(r"\b(?:you (?:can|may|must|should)|we (?:accept|offer|have)|is accepted|are available)\b", reply, re.I):
+        return True
+    cues = set("ho hun hoina haina hami hamro hamile tapai tapaai tapaiko tapaile tapailai cha chha chhaina chaina huncha hunchha hunchhan hunuhunchha milcha milchha mildaina garnu garnuhos garnus garna garcha garchha garchhan garchan garchau garchhau garnuhunchha garnuhuncha garincha garinchha dincha dinchha dinchhau dinchhan sakchha saknuhunchha sakdaina sakdina lagcha lagchha parcha parchha parchhan ko ka ki ma bata lai ra matra pani bhaye bhayeko chhan chhainan hudaina upalabdha samparka".split())
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", reply):
+        terms = [w for w in words(sentence) if any(c.isalpha() for c in w)]
+        # Short labels, product names and numeric list entries need not be prose.
+        if len(terms) >= 3 and not set(terms) & cues:
+            return True
+    return False
 
 
 def fallback(mode: str) -> str:
@@ -172,10 +206,11 @@ class Engine:
                     "local_processing_s": round(time.perf_counter() - started, 6),
                     "latency_s": round(time.perf_counter() - started, 6)}
         payload = {"business_name": self.profile["business_name"], "language_mode": mode,
-                   "branch_spellings": {name: next(a for a in aliases if any("\u0900" <= c <= "\u097f" for c in a)) for name, aliases in BRANCHES.items()},
+                   "branch_spellings": {name: next(a for a in aliases if any("\u0900" <= c <= "\u097f" for c in a)) if mode == "ne_deva" else name for name, aliases in BRANCHES.items()},
                    "lead_fields": fields, "recent_history": recent, "message": message,
                    "knowledge_base": [{"doc_id": d.id, "text": d.text} for d in context]}
-        raw = self.client.complete([{"role": "system", "content": SYSTEM},
+        instruction = SYSTEM + "\nREQUIRED REPLY LANGUAGE:\n" + LANGUAGE_RULES[mode]
+        raw = self.client.complete([{"role": "system", "content": instruction},
                                     {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
                                    "reply", response_format=SCHEMA)
         validation_error = None
@@ -213,13 +248,16 @@ class Engine:
                 raise ValueError("answer without evidence")
             if result["status"] == "answered" and unsupported_amount(result["reply"], result["evidence"], message):
                 raise ValueError("currency amount absent from cited evidence or checked arithmetic")
+            if result["status"] == "answered" and mode == "ne_latin" and wrong_romanized_language(result["reply"]):
+                raise ValueError(LANGUAGE_ERROR)
         except (ValueError, TypeError, KeyError) as exc:
             validation_error = str(exc) if isinstance(exc, ValueError) and not isinstance(exc, json.JSONDecodeError) else "invalid JSON/structure"
             rejected_response = raw
             result = {"status": "refused", "reply": fallback(mode), "evidence": []}
         if result["status"] == "refused":
             # Deterministic refusals prevent invented activation/booking promises.
-            result["reply"] = fallback(mode)
+            result["reply"] = ("Maaf garnuhos, jawaf romanized Nepali ma tayar garna sakina. Kripaya feri prayas garnuhos."
+                               if validation_error == LANGUAGE_ERROR else fallback(mode))
         elif result["status"] == "acknowledged":
             result["reply"] = acknowledgment(mode)
         return {**result, "lead_fields": fields, "language_mode": mode,

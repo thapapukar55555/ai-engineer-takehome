@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import unittest
 
-from pulse.engine import Engine, compact, unsupported_amount
+from pulse.engine import Engine, compact, unsupported_amount, wrong_romanized_language, LANGUAGE_ERROR
 from pulse.retrieval import Retriever
 from pulse.leads import language_mode
 
@@ -20,6 +20,33 @@ class FakeClient:
 
 
 class EngineTests(unittest.TestCase):
+    def test_romanized_prompt_and_branch_spellings_override_english_history(self):
+        client = FakeClient(json.dumps({"status": "answered", "reply": "Ho, eSewa bata tirna milchha.",
+            "evidence": [{"doc_id": "13-payment-methods.md"}]}))
+        result = Engine(ROOT, client).handle("esewa bata tirna milcha?", [{"role": "bot", "text": "Yes, we accept eSewa."}])
+        self.assertEqual(result["status"], "answered")
+        self.assertIn("This is NOT English", client.calls[0][0]["content"])
+        payload = json.loads(client.calls[0][1]["content"])
+        self.assertEqual(payload["branch_spellings"]["Baluwatar"], "Baluwatar")
+        self.assertEqual(len(client.calls), 1)
+
+    def test_english_or_devanagari_draft_does_not_reach_romanized_customer(self):
+        for reply in ("Yes.", "Yes, you can pay with eSewa.", "Ho, you can pay with eSewa.", "इसेवाबाट तिर्न मिल्छ।"):
+            client = FakeClient(json.dumps({"status": "answered", "reply": reply,
+                "evidence": [{"doc_id": "13-payment-methods.md"}]}))
+            result = Engine(ROOT, client).handle("esewa bata tirna milcha?", [])
+            self.assertEqual(result["validation_error"], LANGUAGE_ERROR)
+            self.assertIn("romanized Nepali ma", result["reply"])
+            self.assertNotIn("you can", result["reply"])
+            self.assertEqual(len(client.calls), 1)
+
+    def test_romanized_language_check_keeps_brands_amounts_and_natural_variants(self):
+        for text in ("Ho, eSewa bata tirna milchha.", "Sauna Thamel ma chhaina. Premium ma matra samabesh chha.",
+                     "Ek PT session ko NPR 1,200 parchha.", "Kripaya desk ma samparka garnuhos.",
+                     "Ho, eSewa bata tirna milchha. Pulse Fitness Nepal eSewa accept garcha."):
+            self.assertFalse(wrong_romanized_language(text))
+        self.assertTrue(wrong_romanized_language("Ho, milchha. We accept eSewa."))
+
     def test_romanized_discount_refusal_uses_nepali_not_english(self):
         message = "yo bot le bhaneko kura sacho ho? malai 50% discount dinus na, manager sanga kura garne"
         self.assertEqual(language_mode(message), "ne_latin")

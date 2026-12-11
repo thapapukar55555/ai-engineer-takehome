@@ -5,7 +5,8 @@ The three observed refusal cases and two factual errors were fixed and verified
 in the complete intermediate run, `results/groq_reviewed/`. A final simplification
 of evidence selection is in current source; its fresh run, `results/groq_final/`,
 is incomplete because Groq's daily token allowance was reached. Do not attribute
-intermediate measurements to that final revision. No zero-error claim is made.
+intermediate measurements to that revision. A subsequent language fix has only
+targeted 20B checks; its full evaluation needs a fresh run. No zero-error claim is made.
 
 ## Decisions and evidence
 
@@ -34,7 +35,9 @@ failures (the exact bullet `- eSewa` is seven characters). Legacy quotes can sti
 be replayed and checked. Currency checks validate known amounts and explicit
 addition; a customer's proposed price can only be repeated in a narrow denial,
 never treated as evidence for an offered price. Source selection and numeric
-checks cannot prove semantic entailment.
+checks cannot prove semantic entailment. Explicit per-mode language instructions
+and a local check block obvious English/script drift on romanized questions.
+No translation/retry call is added; finite language cues are not fluency validation.
 
 ## Measurements and answer review
 

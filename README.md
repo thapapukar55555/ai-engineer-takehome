@@ -2,8 +2,10 @@
 
 **Solution:** Start with [NOTES.md](NOTES.md) for decisions/results and
 [SOLUTION.md](SOLUTION.md) for setup and commands. The original exercise follows.
-The recorded first comparison is in `results/groq_full/`; the revised comparison
+The recorded first comparison is in `results/groq_full/`; the document-ID revision
 is in `results/groq_final/` and remains incomplete pending free token quota.
+The later language fix has targeted checks in `results/ui_models/`; its full
+comparison needs a fresh run in `results/groq_language/`.
 AI-assisted answer review is documented separately;
 independent groundedness/refusal scoring remains unvalidated.
 

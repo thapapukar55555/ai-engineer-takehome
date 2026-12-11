@@ -23,3 +23,26 @@ Groq's documentation checked today lists 20B on the Free Plan and both GPT-OSS
 models as supporting strict structured output. Actual account quotas may differ:
 https://console.groq.com/docs/rate-limits
 https://console.groq.com/docs/structured-outputs
+
+## Romanized language revision
+
+`romanized_fix_pilot.json`: eight real 20B requests with current source hashes.
+Six romanized questions returned romanized answers, including the eSewa question
+following English history. English and Devanagari control questions retained
+those languages. All eight completed without provider or validation errors.
+This is selected regression coverage, not a full quality score or fluency claim.
+The online-class reply is repetitive; policy omissions remain a separate issue.
+
+`romanized_fix_pilot_v1.json` preserves the exploratory run. The model already
+returned Nepali for eSewa, but the initial guard wrongly rejected the verb
+'garcha'. The final guard and unit regression accept that valid construction.
+The first history case also carried an unrelated pool topic into a payment
+answer; the final prompt explicitly limits history to dependent follow-ups.
+
+The engine now gives a clear per-mode instruction, uses Latin branch spellings
+for romanized replies, and checks for obvious English/Devanagari drift. The
+check uses finite language cues and can still misclassify unusual phrasing.
+If a draft fails, the user gets a romanized formatting-error message rather than
+an English answer or a fabricated fact. No translation or automatic retry request
+is added. Both UI and terminal use the same changed engine. Earlier measurements
+stay bound to their original source; a new full run uses results/groq_language/.

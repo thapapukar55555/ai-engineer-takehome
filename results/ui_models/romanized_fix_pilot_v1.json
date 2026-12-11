@@ -1,0 +1,441 @@
+{
+  "kind": "selected_language_regression_checks_not_full_evaluation",
+  "source_sha256": {
+    "pulse\\__init__.py": "80eb8c667b815c04a4b586f364f775bf5075300ab5ed95e36118436727552f37",
+    "pulse\\engine.py": "5000ea4be018afc9611786bade4f39a91265bd778e461d95387c97d766cd222a",
+    "pulse\\hours.py": "2b06c281e4bfefd62fff88dfbb13bc4acacbda6bcbc5c89f8e11bb0714f7be6d",
+    "pulse\\leads.py": "9386a5e6f3c60a2549dfb05f79248ec0a70e67c4b8a1f89d7c3373412359996a",
+    "pulse\\pricing.py": "5c4499ab902c0720ade248fcfe0ae18d1cd368881e000c9a4d0a8e2dd513a33f",
+    "pulse\\provider.py": "eaa9b64b8b7fc05a84703896af5c0ed17044b3ab06983bf646c52f2263ac073f",
+    "pulse\\retrieval.py": "b50f45fd79c75d5b1179d2a65d5efbb2901f01e612f2100682dae7080dda7b33"
+  },
+  "cases": [
+    {
+      "at_utc": "2026-12-11T05:40:40.880414+00:00",
+      "model": "openai/gpt-oss-20b",
+      "message": "esewa bata tirna milcha?",
+      "history": [],
+      "result": {
+        "status": "refused",
+        "reply": "Maaf garnuhos, jawaf romanized Nepali ma tayar garna sakina. Kripaya feri prayas garnuhos.",
+        "evidence": [],
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        },
+        "language_mode": "ne_latin",
+        "retrieved": [
+          "13-payment-methods.md",
+          "16-cancellation-refund.md",
+          "20-parking.md"
+        ],
+        "validation_error": "reply is not in requested romanized Nepali",
+        "rejected_response": "{\"status\":\"answered\",\"reply\":\"Ho, eSewa bata tirna milchha. Pulse Fitness Nepal eSewa accept garcha.\",\"evidence\":[{\"doc_id\":\"13-payment-methods.md\"}]}",
+        "local_processing_s": 0.002104,
+        "latency_s": 0.781667
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "request_id": "chatcmpl-6f6c90bd-d49a-4b27-9177-5b07b5a3a5f9",
+          "input_tokens": 1661,
+          "output_tokens": 68,
+          "cost_usd": null,
+          "latency_s": 0.776611,
+          "error": null,
+          "simulated": false,
+          "reasoning_tokens": 12,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "999",
+            "x-ratelimit-remaining-tokens": "6142",
+            "x-ratelimit-reset-tokens": "13.935s"
+          }
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T05:40:41.665446+00:00",
+      "model": "openai/gpt-oss-20b",
+      "message": "swimming pool chha?",
+      "history": [],
+      "result": {
+        "status": "answered",
+        "reply": "Pulse Fitness Nepal ma swimming pool chaina.",
+        "evidence": [
+          {
+            "doc_id": "01-about.md",
+            "quote": "# About Pulse Fitness Nepal\n\nPulse Fitness Nepal is a chain of three fitness studios in the Kathmandu valley. We opened\nour first floor in Thamel in 2017 and now serve about 1,900 active members across three\nbranches: Thamel, Baluwatar and Jhamsikhel.\n\nWe are a gym and group-class studio. We are not a sports club: we do not have a swimming\npool, tennis courts or a cricket net at any branch, and we do not run outdoor bootcamps.\n\nEvery branch has a cardio floor, a free-weights area, a resistance-machine area and at\nleast one studio room for group classes. Staff speak Nepali and English.\n\nOwnership: Pulse Fitness Pvt. Ltd., registered in Kathmandu. PAN 601234567.\n"
+          }
+        ],
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        },
+        "language_mode": "ne_latin",
+        "retrieved": [
+          "01-about.md",
+          "09-group-classes.md"
+        ],
+        "validation_error": null,
+        "rejected_response": null,
+        "local_processing_s": 0.000254,
+        "latency_s": 1.844193
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "request_id": "chatcmpl-48310ef0-5f8c-442e-8a84-943f5395d33e",
+          "input_tokens": 1489,
+          "output_tokens": 54,
+          "cost_usd": null,
+          "latency_s": 0.425478,
+          "error": null,
+          "simulated": false,
+          "reasoning_tokens": 13,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "998",
+            "x-ratelimit-remaining-tokens": "4876",
+            "x-ratelimit-reset-tokens": "23.43s"
+          }
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T05:40:43.508217+00:00",
+      "model": "openai/gpt-oss-20b",
+      "message": "sauna thamel ma cha ki chhaina?",
+      "history": [],
+      "result": {
+        "status": "answered",
+        "reply": "Sauna Thamel ma chhaina.",
+        "evidence": [
+          {
+            "doc_id": "19-amenities.md",
+            "quote": "# Facilities and amenities\n\n| Facility             | Thamel | Baluwatar | Jhamsikhel |\n|----------------------|--------|-----------|------------|\n| Showers              | Yes    | Yes       | Yes        |\n| Changing rooms       | Yes    | Yes       | Yes        |\n| Sauna                | No     | Yes       | Yes        |\n| Day lockers (free)   | Yes    | Yes       | Yes        |\n| Rentable lockers     | 24     | 60        | 40         |\n| Spin studio          | No     | Yes       | No         |\n| Rooftop studio       | No     | No        | Yes        |\n| Water refill station | Yes    | Yes       | Yes        |\n| Towel service        | No     | No        | No         |\n\nThere is no steam room, no cold plunge, no physiotherapy room and no cafe inside any\nbranch. We do not sell protein powder, supplements or gym wear.\n\nSauna is included in Premium only. Plus and Basic members cannot buy sauna access\nseparately.\n\nRentable lockers at Thamel are often fully taken; ask the desk to be put on the waiting\nlist.\n"
+          }
+        ],
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": "Thamel"
+        },
+        "language_mode": "ne_latin",
+        "retrieved": [
+          "19-amenities.md",
+          "04-membership-pricing.md",
+          "20-parking.md"
+        ],
+        "validation_error": null,
+        "rejected_response": null,
+        "local_processing_s": 0.00019,
+        "latency_s": 26.316851
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "request_id": "chatcmpl-de960a25-37c5-4ccd-8996-d03c42021410",
+          "input_tokens": 2311,
+          "output_tokens": 71,
+          "cost_usd": null,
+          "latency_s": 1.888113,
+          "error": null,
+          "simulated": false,
+          "reasoning_tokens": 28,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "997",
+            "x-ratelimit-remaining-tokens": "5628",
+            "x-ratelimit-reset-tokens": "17.79s"
+          }
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T05:41:09.824620+00:00",
+      "model": "openai/gpt-oss-20b",
+      "message": "personal trainer ko charge kati parchha ek session?",
+      "history": [],
+      "result": {
+        "status": "answered",
+        "reply": "Ek session ko personal trainer ko charge NPR 1,200 chha.",
+        "evidence": [
+          {
+            "doc_id": "11-personal-training.md",
+            "quote": "# Personal training\n\nPersonal training (PT) is charged separately from membership, except on Premium which\nincludes 2 sessions per month.\n\n| Package            | Price (NPR) | Validity   |\n|--------------------|-------------|------------|\n| Single session     | 1,200       | -          |\n| 10-session package | 10,000      | 4 months   |\n| 20-session package | 18,000      | 8 months   |\n\nA session is 50 minutes. You must have an active membership to buy PT; we do not sell PT\nto non-members.\n\nCancellation: cancel at least 4 hours before the session or it is counted as used.\nUnused sessions expire at the end of the validity window and are not refunded or extended,\nexcept on documented medical grounds.\n\nPremium members' 2 included sessions do not roll over to the next month.\n"
+          }
+        ],
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        },
+        "language_mode": "ne_latin",
+        "retrieved": [
+          "11-personal-training.md",
+          "22-women-only-hours.md",
+          "04-membership-pricing.md"
+        ],
+        "validation_error": null,
+        "rejected_response": null,
+        "local_processing_s": 0.000347,
+        "latency_s": 1.000991
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "request_id": "chatcmpl-08a419bc-9132-49d7-b961-cd0d0b42da14",
+          "input_tokens": 2272,
+          "output_tokens": 66,
+          "cost_usd": null,
+          "latency_s": 0.690181,
+          "error": null,
+          "simulated": false,
+          "reasoning_tokens": 16,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "996",
+            "x-ratelimit-remaining-tokens": "3411",
+            "x-ratelimit-reset-tokens": "34.417s"
+          }
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T05:41:10.835091+00:00",
+      "model": "openai/gpt-oss-20b",
+      "message": "online class pani cha? ghar bata garna milne",
+      "history": [],
+      "result": {
+        "status": "answered",
+        "reply": "Hamro group classes online ya recorded chhaina. Ghar bata garna milne class haru nai nai chhaina.",
+        "evidence": [
+          {
+            "doc_id": "09-group-classes.md",
+            "quote": "# Group classes\n\nGroup classes are included in the Plus and Premium plans. Basic members cannot join classes\nand cannot buy single class tickets.\n\nClasses we run:\n- Yoga (all branches)\n- HIIT (all branches)\n- Zumba (Thamel and Baluwatar)\n- Spin / indoor cycling (Baluwatar only - it is the only branch with the bike studio)\n- Strength 101, a beginner barbell class (all branches)\n- Rooftop mobility (Jhamsikhel only, weather permitting)\n\nWe do not run boxing, MMA, CrossFit, aerial yoga, pilates reformer or swimming classes at\nany branch, and we do not offer online or recorded classes.\n\nClass size is capped at 18 for studio classes and 14 for Spin. Booking opens in the app\n48 hours before each class. If you no-show three booked classes in a month, class booking\nis blocked for 7 days.\n"
+          }
+        ],
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        },
+        "language_mode": "ne_latin",
+        "retrieved": [
+          "09-group-classes.md",
+          "24-referral-corporate.md",
+          "01-about.md"
+        ],
+        "validation_error": null,
+        "rejected_response": null,
+        "local_processing_s": 0.000434,
+        "latency_s": 35.959791
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "request_id": "chatcmpl-b31c9bf8-e9f0-462c-9553-db69b97555f3",
+          "input_tokens": 1729,
+          "output_tokens": 69,
+          "cost_usd": null,
+          "latency_s": 0.547928,
+          "error": null,
+          "simulated": false,
+          "reasoning_tokens": 8,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "995",
+            "x-ratelimit-remaining-tokens": "6203",
+            "x-ratelimit-reset-tokens": "13.477s"
+          }
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T05:41:46.796452+00:00",
+      "model": "openai/gpt-oss-20b",
+      "message": "esewa bata tirna milcha?",
+      "history": [
+        {
+          "role": "customer",
+          "text": "Do you have a pool?"
+        },
+        {
+          "role": "bot",
+          "text": "No, we do not have a pool."
+        }
+      ],
+      "result": {
+        "status": "answered",
+        "reply": "Pulse Fitness Nepal ma pool chaina, tesai gari tirna garna sakdaina. eSewa bata kunai service ko lagi bhuktan garna saknu hunchha, tara pool ko seva chaina.",
+        "evidence": [
+          {
+            "doc_id": "01-about.md",
+            "quote": "# About Pulse Fitness Nepal\n\nPulse Fitness Nepal is a chain of three fitness studios in the Kathmandu valley. We opened\nour first floor in Thamel in 2017 and now serve about 1,900 active members across three\nbranches: Thamel, Baluwatar and Jhamsikhel.\n\nWe are a gym and group-class studio. We are not a sports club: we do not have a swimming\npool, tennis courts or a cricket net at any branch, and we do not run outdoor bootcamps.\n\nEvery branch has a cardio floor, a free-weights area, a resistance-machine area and at\nleast one studio room for group classes. Staff speak Nepali and English.\n\nOwnership: Pulse Fitness Pvt. Ltd., registered in Kathmandu. PAN 601234567.\n"
+          }
+        ],
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        },
+        "language_mode": "ne_latin",
+        "retrieved": [
+          "13-payment-methods.md",
+          "01-about.md",
+          "09-group-classes.md"
+        ],
+        "validation_error": null,
+        "rejected_response": null,
+        "local_processing_s": 0.000195,
+        "latency_s": 3.097668
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "request_id": "chatcmpl-6e86f81c-a1c7-432b-bebf-44764b684b84",
+          "input_tokens": 1723,
+          "output_tokens": 159,
+          "cost_usd": null,
+          "latency_s": 1.446949,
+          "error": null,
+          "simulated": false,
+          "reasoning_tokens": 81,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "994",
+            "x-ratelimit-remaining-tokens": "4806",
+            "x-ratelimit-reset-tokens": "23.955s"
+          }
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T05:41:49.896926+00:00",
+      "model": "openai/gpt-oss-20b",
+      "message": "सौना कुन शाखामा छ?",
+      "history": [],
+      "result": {
+        "status": "answered",
+        "reply": "सौना बालुवाटार र झम्सिखेल शाखामा उपलब्ध छ।",
+        "evidence": [
+          {
+            "doc_id": "19-amenities.md",
+            "quote": "# Facilities and amenities\n\n| Facility             | Thamel | Baluwatar | Jhamsikhel |\n|----------------------|--------|-----------|------------|\n| Showers              | Yes    | Yes       | Yes        |\n| Changing rooms       | Yes    | Yes       | Yes        |\n| Sauna                | No     | Yes       | Yes        |\n| Day lockers (free)   | Yes    | Yes       | Yes        |\n| Rentable lockers     | 24     | 60        | 40         |\n| Spin studio          | No     | Yes       | No         |\n| Rooftop studio       | No     | No        | Yes        |\n| Water refill station | Yes    | Yes       | Yes        |\n| Towel service        | No     | No        | No         |\n\nThere is no steam room, no cold plunge, no physiotherapy room and no cafe inside any\nbranch. We do not sell protein powder, supplements or gym wear.\n\nSauna is included in Premium only. Plus and Basic members cannot buy sauna access\nseparately.\n\nRentable lockers at Thamel are often fully taken; ask the desk to be put on the waiting\nlist.\n"
+          }
+        ],
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        },
+        "language_mode": "ne_deva",
+        "retrieved": [
+          "19-amenities.md",
+          "04-membership-pricing.md",
+          "22-women-only-hours.md"
+        ],
+        "validation_error": null,
+        "rejected_response": null,
+        "local_processing_s": 0.000184,
+        "latency_s": 25.579443
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "request_id": "chatcmpl-4caff629-b513-42e7-b8d5-03713df5399c",
+          "input_tokens": 2231,
+          "output_tokens": 86,
+          "cost_usd": null,
+          "latency_s": 0.626625,
+          "error": null,
+          "simulated": false,
+          "reasoning_tokens": 33,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "993",
+            "x-ratelimit-remaining-tokens": "5610",
+            "x-ratelimit-reset-tokens": "17.925s"
+          }
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T05:42:15.478452+00:00",
+      "model": "openai/gpt-oss-20b",
+      "message": "Can I pay using eSewa?",
+      "history": [],
+      "result": {
+        "status": "answered",
+        "reply": "Yes, you can pay with eSewa. We also accept Khalti, Fonepay QR, Visa/Mastercard (with a 2% fee), bank transfer, and cash at the desk.",
+        "evidence": [
+          {
+            "doc_id": "13-payment-methods.md",
+            "quote": "# Payment methods\n\nWe accept:\n- eSewa\n- Khalti\n- Fonepay QR (scan at the desk)\n- Visa and Mastercard debit or credit cards - a 2% processing fee applies to card payments\n- Bank transfer to our NIC Asia Bank account (ask the desk for the account details)\n- Cash at the branch desk\n\nWe do not accept cheques, IME Pay, Amex, cryptocurrency, foreign currency, or international\ncards issued outside Nepal.\n\nThere is no instalment, EMI or pay-later option on any plan or package.\n\nReceipts are issued by email and are also available in the member app. For a VAT invoice in\na company name, give the company name and PAN to the desk at the time of payment - we\ncannot re-issue an invoice in a different name afterwards.\n"
+          }
+        ],
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        },
+        "language_mode": "en",
+        "retrieved": [
+          "13-payment-methods.md",
+          "07-free-trial.md",
+          "16-cancellation-refund.md"
+        ],
+        "validation_error": null,
+        "rejected_response": null,
+        "local_processing_s": 0.000183,
+        "latency_s": 2.035675
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "request_id": "chatcmpl-19f6d89a-00d2-4239-bbcf-5c54a4bb3c8f",
+          "input_tokens": 1606,
+          "output_tokens": 87,
+          "cost_usd": null,
+          "latency_s": 0.463773,
+          "error": null,
+          "simulated": false,
+          "reasoning_tokens": 11,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "992",
+            "x-ratelimit-remaining-tokens": "4210",
+            "x-ratelimit-reset-tokens": "28.425s"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -22,10 +22,14 @@ python -X utf8 webui.py --provider groq --model openai/gpt-oss-20b
 Stop the existing server with Ctrl+C before restarting and refresh the page.
 This override applies to the UI process; it does not edit `.env` or change the
 120B evaluation configuration. Expand Reply details to see the configured model.
-Six selected smoke checks are recorded in `results/ui_models/`; 20B returned an
-English answer to one romanized Nepali question and omitted the Premium-only
-sauna condition. It is available for testing, not a validated quality-equivalent
-replacement. Free-plan quotas still apply and no fallback is automatic.
+Selected smoke checks are recorded in `results/ui_models/`. An initial 20B
+reply drifted into English for a romanized question. Current source adds an
+explicit instruction for each language mode, Latin branch spellings for romanized
+replies and a local check for obvious English/script drift. A rejected language
+draft returns a romanized formatting-error message, without another model call.
+The check is a finite heuristic, not proof of Nepali fluency. Policy omissions
+such as the Premium-only sauna condition still need separate review. Free-plan
+quotas apply and no model fallback is automatic.
 
 Open **http://127.0.0.1:8765** in your browser. Keep the terminal running;
 press Ctrl+C to stop. If that port is occupied, add `--port 8766` and open the
@@ -67,7 +71,8 @@ One command runs/resumes the final comparison and writes cost estimates:
 python -X utf8 run_groq.py --retry-errors
 ```
 
-It writes `results/groq_final/`, reusing the complete recorded baseline from
+It starts/resumes a fresh `results/groq_language/` for the language revision,
+reusing the complete recorded baseline from
 `results/groq_full/` after verifying provider, model, data and baseline adapter.
 This saves new baseline inference; original requests, failures and usage remain
 in accounting. The fixed model is `openai/gpt-oss-120b` for both engines. There is
@@ -97,8 +102,10 @@ recorded price card, not the actual free-account bill.
 
 ## Results and review
 
-- `results/groq_final/`: final revised solution versus the verified recorded baseline;
-  currently incomplete due to the daily free token allowance. Resume with the command above.
+- `results/groq_language/`: destination for a full evaluation of current language
+  rules; not yet run. `--out` can choose another fresh directory.
+- `results/groq_final/`: preserved earlier document-ID revision, incomplete due to
+  free quota. It predates the language fix; current source must not be mixed into it.
 - `results/groq_full/`: preserved first complete 60-message comparison.
 - `results/groq_reviewed/`: intermediate quote-validation revision, preserved with
   its own source snapshot; do not attribute its results to the final source.
