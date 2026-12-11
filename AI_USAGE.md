@@ -1,8 +1,13 @@
 # AI tool disclosure
 
-OpenAI Codex assisted with the implementation and revision of the Python engine,
-evaluation harness, browser UI, tests, debugging and documentation. This was
-AI-assisted development; it is not presented as work completed without AI tools.
+I developed this project with AI assistance, using the assignment requirements
+to guide the work. I set the project direction and free-provider constraint,
+tested conversations in the UI, reviewed the replies and identified issues that
+needed correction, including follow-up context, language handling and sources.
+
+I used OpenAI Codex for code generation and revisions across the Python engine,
+evaluation harness, browser UI, tests and documentation, and for debugging help.
+The implementation was refined through those test-and-review iterations.
 
 Groq-hosted GPT-OSS 20B is used for the current chat and evaluation runs. Earlier
 experiments used GPT-OSS 120B and other documented provider/model combinations;

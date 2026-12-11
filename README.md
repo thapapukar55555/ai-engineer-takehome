@@ -164,6 +164,8 @@ The assessment is preserved in [TASK.md](TASK.md) and the
 
 ## AI tool disclosure
 
-OpenAI Codex assisted with implementation, tests, debugging and documentation.
-Groq-hosted GPT-OSS supplies model-generated replies. See [AI_USAGE.md](AI_USAGE.md)
-for the scope of assistance and review limitations.
+I developed this project with AI assistance. I directed the work, tested chat
+scenarios and used the results to guide corrections. OpenAI Codex assisted with
+code generation, debugging, tests and documentation; Groq-hosted GPT-OSS supplies
+model-generated replies. See [AI_USAGE.md](AI_USAGE.md) for contribution details
+and review limitations.
