@@ -29,7 +29,7 @@ GLOSSARY = {
     "holiday": "holidays दशैं दशैँ dashain बिदा",
     "trial": "परीक्षण parikshan", "free": "निःशुल्क निशुल्क nishulka",
     "booking": "book booked बुक बुकिङ",
-    "class": "classes क्लास कक्षा कक्षाहरू", "yoga": "योग yog",
+    "class": "classes क्लास कक्षा कक्षाहरू कक्षामा", "yoga": "योग yog",
     "sauna": "सौना", "boxing": "बक्सिङ बक्सिंग", "spin": "स्पिन cycling",
     "physiotherapy": "फिजियोथेरापी physio rehab rehabilitation",
     "parking": "पार्किङ पार्किंग", "pool": "swimming पौडी स्विमिङ",
@@ -43,7 +43,7 @@ GLOSSARY = {
     "women": "महिला महिलाका महिलाहरूका women-only महिला-only",
     "trainer": "trainers trasiners trianers instructor instructors coach coaches प्रशिक्षक", "personal": "व्यक्तिगत पर्सनल", "training": "प्रशिक्षण ट्रेनिङ",
     "health": "स्वास्थ्य injury injuries", "pregnant": "गर्भवती",
-    "age": "उमेर वर्ष years छोरा छोरालाई", "protein": "प्रोटिन", "powder": "पाउडर",
+    "age": "उमेर वर्ष वर्षको years छोरा छोरालाई", "protein": "प्रोटिन", "powder": "पाउडर",
     "equipment": "उपकरण ट्रेडमिल treadmill", "online": "अनलाइन recorded",
     "location": "locations located addresses address kaha कहाँ", "contact": "सम्पर्क फोन phone",
 }

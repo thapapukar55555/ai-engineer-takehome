@@ -17,6 +17,8 @@ from .followups import resolve
 from .trainers import trainer_reply
 from .grounding import unsupported_clock_times
 from .business import business_reply
+from .freeze import freeze_reply
+from .offerings import unlisted_package
 
 SCHEMA = {
     "type": "json_schema",
@@ -209,12 +211,18 @@ class Engine:
         query, answer_branch = resolve(message, recent, self.profile)
         context = self.retriever.retrieve(query)
         prepared = time.perf_counter()
-        price = (business_reply(query, mode, answer_branch, context)
+        price = (unlisted_package(query, mode, self.retriever.documents, self.contact_doc, self.support_email)
+                 or business_reply(query, mode, answer_branch, context)
                  or opening_hours(query, mode, answer_branch, context)
                  or monthly_price(query, mode, answer_branch, context)
                  or trainer_reply(query, mode, context)
+                 or freeze_reply(query, mode, context)
                  or policy_reply(query, mode, fields, context))
         if price:
+            # An absence check may add its verified contact source separately
+            # from the top-ranked topic documents.
+            if self.contact_doc and any(e["doc_id"] == self.contact_doc.id for e in price["evidence"]) and self.contact_doc not in context:
+                context.append(self.contact_doc)
             if self.support_email and self.support_email in price["reply"] and self.contact_doc.id not in {e["doc_id"] for e in price["evidence"]}:
                 price["evidence"].append({"doc_id": self.contact_doc.id, "quote": self.contact_doc.text})
                 if self.contact_doc not in context:

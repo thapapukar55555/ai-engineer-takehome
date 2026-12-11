@@ -153,15 +153,15 @@ def policy_reply(message, mode, fields, documents):
             return answer(text, [refund, transfer], "late_cancellation_rules")
 
     payment = docs.get("13-payment-methods.md")
-    if payment and not multi and not query & {"refund", "discount", "booking", "corporate", "price"}:
+    if payment and "instalments" in query and not query & {"refund", "discount", "booking", "corporate", "price", "pool", "sauna", "class", "esewa", "khalti"}:
+        if "There is no instalment, EMI or pay-later option on any plan or package" in payment.text:
+            return answer(render(mode, "There is no instalment, EMI or pay-later option on any plan or package.", "कुनै योजना वा प्याकेजमा किस्ता, EMI वा पछि तिर्ने सुविधा छैन।", "Kunai plan wa package ma kista, EMI wa pay-later ko subidha chhaina."), [payment], "payment_method")
+    if payment and not multi and not query & {"refund", "discount", "booking", "corporate", "price", "instalments"}:
         if "esewa" in query and "- eSewa\n" in payment.text:
             text = render(mode, "Yes, eSewa is accepted.", "इसेवाबाट तिर्न मिल्छ।", "Ho, eSewa bata tirna milchha.")
             return answer(text, [payment], "payment_method")
         if "ime" in query and "We do not accept cheques, IME Pay" in payment.text:
             text = render(mode, "IME Pay is not accepted.", "IME Pay बाट तिर्न मिल्दैन।", "IME Pay bata tirna mildaina.")
-            return answer(text, [payment], "payment_method")
-        if "instalments" in query and "There is no instalment, EMI or pay-later option on any plan or package" in payment.text:
-            text = render(mode, "There is no instalment, EMI or pay-later option on any plan or package.", "कुनै योजना वा प्याकेजमा किस्ता, EMI वा पछि तिर्ने सुविधा छैन।", "Kunai plan wa package ma kista, EMI wa pay-later ko subidha chhaina.")
             return answer(text, [payment], "payment_method")
 
     about = docs.get("01-about.md")

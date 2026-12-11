@@ -59,6 +59,10 @@ def resolve(message, history, profile):
     else:
         plans = set()
     query = message
+    # 'Half now, half next month' is an instalment enquiry, not a price
+    # calculation. Keep this compound interpretation out of the word glossary.
+    if "payment" in terms and "half" in raw and raw & {"now", "next", "later"}:
+        query += " instalments"
     if hint and hint not in terms:
         query += " " + hint
     if branch and branch.casefold() not in query.casefold():
