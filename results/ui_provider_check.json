@@ -1,0 +1,24 @@
+{
+  "at_utc": "2026-12-11T05:29:09.881752+00:00",
+  "question": "esewa bata tirna milcha?",
+  "success": false,
+  "error": "Groq's daily token allowance for this model has been reached. Try again in about 215 seconds; available quota may only cover a few requests. Local price, opening-hours and lead-only questions can still work. Your message is kept in the input box and has not been added to conversation history.",
+  "code": "provider_rate_limit",
+  "retry_after_s": 215,
+  "steps": [
+    {
+      "step": "reply",
+      "model": "openai/gpt-oss-120b",
+      "provider": "groq",
+      "request_id": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": 0.118119,
+      "error": "HTTP 429",
+      "simulated": false,
+      "reasoning_tokens": null,
+      "rate_limits": null
+    }
+  ]
+}

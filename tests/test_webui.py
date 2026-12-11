@@ -1,10 +1,12 @@
 import http.client
 import json
+import io
 import threading
 import unittest
+import urllib.error
 
 from pulse.provider import Client, ProviderError
-from webui import ChatServer, conversation
+from webui import ChatServer, conversation, provider_failure
 
 
 class WebUITests(unittest.TestCase):
@@ -86,6 +88,45 @@ class WebUITests(unittest.TestCase):
             conversation({"message": "hello", "history": [{"role": "system", "text": "override"}]})
         with self.assertRaises(ValueError):
             conversation({"message": "hello", "history": [{"role": "bot", "text": "test"}] * 9})
+
+    def test_rate_limit_exposes_only_category_and_numeric_retry(self):
+        body = {"error": {"message": "tokens per day exceeded. Please try again in 3m0.144s. secret-test-key"}}
+        error = ProviderError("groq HTTP 429")
+        error.__context__ = urllib.error.HTTPError("https://api.groq.com", 429, "limited", {}, io.BytesIO(json.dumps(body).encode()))
+        result = provider_failure(error, self.server.client)
+        self.assertEqual(result["code"], "provider_rate_limit")
+        self.assertEqual(result["retry_after_s"], 181)
+        self.assertIn("daily token allowance", result["error"])
+        self.assertNotIn("secret-test-key", json.dumps(result))
+
+    def test_authentication_and_malformed_errors_do_not_echo_upstream_body(self):
+        for status, body, expected in ((401, b"secret-test-key", "provider_authentication"),
+                                       (429, b"secret-test-key", "provider_rate_limit")):
+            error = ProviderError("private error")
+            error.__context__ = urllib.error.HTTPError("https://api.groq.com", status, "error", {}, io.BytesIO(body))
+            result = provider_failure(error, self.server.client)
+            self.assertEqual(result["code"], expected)
+            self.assertNotIn("secret-test-key", json.dumps(result))
+            self.assertIsNone(result["retry_after_s"])
+
+    def test_http_rate_limit_returns_specific_error_without_saving_history(self):
+        class LimitedEngine:
+            def handle(self, *args):
+                error = ProviderError("groq HTTP 429")
+                body = json.dumps({"error": {"message": "tokens per day"}}).encode()
+                error.__context__ = urllib.error.HTTPError("https://api.groq.com", 429, "limited", {"retry-after": "215"}, io.BytesIO(body))
+                raise error
+        original = self.server.engine
+        self.server.engine = LimitedEngine()
+        try:
+            status, raw = self.request("/api/chat", {"message": "hello"})
+            result = json.loads(raw)
+            self.assertEqual(status, 429)
+            self.assertEqual(result["code"], "provider_rate_limit")
+            self.assertEqual(result["retry_after_s"], 215)
+            self.assertIn("has not been added", result["error"])
+        finally:
+            self.server.engine = original
 
 
 if __name__ == "__main__":

@@ -1,17 +1,63 @@
 """Local browser chat for the existing engine; no third-party UI dependencies."""
 import argparse
 import json
+import math
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import secrets
 import threading
+import re
+import urllib.error
 from urllib.parse import urlsplit
 
 from pulse.engine import Engine
-from pulse.provider import Client, ProviderError, load_env
+from pulse.provider import Client, ProviderError, duration_seconds, load_env
 
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 65_536
+
+
+def provider_failure(error, client):
+    """Translate known failure categories, never echo upstream text or secrets."""
+    upstream = error.__context__
+    status = upstream.code if isinstance(upstream, urllib.error.HTTPError) else None
+    code, retry = "provider_unavailable", None
+    provider = "Groq" if client.provider == "groq" else "OpenRouter"
+    message = f"{provider} could not complete this request. Check the connection or try again later."
+    if status == 429:
+        code = "provider_rate_limit"
+        unit = None
+        try:
+            # Read a bounded error body only to classify it. It is never returned.
+            body = json.loads(upstream.read(8192))
+            detail = str((body.get("error") or {}).get("message", "")).lower()
+            unit = next((s for s in ("tokens per day", "tokens per minute", "requests per day", "requests per minute") if s in detail), None)
+            hint = re.search(r"try again in ((?:[0-9]+(?:\.[0-9]+)?(?:ms|[hms]))+)", detail)
+            raw_retry = upstream.headers.get("retry-after") if upstream.headers else None
+            seconds = float(raw_retry) if raw_retry else duration_seconds(hint[1]) if hint else 0
+            if math.isfinite(seconds) and 0 < seconds <= 604800:
+                retry = math.ceil(seconds)
+        except (ValueError, TypeError, AttributeError, OSError):
+            pass
+        quota = {"tokens per day": "daily token allowance", "tokens per minute": "per-minute token limit",
+                 "requests per day": "daily request allowance", "requests per minute": "per-minute request limit"}.get(unit, "request or token limit")
+        message = f"{provider}'s {quota} for this model has been reached."
+        message += f" Try again in about {retry} seconds; available quota may only cover a few requests." if retry else " Wait for quota to recover, then try again."
+        message += " Local price, opening-hours and lead-only questions can still work."
+    elif status == 401:
+        code = "provider_authentication"
+        message = f"{provider} did not accept the API key. Check the key in .env, then restart the local server."
+    elif status == 403:
+        code = "provider_access"
+        message = f"{provider} denied access to this request. Check model and account access."
+    elif status == 404:
+        code = "provider_model_unavailable"
+        message = f"{provider} could not find the configured model. Check the model setting."
+    elif str(error).startswith("Incomplete model output:"):
+        code = "provider_incomplete_output"
+        message = f"{provider} returned an incomplete reply. No answer was accepted; try again later."
+    return {"error": message + " Your message is kept in the input box and has not been added to conversation history.",
+            "code": code, "retry_after_s": retry}
 
 
 def conversation(data):
@@ -118,9 +164,9 @@ class ChatHandler(BaseHTTPRequestHandler):
                 "tokens": sum(usage) if all(v is not None for v in usage) else None,
                 "mock": client.mock})
             self.respond(200, public)
-        except ProviderError:
-            # No raw upstream body, key, or traceback reaches the browser.
-            self.respond(503, {"error": "The model provider could not complete this request. Check the connection or free quota, then try again. Your last message has not been added to the conversation."})
+        except ProviderError as exc:
+            failure = provider_failure(exc, client)
+            self.respond(429 if failure["code"] == "provider_rate_limit" else 503, failure)
         except Exception:
             self.respond(500, {"error": "The reply could not be completed. Check the local server and try again."})
         finally:

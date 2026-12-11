@@ -20,7 +20,9 @@ Type in English, Nepali or romanized Nepali, or use an example question. Replies
 have expandable sources, current-message lead fields, request counts and latency.
 New conversation clears the tab's history. There is no account lookup, booking,
 CRM write, database or transcript persistence. Live questions, recent history and
-retrieved KB context are sent to the selected provider. Keys stay in Python.
+retrieved KB context are sent to the selected provider. Keys stay in Python. Provider errors distinguish rate limits, key/access
+problems and incomplete replies. Rate-limit messages include the provider retry
+estimate when available; quota recovery may only allow a few requests.
 
 Offline preview (AI routes return placeholders, not real model answers):
 
