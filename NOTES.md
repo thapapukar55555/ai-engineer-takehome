@@ -29,6 +29,9 @@ questions, and compose basic name/address/monthly-price replies with each source
 Later UI checks added full freeze-policy parsing, the half-now/half-next-month
 instalment paraphrase, Nepali age suffixes, and an absence guard for an unlisted
 weight-loss package. Missing documentation must remain unknown, not a denial.
+Annual pricing reads the 12-month table and annual surcharge, with registration
+waived; transfer replies retain all conditions. Trial-booking prompts reuse
+recent customer-provided fields without reporting them as newly extracted leads.
 
 Older complete 120B runs remain in `results/groq_full/` and `results/groq_reviewed/`.
 Their historical measurements below do not describe the current 20B revision.

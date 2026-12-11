@@ -32,6 +32,7 @@ def resolve(message, history, profile):
     # to the last topic. Do not use it alone as a follow-up signal.
     dependent |= len(raw) <= 10 and bool(raw & {"it", "that", "tyo", "tesko", "त्यो"})
     dependent |= len(raw) <= 4 and bool(raw & {"male", "female", "purush", "mahila", "पुरुष", "महिला"}) and not raw & {"member", "members", "membership"}
+    dependent |= len(raw) <= 10 and not hint and bool(raw & {"documents", "paperwork", "conditions", "requirements", "कागजात"})
     branch = extract_leads(message, profile)["preferred_branch"]
     # Stop at the most recent independent customer topic. Bot replies never
     # provide facts, names, numbers or a branch for the resolved question.

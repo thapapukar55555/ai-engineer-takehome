@@ -10,7 +10,7 @@ from decimal import Decimal
 from .leads import BRANCHES, ascii_digits, extract_leads, language_mode, words
 from .provider import Client
 from .retrieval import Retriever, tokens
-from .pricing import monthly_price
+from .pricing import monthly_price, annual_price
 from .hours import opening_hours
 from .policies import policy_reply
 from .followups import resolve
@@ -19,6 +19,7 @@ from .grounding import unsupported_clock_times
 from .business import business_reply
 from .freeze import freeze_reply
 from .offerings import unlisted_package
+from .transfers import transfer_reply
 
 SCHEMA = {
     "type": "json_schema",
@@ -211,13 +212,25 @@ class Engine:
         query, answer_branch = resolve(message, recent, self.profile)
         context = self.retriever.retrieve(query)
         prepared = time.perf_counter()
+        # Conversation details help avoid asking for the same trial-booking
+        # field again. The returned lead_fields still describe only this message.
+        booking_fields = dict(fields)
+        if "trial" in set(tokens(query)):
+            for turn in reversed(recent):
+                if turn["role"] == "customer":
+                    prior = extract_leads(turn["text"], self.profile)
+                    for key, value in prior.items():
+                        if booking_fields[key] is None:
+                            booking_fields[key] = value
         price = (unlisted_package(query, mode, self.retriever.documents, self.contact_doc, self.support_email)
                  or business_reply(query, mode, answer_branch, context)
                  or opening_hours(query, mode, answer_branch, context)
+                 or annual_price(query, mode, answer_branch, context)
                  or monthly_price(query, mode, answer_branch, context)
                  or trainer_reply(query, mode, context)
                  or freeze_reply(query, mode, context)
-                 or policy_reply(query, mode, fields, context))
+                 or transfer_reply(query, mode, context)
+                 or policy_reply(query, mode, booking_fields, context))
         if price:
             # An absence check may add its verified contact source separately
             # from the top-ranked topic documents.

@@ -11,6 +11,55 @@ from .leads import ascii_digits, words
 from .retrieval import Document, tokens
 
 
+def annual_price(message, mode, branch, documents):
+    """Read the 12-month column and its annual surcharge, not 12 monthly fees."""
+    raw, query = set(words(message)), set(tokens(message))
+    annual = bool(raw & {"annual", "annually", "yearly"}) or bool(re.search(r"\b12[ -]*months?\b", message, re.I))
+    if not annual or not ("price" in query or {"how", "much"} <= raw):
+        return None
+    if query & {"discount", "refund", "cancel", "freeze", "transfer", "class", "personal", "payment", "corporate", "trial", "sauna", "location", "hours", "parking", "health", "age", "online"}:
+        return None
+    if raw & {"locker", "lockers", "addon", "add", "access", "negotiate", "name", "where"} or {"all", "branch"} <= query:
+        return None
+    selected = query & {"basic", "plus", "premium"}
+    if len(selected) != 1:
+        return None
+    plan = next(iter(selected)).title()
+    doc = next((d for d in documents if d.id == "04-membership-pricing.md"), None)
+    if not doc or not re.search(r"\|\s*Monthly\s*\|\s*3 months\s*\|\s*6 months\s*\|\s*12 months\s*\|", doc.text):
+        return None
+    if "Waived on 12-month plans." not in doc.text or "include VAT" not in doc.text:
+        return None
+    rows = [[c.strip() for c in line.strip("|").split("|")] for line in doc.text.splitlines() if line.startswith("|")]
+    value = next((r[-1] for r in rows if len(r) == 6 and r[0] == plan), "")
+    if not re.fullmatch(r"[0-9,]+", value):
+        return None
+    surcharge = re.search(r"Premium membership at \*\*([^*]+)\*\* costs an extra \*\*NPR [0-9,]+ per month\*\* \(NPR ([0-9,]+) extra\s+on a 12-month plan\)", doc.text)
+    if not surcharge or "Basic and Plus have no branch\nsurcharge anywhere" not in doc.text:
+        return None
+    if plan == "Premium" and not branch:
+        return None
+    base = int(value.replace(",", ""))
+    extra = int(surcharge[2].replace(",", "")) if plan == "Premium" and branch == surcharge[1] else 0
+    place = branch or "all branches"
+    if mode == "ne_deva":
+        places = {"Thamel": "थमेल", "Baluwatar": "बालुवाटार", "Jhamsikhel": "झम्सिखेल", "all branches": "सबै शाखा"}
+        text = f"{places[place]}मा {plan} को १२ महिनाको शुल्क रु. {base:,}"
+        text += f" + {extra:,} = {base + extra:,} हुन्छ (सदस्यता र शाखा शुल्क)।" if extra else " हुन्छ।"
+        text += " १२ महिनाको योजनामा दर्ता शुल्क छुट छ। मूल्यमा VAT समावेश छ।"
+        text = text.translate(str.maketrans("0123456789", "०१२३४५६७८९"))
+    elif mode == "ne_latin":
+        text = f"{place} ma {plan} ko 12 mahina ko NPR {base:,}"
+        text += f" + {extra:,} = {base + extra:,} parchha (membership ra branch surcharge)." if extra else " parchha."
+        text += " 12 mahina ko plan ma registration fee chhut chha. Price ma VAT samabesh chha."
+    else:
+        text = f"{plan} at {place} for 12 months: NPR {base:,}"
+        text += f" + {extra:,} = {base + extra:,} (membership and branch surcharge)." if extra else "."
+        text += " Registration is waived on 12-month plans. Prices include VAT."
+    return {"status": "answered", "reply": text, "evidence": [{"doc_id": doc.id, "quote": doc.text}],
+            "route": "annual_price", "validation_error": None, "rejected_response": None}
+
+
 def monthly_price(message: str, mode: str, branch: str | None, documents: list[Document]) -> dict | None:
     query = set(tokens(message))
     raw_words = set(words(message))
