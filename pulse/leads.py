@@ -107,5 +107,5 @@ def language_mode(message: str) -> str:
     latin_letters = sum(c.isascii() and c.isalpha() for c in message)
     if deva_letters > 0:
         return "ne_deva" if deva_letters >= latin_letters else "mixed"
-    romanized = {"mero", "ma", "kati", "parcha", "parchha", "chha", "cha", "chhaina", "tapai", "khulcha", "bata", "garna", "milcha", "aaitabar", "malai", "dinus", "sanga", "garne", "bhaneko"}
+    romanized = {"mero", "ma", "kati", "parcha", "parchha", "chha", "cha", "chhaina", "tapai", "khulcha", "bata", "garna", "milcha", "aaitabar", "malai", "dinus", "sanga", "garne", "bhaneko", "ani", "chai"}
     return "ne_latin" if set(words(message)) & romanized else "en"

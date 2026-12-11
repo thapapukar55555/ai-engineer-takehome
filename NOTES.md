@@ -14,6 +14,16 @@ all-branch hours with an order ID, and changed source times. The saved 49/60 run
 predates this fix; source checks prevent resuming it with changed code. A new
 output directory is required to evaluate the latest revision.
 
+Follow-up fixes use the last eight conversation messages to resolve topic and
+branch hints from customer turns. Earlier bot claims are not retrieval evidence
+or lead fields. The reported weekly-hours and trainer/female/male sequence is
+covered by offline regression tests, including romanized and Devanagari replies.
+Trainer availability/roster guidance is source-checked locally; absent male
+availability is described as unknown. Model clock times must occur in the cited
+source, and refusal contacts are read from the contact document and cited.
+These checks do not establish general semantic entailment for every model reply;
+the full quality review is still required.
+
 Older complete 120B runs remain in `results/groq_full/` and `results/groq_reviewed/`.
 Their historical measurements below do not describe the current 20B revision.
 

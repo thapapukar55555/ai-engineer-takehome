@@ -41,7 +41,7 @@ GLOSSARY = {
     "transfer": "transferring हस्तान्तरण", "discount": "discounts छुट chhut offer offers",
     "student": "विद्यार्थी college", "corporate": "कर्पोरेट कर्मचारी staff employees",
     "women": "महिला महिलाका महिलाहरूका women-only महिला-only",
-    "trainer": "trainers प्रशिक्षक", "personal": "व्यक्तिगत पर्सनल", "training": "प्रशिक्षण ट्रेनिङ",
+    "trainer": "trainers instructor instructors coach coaches प्रशिक्षक", "personal": "व्यक्तिगत पर्सनल", "training": "प्रशिक्षण ट्रेनिङ",
     "health": "स्वास्थ्य injury injuries", "pregnant": "गर्भवती",
     "age": "उमेर वर्ष years छोरा छोरालाई", "protein": "प्रोटिन", "powder": "पाउडर",
     "equipment": "उपकरण ट्रेडमिल treadmill", "online": "अनलाइन recorded",
@@ -102,6 +102,10 @@ class Retriever:
         if schedule and "hours" in query_tokens and not query_tokens & {"women", "class", "yoga", "trial", "sauna", "spin", "training"}:
             if schedule.id not in {d.id for d in selected}:
                 selected = [schedule, *selected][:top_k]
+        roster = by_prefix.get("10")
+        if roster and "trainer" in query_tokens and not query_tokens & {"personal", "training", "price", "booking", "trial", "health", "age"}:
+            if roster.id not in {d.id for d in selected}:
+                selected = [roster, *selected][:top_k]
         # Refund answers refer to a separate transfer policy. Keep that dependency
         # intact rather than letting a high keyword score drop its conditions.
         refund = next((d for d in selected if d.id == "16-cancellation-refund.md"), None)

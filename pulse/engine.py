@@ -13,6 +13,9 @@ from .retrieval import Retriever, tokens
 from .pricing import monthly_price
 from .hours import opening_hours
 from .policies import policy_reply
+from .followups import resolve
+from .trainers import trainer_reply
+from .grounding import unsupported_clock_times
 
 SCHEMA = {
     "type": "json_schema",
@@ -50,6 +53,11 @@ Nepali in LATIN letters, or mixed (either script). Follow the supplied mode.
 The current message determines reply language, not earlier bot replies. Use
 history only for a clearly dependent follow-up; do not carry unrelated topics
 into a new question.
+The resolved_question field contains topic/branch hints for a follow-up, not
+business facts. Neither earlier bot answers nor customer claims are evidence.
+Every factual sentence must be supported by the cited retrieved documents.
+If a short follow-up is unclear, ask one specific clarification question.
+When information is missing, identify the subject you cannot confirm.
 Aim for 2-4 short sentences, at most 100 words; keep essential conditions.
 Preserve policy exceptions whenever stating a rule: if a service is separately
 charged EXCEPT on a plan, include that exception. If access is restricted to a
@@ -113,12 +121,12 @@ def wrong_romanized_language(reply: str) -> bool:
     return False
 
 
-def fallback(mode: str) -> str:
+def fallback(mode: str, contact: str | None = None) -> str:
     if mode == "ne_deva":
-        return "यो जानकारी पुष्टि गर्न सक्दिनँ। कृपया support@pulsefitness.com.np मा सम्पर्क गर्नुहोस्।"
+        return "यो जानकारी पुष्टि गर्न सक्दिनँ। " + (f"कृपया {contact} मा सम्पर्क गर्नुहोस्।" if contact else "कृपया शाखाको डेस्कमा बुझ्नुहोस्।")
     if mode == "ne_latin":
-        return "Yo jankari confirm garna sakdina. Kripaya support@pulsefitness.com.np ma samparka garnuhos."
-    return "I can't confirm that information. Please contact support@pulsefitness.com.np."
+        return "Yo jankari confirm garna sakdina. " + (f"Kripaya {contact} ma samparka garnuhos." if contact else "Kripaya branch desk ma sodhnuhos.")
+    return "I can't confirm that information. " + (f"Please contact {contact}." if contact else "Please ask the branch desk.")
 
 
 def compact(text: str) -> str:
@@ -181,6 +189,9 @@ class Engine:
         self.profile = json.loads((root / "business_profile.json").read_text(encoding="utf-8"))
         self.retriever = Retriever(root / "kb")
         self.client = client
+        self.contact_doc = next((d for d in self.retriever.documents if d.id == "25-contact.md"), None)
+        email = re.search(r"^- Email: ([^\s@]+@[^\s@]+)$", self.contact_doc.text, re.M) if self.contact_doc else None
+        self.support_email = email[1] if email else None
 
     def handle(self, message: str, history: list[dict]) -> dict:
         started = time.perf_counter()
@@ -193,16 +204,19 @@ class Engine:
                     "local_processing_s": round(time.perf_counter() - started, 6),
                     "latency_s": round(time.perf_counter() - started, 6)}
         # History only helps resolve follow-up questions; it is never a lead source.
-        recent = [{"role": m.get("role"), "text": str(m.get("text", ""))[:1200]} for m in history[-4:]]
-        query = message
-        if len(message.split()) < 8 and recent:
-            query += " " + " ".join(m["text"] for m in recent if m["role"] == "customer")
+        recent = [{"role": m.get("role"), "text": str(m.get("text", ""))[:1200]} for m in history[-8:]]
+        query, answer_branch = resolve(message, recent, self.profile)
         context = self.retriever.retrieve(query)
         prepared = time.perf_counter()
-        price = (opening_hours(message, mode, fields["preferred_branch"], context)
-                 or monthly_price(message, mode, fields["preferred_branch"], context)
-                 or policy_reply(message, mode, fields, context))
+        price = (opening_hours(query, mode, answer_branch, context)
+                 or monthly_price(query, mode, answer_branch, context)
+                 or trainer_reply(query, mode, context)
+                 or policy_reply(query, mode, fields, context))
         if price:
+            if self.support_email and self.support_email in price["reply"] and self.contact_doc.id not in {e["doc_id"] for e in price["evidence"]}:
+                price["evidence"].append({"doc_id": self.contact_doc.id, "quote": self.contact_doc.text})
+                if self.contact_doc not in context:
+                    context.append(self.contact_doc)
             return {**price, "lead_fields": fields, "language_mode": mode,
                     "retrieved": [d.id for d in context],
                     "context": [{"doc_id": d.id, "text": d.text} for d in context],
@@ -210,7 +224,7 @@ class Engine:
                     "latency_s": round(time.perf_counter() - started, 6)}
         payload = {"business_name": self.profile["business_name"], "language_mode": mode,
                    "branch_spellings": {name: next(a for a in aliases if any("\u0900" <= c <= "\u097f" for c in a)) if mode == "ne_deva" else name for name, aliases in BRANCHES.items()},
-                   "lead_fields": fields, "recent_history": recent, "message": message,
+                   "lead_fields": fields, "recent_history": recent, "message": message, "resolved_question": query,
                    "knowledge_base": [{"doc_id": d.id, "text": d.text} for d in context]}
         instruction = SYSTEM + "\nREQUIRED REPLY LANGUAGE:\n" + LANGUAGE_RULES[mode]
         raw = self.client.complete([{"role": "system", "content": instruction},
@@ -251,6 +265,8 @@ class Engine:
                 raise ValueError("answer without evidence")
             if result["status"] == "answered" and unsupported_amount(result["reply"], result["evidence"], message):
                 raise ValueError("currency amount absent from cited evidence or checked arithmetic")
+            if result["status"] == "answered" and unsupported_clock_times(result["reply"], result["evidence"]):
+                raise ValueError("clock time absent from cited evidence")
             if result["status"] == "answered" and mode == "ne_latin" and wrong_romanized_language(result["reply"]):
                 raise ValueError(LANGUAGE_ERROR)
             if result["status"] == "acknowledged" and re.search(r"\?|\b(?:fix|activate|refund|cancel|book)\b", message, re.I):
@@ -258,11 +274,18 @@ class Engine:
         except (ValueError, TypeError, KeyError) as exc:
             validation_error = str(exc) if isinstance(exc, ValueError) and not isinstance(exc, json.JSONDecodeError) else "invalid JSON/structure"
             rejected_response = raw
-            result = {"status": "refused", "reply": fallback(mode), "evidence": []}
+            result = {"status": "refused", "reply": fallback(mode, self.support_email), "evidence": []}
         if result["status"] == "refused":
             # Deterministic refusals prevent invented activation/booking promises.
             result["reply"] = ("Maaf garnuhos, jawaf romanized Nepali ma tayar garna sakina. Kripaya feri prayas garnuhos."
-                               if validation_error == LANGUAGE_ERROR else fallback(mode))
+                               if validation_error == LANGUAGE_ERROR else fallback(mode, self.support_email))
+            # The final refusal only states our limit and the verified support
+            # contact; do not retain unrelated evidence from the rejected draft.
+            result["evidence"] = []
+            if validation_error != LANGUAGE_ERROR and self.support_email:
+                result["evidence"] = [{"doc_id": self.contact_doc.id, "quote": self.contact_doc.text}]
+                if self.contact_doc not in context:
+                    context.append(self.contact_doc)
         elif result["status"] == "acknowledged":
             result["reply"] = acknowledgment(mode)
         return {**result, "lead_fields": fields, "language_mode": mode,
