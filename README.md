@@ -38,6 +38,14 @@ python -X utf8 chat.py --provider groq --interactive
 The terminal command uses the model configured in `.env`. Add
 `GROQ_MODEL=openai/gpt-oss-20b` there to select the same model as the browser command.
 
+## Interface
+
+The local browser prototype has responsive layouts for mobile, tablet and desktop.
+It includes example-question buttons, keyboard submission, expandable source
+panels, loading feedback and conversation reset. Hover/focus transitions and
+smooth chat scrolling provide interaction feedback; reduced-motion preferences
+are respected. See [UI checks](docs/ui-checks.md) for breakpoints and verification.
+
 ## Evaluation
 
 Run or resume the 20B baseline and solution comparison:
@@ -93,3 +101,8 @@ separate from provider billing; unreported usage or cost remains unknown.
 See [SOLUTION.md](SOLUTION.md) for additional commands,
 [TASK.md](TASK.md) for the assessment requirements, and the
 [original assignment README](docs/assignment-readme.md) for the dataset format.
+
+## AI tool disclosure
+
+OpenAI Codex assisted with implementation, tests, debugging and documentation.
+See [AI_USAGE.md](AI_USAGE.md) for the scope of assistance and review limitations.
