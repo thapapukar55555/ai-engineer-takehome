@@ -23,6 +23,9 @@ availability is described as unknown. Model clock times must occur in the cited
 source, and refusal contacts are read from the contact document and cited.
 These checks do not establish general semantic entailment for every model reply;
 the full quality review is still required.
+Additional regression cases separate trainer counts from gender availability,
+prevent existential "there" from carrying a previous price topic into branch
+questions, and compose basic name/address/monthly-price replies with each source.
 
 Older complete 120B runs remain in `results/groq_full/` and `results/groq_reviewed/`.
 Their historical measurements below do not describe the current 20B revision.

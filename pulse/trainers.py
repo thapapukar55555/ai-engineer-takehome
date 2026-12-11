@@ -15,7 +15,23 @@ def trainer_reply(message, mode, documents):
     docs = {d.id: d for d in documents}
     roster = docs.get("10-class-schedule.md")
     female = docs.get("22-women-only-hours.md")
-    if raw & {"male", "purush", "पुरुष"}:
+    male_query = bool(raw & {"male", "purush", "पुरुष"})
+    female_query = bool(raw & {"female", "mahila", "महिला"})
+    roster_known = roster and "Individual trainer rosters change weekly and are posted at the branch desk." in roster.text
+    female_known = female and "Female trainers are available at all three branches." in female.text and "the roster changes weekly." in female.text
+    if ("how many" in message.casefold() or raw & {"count", "number", "jana", "जना", "कतिजना"} or "kati" in raw) and roster_known:
+        return {**answer(render(mode,
+            "The supplied information does not give trainer counts or a male/female breakdown. Trainer rosters change weekly and are posted at the branch desk; please ask the desk for current numbers.",
+            "उपलब्ध जानकारीमा प्रशिक्षकको संख्या वा महिला/पुरुषको छुट्टाछुट्टै संख्या दिइएको छैन। प्रशिक्षकको तालिका हरेक हप्ता बदलिन्छ र शाखाको डेस्कमा राखिन्छ; हालको संख्या डेस्कमा बुझ्नुहोस्।",
+            "Upalabdha jankari ma trainer ko sankhya wa male/female ko chhuttachhuttai sankhya diyeko chhaina. Trainer ko roster harek hapta badlinchha ra branch desk ma rakhinchha; ahileko sankhya desk ma sodhnuhos."), [roster], "trainer_count"), "status": "refused"}
+    if male_query and female_query:
+        if female_known and roster_known:
+            return answer(render(mode,
+                "Female trainers are available at all three branches. The supplied information does not confirm male-trainer availability. Rosters change weekly; please ask the branch desk for the current roster.",
+                "तीनवटै शाखामा महिला प्रशिक्षक उपलब्ध छन्। उपलब्ध जानकारीमा पुरुष प्रशिक्षकको उपलब्धता पुष्टि गरिएको छैन। तालिका हरेक हप्ता बदलिन्छ; हालको तालिका शाखाको डेस्कमा बुझ्नुहोस्।",
+                "Tinai branch ma female trainer upalabdha chhan. Upalabdha jankari ma male trainer ko availability confirm gareko chhaina. Roster harek hapta badlinchha; ahileko roster branch desk ma sodhnuhos."), [female, roster], "trainer_availability")
+        return None
+    if male_query:
         # No positive or negative availability claim follows from KB silence.
         if roster and "Individual trainer rosters change weekly and are posted at the branch desk." in roster.text:
             text = render(mode,
@@ -24,7 +40,7 @@ def trainer_reply(message, mode, documents):
                 "Male trainer ko barema sodhnubhako ho bhane, upalabdha jankari bata uniharuko availability confirm garna sakdina. Trainer ko roster harek hapta badlinchha ra branch desk ma rakhinchha; ahileko roster desk ma sodhnuhos.")
             return {**answer(text, [roster], "trainer_availability"), "status": "refused"}
         return None
-    if raw & {"female", "mahila", "महिला"}:
+    if female_query:
         if female and "Female trainers are available at all three branches." in female.text and "the roster changes weekly." in female.text:
             return answer(render(mode,
                 "Female trainers are available at all three branches. Their roster changes weekly; ask the desk which days they are on.",

@@ -16,6 +16,7 @@ from .policies import policy_reply
 from .followups import resolve
 from .trainers import trainer_reply
 from .grounding import unsupported_clock_times
+from .business import business_reply
 
 SCHEMA = {
     "type": "json_schema",
@@ -208,7 +209,8 @@ class Engine:
         query, answer_branch = resolve(message, recent, self.profile)
         context = self.retriever.retrieve(query)
         prepared = time.perf_counter()
-        price = (opening_hours(query, mode, answer_branch, context)
+        price = (business_reply(query, mode, answer_branch, context)
+                 or opening_hours(query, mode, answer_branch, context)
                  or monthly_price(query, mode, answer_branch, context)
                  or trainer_reply(query, mode, context)
                  or policy_reply(query, mode, fields, context))

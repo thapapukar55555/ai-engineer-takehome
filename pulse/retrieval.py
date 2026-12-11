@@ -19,7 +19,7 @@ GLOSSARY = {
     "price": "cost costs charge charges prices pricing शुल्क मूल्य मुल्य mulya parcha parchha parne पर्छ लाग्छ कति kati",
     "monthly": "मासिक महिना महिनाको month",
     "premium": "प्रिमियम", "plus": "प्लस", "basic": "बेसिक",
-    "branch": "branches शाखा शाखामा शाखामा sakha shakha",
+    "branch": "branches brnahces brances शाखा शाखामा शाखामा sakha shakha",
     "thamel": "थमेल thamal", "baluwatar": "बालुवाटार बालुवातर baluwater baluwataar",
     "jhamsikhel": "झम्सिखेल झम्सीखेल jhamsikhael",
     "hours": "opening open opens khulcha khulchha khulne खुल्छ खुल्ने समय samaya baje बजे weekdays",
@@ -41,11 +41,11 @@ GLOSSARY = {
     "transfer": "transferring हस्तान्तरण", "discount": "discounts छुट chhut offer offers",
     "student": "विद्यार्थी college", "corporate": "कर्पोरेट कर्मचारी staff employees",
     "women": "महिला महिलाका महिलाहरूका women-only महिला-only",
-    "trainer": "trainers instructor instructors coach coaches प्रशिक्षक", "personal": "व्यक्तिगत पर्सनल", "training": "प्रशिक्षण ट्रेनिङ",
+    "trainer": "trainers trasiners trianers instructor instructors coach coaches प्रशिक्षक", "personal": "व्यक्तिगत पर्सनल", "training": "प्रशिक्षण ट्रेनिङ",
     "health": "स्वास्थ्य injury injuries", "pregnant": "गर्भवती",
     "age": "उमेर वर्ष years छोरा छोरालाई", "protein": "प्रोटिन", "powder": "पाउडर",
     "equipment": "उपकरण ट्रेडमिल treadmill", "online": "अनलाइन recorded",
-    "location": "locations addresses address kaha कहाँ", "contact": "सम्पर्क फोन phone",
+    "location": "locations located addresses address kaha कहाँ", "contact": "सम्पर्क फोन phone",
 }
 ALIASES = {alias: canonical for canonical, variants in GLOSSARY.items()
            for alias in [canonical, *variants.split()]}
@@ -106,6 +106,19 @@ class Retriever:
         if roster and "trainer" in query_tokens and not query_tokens & {"personal", "training", "price", "booking", "trial", "health", "age"}:
             if roster.id not in {d.id for d in selected}:
                 selected = [roster, *selected][:top_k]
+        # A multipart name/location/price request needs distinct sources even
+        # if generic price words outrank the business introduction/address file.
+        raw = set(words(query))
+        required = []
+        if raw & {"name", "called", "naam", "नाम"} and raw & {"gym", "business", "company", "जिम"}:
+            required.append("01")
+        if query_tokens & {"branch", "location"} and (raw & {"where", "many", "count", "number", "kati", "कति"} or "location" in query_tokens):
+            required.append("02")
+        if required and "price" in query_tokens:
+            required.append("04")
+        pinned = [by_prefix[p] for p in required if p in by_prefix]
+        if pinned:
+            selected = (pinned + [d for d in selected if d not in pinned])[:max(top_k, len(pinned))]
         # Refund answers refer to a separate transfer policy. Keep that dependency
         # intact rather than letting a high keyword score drop its conditions.
         refund = next((d for d in selected if d.id == "16-cancellation-refund.md"), None)

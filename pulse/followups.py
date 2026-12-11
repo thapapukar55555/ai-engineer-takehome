@@ -11,7 +11,7 @@ def topic(text):
         return "trainer"
     if "hours" in terms and not terms & {"class", "yoga", "women", "trial", "sauna", "training"}:
         return "hours"
-    for label in ("price", "freeze", "refund", "transfer", "payment", "sauna", "trial", "class"):
+    for label in ("price", "freeze", "refund", "transfer", "payment", "sauna", "trial", "class", "branch", "location"):
         if label in terms:
             return label
     return None
@@ -28,7 +28,9 @@ def resolve(message, history, profile):
     if weekly:
         hint = "hours"
     dependent = bool(re.match(r"\s*(?:what about|how about|and\b|also\b|ani\b|अनि)", message, re.I))
-    dependent |= len(raw) <= 10 and bool(raw & {"it", "that", "there", "tyo", "tesko", "त्यो"})
+    # 'There' in 'how many branches are there' is existential, not a reference
+    # to the last topic. Do not use it alone as a follow-up signal.
+    dependent |= len(raw) <= 10 and bool(raw & {"it", "that", "tyo", "tesko", "त्यो"})
     dependent |= len(raw) <= 4 and bool(raw & {"male", "female", "purush", "mahila", "पुरुष", "महिला"}) and not raw & {"member", "members", "membership"}
     branch = extract_leads(message, profile)["preferred_branch"]
     # Stop at the most recent independent customer topic. Bot replies never

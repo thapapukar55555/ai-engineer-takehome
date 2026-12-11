@@ -112,3 +112,41 @@ class FollowupTests(unittest.TestCase):
         self.assertEqual(branch, "Thamel")
         self.assertNotIn("midnight", query)
         self.assertNotIn("9851234567", query)
+
+    def test_both_trainer_genders_and_counts_are_separate_questions(self):
+        self.ask("who are instructors in gym")
+        result = self.ask("i meant are there female trainers or male trasiners")
+        self.assertIn("Female trainers are available", result["reply"])
+        self.assertIn("does not confirm male", result["reply"])
+        self.assertEqual({e["doc_id"] for e in result["evidence"]}, {"22-women-only-hours.md", "10-class-schedule.md"})
+        result = self.ask("how many male and female trainers are there")
+        self.assertEqual(result["route"], "trainer_count")
+        self.assertIn("does not give trainer counts", result["reply"])
+        self.assertNotIn("If you mean male", result["reply"])
+
+    def test_branch_count_does_not_inherit_previous_price(self):
+        self.ask("What is the monthly price of Premium at Thamel?")
+        for question in ("how many brnahces are there", "how many branches are there"):
+            result = self.ask(question)
+            self.assertIn("3 branches: Thamel, Baluwatar, Jhamsikhel", result["reply"])
+            self.assertNotIn("NPR", result["reply"])
+            self.assertEqual([e["doc_id"] for e in result["evidence"]], ["02-locations.md"])
+
+    def test_name_locations_and_price_each_have_their_source(self):
+        result = self.ask("what is price in thamel and what is name of gym and where are they located")
+        for value in ("Pulse Fitness Nepal", "Chaksibari Marg", "Shantinagar Marg", "Jhamsikhel Road", "3,500", "1,000"):
+            self.assertIn(value, result["reply"])
+        self.assertEqual({e["doc_id"] for e in result["evidence"]}, {"01-about.md", "02-locations.md", "04-membership-pricing.md"})
+        for evidence in result["evidence"]:
+            self.assertEqual(evidence["quote"], (ROOT / "kb" / evidence["doc_id"]).read_text(encoding="utf-8"))
+
+    def test_business_route_does_not_drop_an_unknown_extra_question(self):
+        from pulse.business import business_reply
+        self.assertIsNone(business_reply("What is the gym name and do you sell towels?", "en", None, self.engine.retriever.documents))
+
+    def test_branch_list_is_read_from_source_not_a_fixed_count(self):
+        from pulse.business import business_reply
+        doc = Document("02-locations.md", "# Branches and addresses\n\n## Thamel\nNew address, Kathmandu.\n")
+        result = business_reply("How many branches are there?", "en", None, [doc])
+        self.assertIn("1 branch: Thamel", result["reply"])
+        self.assertNotIn("Baluwatar", result["reply"])
