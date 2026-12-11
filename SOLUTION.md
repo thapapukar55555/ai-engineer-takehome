@@ -18,6 +18,17 @@ python evaluate.py --provider groq --mock --out results/local_groq_final --resum
 python -m unittest discover -s tests -v
 ```
 
+To try your own messages in a readable terminal chat:
+
+```powershell
+python -X utf8 chat.py --provider groq --interactive
+```
+
+Type `/exit` to stop. Each reply shows current-message lead fields, cited sources
+and the number of API requests. This is live unless `--mock` is supplied. Add
+`--json` for the original diagnostic output. The chat is not saved as a transcript;
+live requests send the message, recent history and retrieved context to Groq.
+
 The approved one-command live run is `python run_groq.py --retry-errors`. It runs
 the Groq comparison and writes a separately labelled cost estimate. Requests stop
 on provider/quota errors, saved records can be resumed, and Groq rate-limit
