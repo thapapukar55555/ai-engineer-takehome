@@ -34,6 +34,7 @@ function diagnostics(row, result) {
   body.append(element("p", "", "Details from this message: " + (fields.map(([k,v]) => `${k.replaceAll("_", " ")}: ${v}`).join(" · ") || "none")));
   body.append(element("p", "", `${result.api_calls} API request(s)${result.api_calls === 0 ? " · local answer" : ""}${result.mock && result.api_calls ? " · simulated" : ""} · ${Number(result.latency_s).toFixed(2)} s · ${result.tokens === null ? "token usage unavailable" : `${result.tokens} tokens`}`));
   body.append(element("p", "", `Status: ${result.status} · Language mode: ${result.language_mode}${result.route ? ` · Route: ${result.route}` : ""}`));
+  body.append(element("p", "", `Configured model: ${config.model} (${config.provider})`));
   if (result.validation_error) body.append(element("p", "", `A draft was withheld: ${result.validation_error}`));
   for (const source of sources) {
     const item = element("details", "source");

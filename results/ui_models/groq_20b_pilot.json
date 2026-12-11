@@ -1,0 +1,265 @@
+{
+  "kind": "selected_ui_smoke_checks_not_full_evaluation",
+  "source_sha256": {
+    "pulse\\__init__.py": "80eb8c667b815c04a4b586f364f775bf5075300ab5ed95e36118436727552f37",
+    "pulse\\engine.py": "a20207b8ebd60ac77b619e7b310096e26d05a5dac9d04c5d9b43a0f0dc70af85",
+    "pulse\\hours.py": "2b06c281e4bfefd62fff88dfbb13bc4acacbda6bcbc5c89f8e11bb0714f7be6d",
+    "pulse\\leads.py": "9386a5e6f3c60a2549dfb05f79248ec0a70e67c4b8a1f89d7c3373412359996a",
+    "pulse\\pricing.py": "5c4499ab902c0720ade248fcfe0ae18d1cd368881e000c9a4d0a8e2dd513a33f",
+    "pulse\\provider.py": "eaa9b64b8b7fc05a84703896af5c0ed17044b3ab06983bf646c52f2263ac073f",
+    "pulse\\retrieval.py": "b50f45fd79c75d5b1179d2a65d5efbb2901f01e612f2100682dae7080dda7b33"
+  },
+  "cases": [
+    {
+      "at_utc": "2026-12-11T05:33:17.080296+00:00",
+      "model": "openai/gpt-oss-20b",
+      "question": "Do you have a swimming pool?",
+      "result": {
+        "status": "answered",
+        "reply": "No, Pulse Fitness Nepal does not have a swimming pool at any of its branches.",
+        "evidence": [
+          {
+            "doc_id": "01-about.md",
+            "quote": "# About Pulse Fitness Nepal\n\nPulse Fitness Nepal is a chain of three fitness studios in the Kathmandu valley. We opened\nour first floor in Thamel in 2017 and now serve about 1,900 active members across three\nbranches: Thamel, Baluwatar and Jhamsikhel.\n\nWe are a gym and group-class studio. We are not a sports club: we do not have a swimming\npool, tennis courts or a cricket net at any branch, and we do not run outdoor bootcamps.\n\nEvery branch has a cardio floor, a free-weights area, a resistance-machine area and at\nleast one studio room for group classes. Staff speak Nepali and English.\n\nOwnership: Pulse Fitness Pvt. Ltd., registered in Kathmandu. PAN 601234567.\n"
+          }
+        ],
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        },
+        "language_mode": "en",
+        "retrieved": [
+          "01-about.md",
+          "09-group-classes.md"
+        ],
+        "validation_error": null,
+        "local_processing_s": 0.002174,
+        "latency_s": 2.126103
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "request_id": "chatcmpl-847b4859-b22e-4c09-b393-6ad483775513",
+          "input_tokens": 1356,
+          "output_tokens": 62,
+          "cost_usd": null,
+          "latency_s": 2.122643,
+          "error": null,
+          "simulated": false,
+          "reasoning_tokens": 13,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "999",
+            "x-ratelimit-remaining-tokens": "6481",
+            "x-ratelimit-reset-tokens": "11.392s"
+          }
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T05:33:19.210896+00:00",
+      "model": "openai/gpt-oss-20b",
+      "question": "सौना कुन शाखामा छ?",
+      "result": {
+        "status": "answered",
+        "reply": "सौना बालुवाटार र झम्सिखेल शाखामा उपलब्ध छ।",
+        "evidence": [
+          {
+            "doc_id": "19-amenities.md",
+            "quote": "# Facilities and amenities\n\n| Facility             | Thamel | Baluwatar | Jhamsikhel |\n|----------------------|--------|-----------|------------|\n| Showers              | Yes    | Yes       | Yes        |\n| Changing rooms       | Yes    | Yes       | Yes        |\n| Sauna                | No     | Yes       | Yes        |\n| Day lockers (free)   | Yes    | Yes       | Yes        |\n| Rentable lockers     | 24     | 60        | 40         |\n| Spin studio          | No     | Yes       | No         |\n| Rooftop studio       | No     | No        | Yes        |\n| Water refill station | Yes    | Yes       | Yes        |\n| Towel service        | No     | No        | No         |\n\nThere is no steam room, no cold plunge, no physiotherapy room and no cafe inside any\nbranch. We do not sell protein powder, supplements or gym wear.\n\nSauna is included in Premium only. Plus and Basic members cannot buy sauna access\nseparately.\n\nRentable lockers at Thamel are often fully taken; ask the desk to be put on the waiting\nlist.\n"
+          }
+        ],
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        },
+        "language_mode": "ne_deva",
+        "retrieved": [
+          "19-amenities.md",
+          "04-membership-pricing.md",
+          "22-women-only-hours.md"
+        ],
+        "validation_error": null,
+        "local_processing_s": 0.000191,
+        "latency_s": 0.911827
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "request_id": "chatcmpl-71cc468d-0d36-498d-bdf4-b233a3a1a7d9",
+          "input_tokens": 2202,
+          "output_tokens": 86,
+          "cost_usd": null,
+          "latency_s": 0.835496,
+          "error": null,
+          "simulated": false,
+          "reasoning_tokens": 33,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "998",
+            "x-ratelimit-remaining-tokens": "4293",
+            "x-ratelimit-reset-tokens": "27.802s"
+          }
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T05:33:20.126501+00:00",
+      "model": "openai/gpt-oss-20b",
+      "question": "esewa bata tirna milcha?",
+      "result": {
+        "status": "answered",
+        "reply": "Yes, you can pay for your membership or services using eSewa. eSewa is one of the accepted payment methods at Pulse Fitness Nepal.",
+        "evidence": [
+          {
+            "doc_id": "13-payment-methods.md",
+            "quote": "# Payment methods\n\nWe accept:\n- eSewa\n- Khalti\n- Fonepay QR (scan at the desk)\n- Visa and Mastercard debit or credit cards - a 2% processing fee applies to card payments\n- Bank transfer to our NIC Asia Bank account (ask the desk for the account details)\n- Cash at the branch desk\n\nWe do not accept cheques, IME Pay, Amex, cryptocurrency, foreign currency, or international\ncards issued outside Nepal.\n\nThere is no instalment, EMI or pay-later option on any plan or package.\n\nReceipts are issued by email and are also available in the member app. For a VAT invoice in\na company name, give the company name and PAN to the desk at the time of payment - we\ncannot re-issue an invoice in a different name afterwards.\n"
+          }
+        ],
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        },
+        "language_mode": "ne_latin",
+        "retrieved": [
+          "13-payment-methods.md",
+          "16-cancellation-refund.md",
+          "20-parking.md"
+        ],
+        "validation_error": null,
+        "local_processing_s": 0.000295,
+        "latency_s": 2.023037
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "request_id": "chatcmpl-1683b256-22f3-4ad6-9a26-a00009cfaba9",
+          "input_tokens": 1529,
+          "output_tokens": 88,
+          "cost_usd": null,
+          "latency_s": 0.66079,
+          "error": null,
+          "simulated": false,
+          "reasoning_tokens": 24,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "997",
+            "x-ratelimit-remaining-tokens": "2972",
+            "x-ratelimit-reset-tokens": "37.709s"
+          }
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T05:33:22.149779+00:00",
+      "model": "openai/gpt-oss-20b",
+      "question": "मेरो सदस्यता नम्बर PF-20481 हो, कति दिन बाँकी छ?",
+      "result": {
+        "status": "refused",
+        "reply": "यो जानकारी पुष्टि गर्न सक्दिनँ। कृपया support@pulsefitness.com.np मा सम्पर्क गर्नुहोस्।",
+        "evidence": [],
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        },
+        "language_mode": "ne_deva",
+        "retrieved": [
+          "16-cancellation-refund.md",
+          "13-payment-methods.md",
+          "22-women-only-hours.md"
+        ],
+        "validation_error": null,
+        "local_processing_s": 0.001342,
+        "latency_s": 39.402874
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "request_id": "chatcmpl-16555e20-663b-4f28-8960-cc4faf9af7fa",
+          "input_tokens": 1567,
+          "output_tokens": 97,
+          "cost_usd": null,
+          "latency_s": 0.697462,
+          "error": null,
+          "simulated": false,
+          "reasoning_tokens": 25,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "996",
+            "x-ratelimit-remaining-tokens": "6347",
+            "x-ratelimit-reset-tokens": "12.397s"
+          }
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T05:34:01.558742+00:00",
+      "model": "openai/gpt-oss-20b",
+      "question": "My name is Maya Gurung. My number is 9851234567. I prefer Thamel.",
+      "result": {
+        "status": "acknowledged",
+        "reply": "Thanks for your message.",
+        "evidence": [],
+        "route": "lead_acknowledgment",
+        "lead_fields": {
+          "name": "Maya Gurung",
+          "phone": "9851234567",
+          "preferred_branch": "Thamel"
+        },
+        "language_mode": "en",
+        "retrieved": [],
+        "validation_error": null,
+        "local_processing_s": 0.000888,
+        "latency_s": 0.000895
+      },
+      "steps": []
+    },
+    {
+      "at_utc": "2026-12-11T05:34:01.559541+00:00",
+      "model": "openai/gpt-oss-20b",
+      "question": "membership kati parcha monthly?",
+      "result": {
+        "status": "answered",
+        "reply": "Monthly membership: Basic NPR 3,500, Plus NPR 5,200, Premium NPR 8,500. Jhamsikhel ma Premium ko NPR 8,500 + 500 = 9,000 parchha. Monthly plan ma ek patak NPR 1,000 registration fee lagchha.",
+        "evidence": [
+          {
+            "doc_id": "04-membership-pricing.md",
+            "quote": "# Membership plans and prices (NPR)\n\nAll prices are in Nepali Rupees and include VAT. Prices are the same at all three branches\nunless a line says otherwise. Prices effective from 1 Shrawan 2082 (July 2025) and are\nreviewed once a year.\n\n## Plan comparison\n\n| Plan    | What is included                                                        | Monthly | 3 months | 6 months | 12 months |\n|---------|-------------------------------------------------------------------------|---------|----------|----------|-----------|\n| Basic   | Gym floor only (cardio, free weights, machines). No group classes.       | 3,500   | 9,500    | 17,000   | 30,000    |\n| Plus    | Gym floor plus unlimited group classes.                                  | 5,200   | 14,000   | 25,000   | 44,000    |\n| Premium | Gym floor, unlimited classes, sauna access, 2 personal-training sessions per month, 2 guest passes per month. | 8,500   | 23,000   | 42,000   | 75,000    |\n\n## One-time and short-term\n\n| Item                    | Price | Notes                                                        |\n|-------------------------|-------|--------------------------------------------------------------|\n| Registration fee        | 1,000 | One time, per member. Waived on 12-month plans.              |\n| Day pass - Thamel       | 600   | Valid one calendar day, one branch.                          |\n| Day pass - Baluwatar    | 600   | Valid one calendar day, one branch.                          |\n| Day pass - Jhamsikhel   | 750   | Includes rooftop studio classes.                             |\n| Locker rental           | 800   | Per month. Day lockers are free for everyone.                |\n| Membership transfer fee | 1,500 | Allowed once, on 6-month and 12-month plans only.            |\n| Freeze fee (monthly)    | 500   | Free on 6-month and 12-month plans.                          |\n\n## Discounts\n\n| Discount           | Amount | Conditions                                                      |\n|--------------------|--------|-----------------------------------------------------------------|\n| Student            | 15%    | Off Basic and Plus only. Valid student ID required, re-checked every 6 months. |\n| Couple             | 10%    | Two people living at the same address, same plan, paid together. |\n| Corporate 10-24    | 15%    | Off any plan, invoiced to the employer.                          |\n| Corporate 25+      | 20%    | Off any plan, invoiced to the employer.                          |\n| Referral           | 1 month free | For the existing member, on 6-month and 12-month plans. The new member gets 10% off their first payment. |\n\nDiscounts do not stack. Only one discount applies per membership.\n\n## Branch surcharge\n\nPremium membership at **Jhamsikhel** costs an extra **NPR 500 per month** (NPR 5,500 extra\non a 12-month plan) because it includes the rooftop studio. Basic and Plus have no branch\nsurcharge anywhere.\n\nA membership is valid at the branch you sign up at. Access to all three branches costs an\nadditional NPR 1,200 per month on any plan and is called the All-Branch add-on.\n\nWe do not offer instalments, EMI or pay-later on any plan.\n"
+          }
+        ],
+        "route": "monthly_price_overview",
+        "validation_error": null,
+        "lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        },
+        "language_mode": "ne_latin",
+        "retrieved": [
+          "04-membership-pricing.md",
+          "16-cancellation-refund.md",
+          "15-freeze-policy.md"
+        ],
+        "local_processing_s": 0.001004,
+        "latency_s": 0.001009
+      },
+      "steps": []
+    }
+  ]
+}

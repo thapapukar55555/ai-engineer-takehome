@@ -177,6 +177,7 @@ class ChatHandler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--provider", choices=("groq", "openrouter"), default="groq")
+    parser.add_argument("--model", help="Explicit UI-only model override; provider free-model restrictions still apply")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--mock", action="store_true", help="No provider requests; model routes return placeholders")
     args = parser.parse_args()
@@ -184,7 +185,7 @@ def main():
         parser.error("Use a port between 1 and 65535.")
     load_env(ROOT / ".env")
     try:
-        server = ChatServer(args.port, Client(mock=args.mock, provider=args.provider))
+        server = ChatServer(args.port, Client(mock=args.mock, provider=args.provider, model=args.model))
     except (ValueError, OSError) as exc:
         parser.exit(2, f"Cannot start chat: {exc}\n")
     print(f"Pulse chat: http://127.0.0.1:{server.server_port}", flush=True)

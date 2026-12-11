@@ -12,6 +12,21 @@ Keep your existing `GROQ_API_KEY` in `.env` (never commit or paste it).
 python -X utf8 webui.py --provider groq
 ```
 
+If the 120B model's free quota is exhausted, select the supported 20B model
+explicitly for UI testing with the same key:
+
+```powershell
+python -X utf8 webui.py --provider groq --model openai/gpt-oss-20b
+```
+
+Stop the existing server with Ctrl+C before restarting and refresh the page.
+This override applies to the UI process; it does not edit `.env` or change the
+120B evaluation configuration. Expand Reply details to see the configured model.
+Six selected smoke checks are recorded in `results/ui_models/`; 20B returned an
+English answer to one romanized Nepali question and omitted the Premium-only
+sauna condition. It is available for testing, not a validated quality-equivalent
+replacement. Free-plan quotas still apply and no fallback is automatic.
+
 Open **http://127.0.0.1:8765** in your browser. Keep the terminal running;
 press Ctrl+C to stop. If that port is occupied, add `--port 8766` and open the
 printed address. The interface uses `pulse.engine.Engine`, exactly like `chat.py`.

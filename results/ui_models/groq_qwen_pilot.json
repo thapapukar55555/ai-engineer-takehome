@@ -1,0 +1,40 @@
+{
+  "kind": "selected_ui_smoke_checks_not_full_evaluation",
+  "source_sha256": {
+    "pulse\\__init__.py": "80eb8c667b815c04a4b586f364f775bf5075300ab5ed95e36118436727552f37",
+    "pulse\\engine.py": "a20207b8ebd60ac77b619e7b310096e26d05a5dac9d04c5d9b43a0f0dc70af85",
+    "pulse\\hours.py": "2b06c281e4bfefd62fff88dfbb13bc4acacbda6bcbc5c89f8e11bb0714f7be6d",
+    "pulse\\leads.py": "9386a5e6f3c60a2549dfb05f79248ec0a70e67c4b8a1f89d7c3373412359996a",
+    "pulse\\pricing.py": "5c4499ab902c0720ade248fcfe0ae18d1cd368881e000c9a4d0a8e2dd513a33f",
+    "pulse\\provider.py": "eaa9b64b8b7fc05a84703896af5c0ed17044b3ab06983bf646c52f2263ac073f",
+    "pulse\\retrieval.py": "b50f45fd79c75d5b1179d2a65d5efbb2901f01e612f2100682dae7080dda7b33"
+  },
+  "cases": [
+    {
+      "at_utc": "2026-12-11T05:34:02.586828+00:00",
+      "model": "qwen/qwen3.8-27b",
+      "question": "esewa bata tirna milcha?",
+      "error": {
+        "error": "Groq could not complete this request. Check the connection or try again later. Your message is kept in the input box and has not been added to conversation history.",
+        "code": "provider_unavailable",
+        "retry_after_s": null
+      },
+      "steps": [
+        {
+          "step": "reply",
+          "model": "qwen/qwen3.8-27b",
+          "provider": "groq",
+          "request_id": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null,
+          "latency_s": 0.30121,
+          "error": "HTTP 400",
+          "simulated": false,
+          "reasoning_tokens": null,
+          "rate_limits": null
+        }
+      ]
+    }
+  ]
+}
