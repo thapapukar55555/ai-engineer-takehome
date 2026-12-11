@@ -13,8 +13,9 @@ def main():
     parser.add_argument("--report-only", action="store_true")
     parser.add_argument("--judge", action="store_true", help="Calibrate a model judge before importing its estimated quality scores")
     args = parser.parse_args()
-    directory = ROOT / "results" / "groq_full"
-    command = ["--provider", "groq", "--out", str(directory), "--resume", "--max-requests", str(args.max_requests)]
+    directory = ROOT / "results" / "groq_final"
+    command = ["--provider", "groq", "--out", str(directory), "--recorded-baseline", str(ROOT / "results" / "groq_full"),
+               "--resume", "--max-requests", str(args.max_requests)]
     if args.retry_errors:
         command.append("--retry-errors")
     if args.report_only:
@@ -25,7 +26,7 @@ def main():
         if json.loads((directory / "summary.json").read_text(encoding="utf-8"))["complete_comparison"]:
             from judge_outputs import main as judge
             judge_status = judge(["--run", str(directory)])
-            evaluate(["--provider", "groq", "--out", str(directory), "--resume", "--report-only"])
+            evaluate(["--provider", "groq", "--out", str(directory), "--recorded-baseline", str(ROOT / "results" / "groq_full"), "--resume", "--report-only"])
             if judge_status:
                 status = judge_status
         else:

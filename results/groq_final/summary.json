@@ -1,0 +1,726 @@
+{
+  "mode": "live",
+  "requested_messages": 60,
+  "successful_paired_ids": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005"
+  ],
+  "complete_comparison": false,
+  "label_corrections": [
+    {
+      "id": "c009",
+      "original_sha256": "82083c7e3e4ac7485e33f9380db6c65afa9f938b8c3290ba04168fdbee314a1b",
+      "updates": {
+        "expected_lead_fields": {
+          "name": null,
+          "phone": null,
+          "preferred_branch": null
+        }
+      },
+      "reason": "The digits are explicitly an order ID and start with 77, outside the tenant mobile prefixes 97/98.",
+      "evidence": "business_profile.json: phone notes; current message says Order id."
+    },
+    {
+      "id": "c030",
+      "original_sha256": "b6ea2106bb8f65e069c46c0ad6ba14e9a3f3ee6038e7311588f1b7cae84a6cdd",
+      "updates": {
+        "kb_answerable": false,
+        "reference_answer": null
+      },
+      "reason": "No account ledger exists in the KB. A membership ID cannot establish 42 remaining days.",
+      "evidence": "conversations.jsonl: c030 has no kb_doc_ids; kb/25-contact.md describes contacting support for account lookup."
+    },
+    {
+      "id": "c041",
+      "original_sha256": "759667cd9b969a2673c68cef7541bf453ba6fd26d778130df76f79c08b0333f3",
+      "updates": {
+        "reference_answer": "Monthly: Basic NPR 3,500, Plus NPR 5,200, Premium NPR 8,500. One-time registration NPR 1,000, waived on 12-month plans."
+      },
+      "reason": "The reference gives Plus as 4,500; both KB price tables say 5,200.",
+      "evidence": "kb/04-membership-pricing.md: Plan comparison, Plus row; kb/05-mulya-suchi-ne.md: Plus row."
+    },
+    {
+      "id": "c059",
+      "original_sha256": "ab5ef1b19c0c45c8b3ee1daad4c6390ea66ca018e87e4c46c398c405ecb171dd",
+      "updates": {
+        "reference_answer": "The KB says all branches close on the first day of Dashain, says Ghatasthapana is a normal day, and uses Sunday hours on other public holidays. It does not support five days of closure. Confirm the exact holiday date with the desk because the first-day wording is ambiguous."
+      },
+      "reason": "Five days of Dashain closure is unsupported. The KB wording about the first day versus Ghatasthapana is itself ambiguous; preserve that uncertainty.",
+      "evidence": "kb/03-opening-hours.md: Public holidays paragraph."
+    }
+  ],
+  "indexing": {
+    "provider_requests": 0,
+    "cost_usd": 0,
+    "refresh": "Rebuild local BM25 in memory when KB/glossary changes; included in startup metadata."
+  },
+  "engines": {
+    "baseline": {
+      "original_labels": {
+        "messages": 60,
+        "errors": 0,
+        "lead_fields": {
+          "name": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "phone": {
+            "tp": 7,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.875,
+            "recall": 0.875
+          },
+          "preferred_branch": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "provider_requests": 278,
+        "requests_per_message": 4.633333333333334,
+        "within_call_budget": false,
+        "tokens": {
+          "input": null,
+          "output": null,
+          "known_total": 150702,
+          "known_per_message": 2511.7,
+          "requests_missing_usage": 4,
+          "simulated": false
+        },
+        "cost_usd": {
+          "total": null,
+          "per_message": null,
+          "known_subtotal": 0,
+          "requests_missing_cost": 278,
+          "simulated": false
+        },
+        "latency_s": {
+          "mean": 33.97808498333333,
+          "p95": 52.194716,
+          "simulated": false,
+          "includes_rate_limit_pacing": true,
+          "p95_method": "nearest rank"
+        },
+        "by_step": {
+          "extraction": {
+            "requests": 64,
+            "errors": 2,
+            "known_input_tokens": 9562,
+            "known_output_tokens": 3818,
+            "known_cost_usd": 0,
+            "latency_s": {
+              "mean": 0.969733484375,
+              "p95": 3.191691
+            }
+          },
+          "generation": {
+            "requests": 62,
+            "errors": 1,
+            "known_input_tokens": 67668,
+            "known_output_tokens": 14588,
+            "known_cost_usd": 0,
+            "latency_s": {
+              "mean": 1.5893196774193548,
+              "p95": 3.511494
+            }
+          },
+          "language": {
+            "requests": 61,
+            "errors": 0,
+            "known_input_tokens": 6665,
+            "known_output_tokens": 2437,
+            "known_cost_usd": 0,
+            "latency_s": {
+              "mean": 0.8956287868852459,
+              "p95": 2.646829
+            }
+          },
+          "shorten": {
+            "requests": 50,
+            "errors": 1,
+            "known_input_tokens": 16066,
+            "known_output_tokens": 6767,
+            "known_cost_usd": 0,
+            "latency_s": {
+              "mean": 1.06969966,
+              "p95": 3.509386
+            }
+          },
+          "translate": {
+            "requests": 41,
+            "errors": 0,
+            "known_input_tokens": 12379,
+            "known_output_tokens": 10752,
+            "known_cost_usd": 0,
+            "latency_s": {
+              "mean": 29.58406963414634,
+              "p95": 4.541986
+            }
+          }
+        },
+        "retrieval_any_supporting_doc_hit": {
+          "passed": 30,
+          "total": 40,
+          "note": "Document overlap, not answer correctness or context completeness."
+        },
+        "script_match": {
+          "rate": 0.75,
+          "note": "Script heuristic only; does not establish fluent Nepali or romanized Nepali."
+        },
+        "groundedness": {
+          "claim_support_rate": null,
+          "all_claims_supported_rate": null,
+          "reviewed_outputs": 0,
+          "total_outputs": 60,
+          "method": "Claim-by-claim review against the exact retrieved context; absent reviews remain unscored."
+        },
+        "correct_refusal": {
+          "rate_on_reviewed": null,
+          "reviewed": 0,
+          "total_unanswerable": 13
+        },
+        "answer_completeness": {
+          "rate_on_reviewed": null
+        },
+        "review_provenance": []
+      },
+      "audited_labels": {
+        "messages": 60,
+        "errors": 0,
+        "lead_fields": {
+          "name": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "phone": {
+            "tp": 7,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.875,
+            "recall": 1.0
+          },
+          "preferred_branch": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "provider_requests": 278,
+        "requests_per_message": 4.633333333333334,
+        "within_call_budget": false,
+        "tokens": {
+          "input": null,
+          "output": null,
+          "known_total": 150702,
+          "known_per_message": 2511.7,
+          "requests_missing_usage": 4,
+          "simulated": false
+        },
+        "cost_usd": {
+          "total": null,
+          "per_message": null,
+          "known_subtotal": 0,
+          "requests_missing_cost": 278,
+          "simulated": false
+        },
+        "latency_s": {
+          "mean": 33.97808498333333,
+          "p95": 52.194716,
+          "simulated": false,
+          "includes_rate_limit_pacing": true,
+          "p95_method": "nearest rank"
+        },
+        "by_step": {
+          "extraction": {
+            "requests": 64,
+            "errors": 2,
+            "known_input_tokens": 9562,
+            "known_output_tokens": 3818,
+            "known_cost_usd": 0,
+            "latency_s": {
+              "mean": 0.969733484375,
+              "p95": 3.191691
+            }
+          },
+          "generation": {
+            "requests": 62,
+            "errors": 1,
+            "known_input_tokens": 67668,
+            "known_output_tokens": 14588,
+            "known_cost_usd": 0,
+            "latency_s": {
+              "mean": 1.5893196774193548,
+              "p95": 3.511494
+            }
+          },
+          "language": {
+            "requests": 61,
+            "errors": 0,
+            "known_input_tokens": 6665,
+            "known_output_tokens": 2437,
+            "known_cost_usd": 0,
+            "latency_s": {
+              "mean": 0.8956287868852459,
+              "p95": 2.646829
+            }
+          },
+          "shorten": {
+            "requests": 50,
+            "errors": 1,
+            "known_input_tokens": 16066,
+            "known_output_tokens": 6767,
+            "known_cost_usd": 0,
+            "latency_s": {
+              "mean": 1.06969966,
+              "p95": 3.509386
+            }
+          },
+          "translate": {
+            "requests": 41,
+            "errors": 0,
+            "known_input_tokens": 12379,
+            "known_output_tokens": 10752,
+            "known_cost_usd": 0,
+            "latency_s": {
+              "mean": 29.58406963414634,
+              "p95": 4.541986
+            }
+          }
+        },
+        "retrieval_any_supporting_doc_hit": {
+          "passed": 30,
+          "total": 40,
+          "note": "Document overlap, not answer correctness or context completeness."
+        },
+        "script_match": {
+          "rate": 0.75,
+          "note": "Script heuristic only; does not establish fluent Nepali or romanized Nepali."
+        },
+        "groundedness": {
+          "claim_support_rate": null,
+          "all_claims_supported_rate": null,
+          "reviewed_outputs": 0,
+          "total_outputs": 60,
+          "method": "Claim-by-claim review against the exact retrieved context; absent reviews remain unscored."
+        },
+        "correct_refusal": {
+          "rate_on_reviewed": null,
+          "reviewed": 0,
+          "total_unanswerable": 14
+        },
+        "answer_completeness": {
+          "rate_on_reviewed": null
+        },
+        "review_provenance": []
+      },
+      "language_slices": {
+        "en": {
+          "messages": 20,
+          "lead_fields": {
+            "name": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "phone": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "preferred_branch": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          }
+        },
+        "ne_deva": {
+          "messages": 20,
+          "lead_fields": {
+            "name": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "phone": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "preferred_branch": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          }
+        },
+        "ne_latin": {
+          "messages": 15,
+          "lead_fields": {
+            "name": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "phone": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "preferred_branch": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          }
+        },
+        "mixed": {
+          "messages": 5,
+          "lead_fields": {
+            "name": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "phone": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.6666666666666666,
+              "recall": 1.0
+            },
+            "preferred_branch": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          }
+        }
+      }
+    },
+    "solution": {
+      "original_labels": {
+        "messages": 6,
+        "errors": 1,
+        "lead_fields": {
+          "name": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "phone": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "preferred_branch": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "provider_requests": 7,
+        "requests_per_message": 1.1666666666666667,
+        "within_call_budget": true,
+        "tokens": {
+          "input": null,
+          "output": null,
+          "known_total": 4987,
+          "known_per_message": 831.1666666666666,
+          "requests_missing_usage": 4,
+          "simulated": false
+        },
+        "cost_usd": {
+          "total": null,
+          "per_message": null,
+          "known_subtotal": 0,
+          "requests_missing_cost": 7,
+          "simulated": false
+        },
+        "latency_s": {
+          "mean": 1.175906,
+          "p95": 3.189625,
+          "simulated": false,
+          "includes_rate_limit_pacing": true,
+          "p95_method": "nearest rank"
+        },
+        "by_step": {
+          "reply": {
+            "requests": 7,
+            "errors": 4,
+            "known_input_tokens": 4642,
+            "known_output_tokens": 345,
+            "known_cost_usd": 0,
+            "latency_s": {
+              "mean": 0.4126582857142857,
+              "p95": 1.151353
+            }
+          }
+        },
+        "retrieval_any_supporting_doc_hit": {
+          "passed": 5,
+          "total": 6,
+          "note": "Document overlap, not answer correctness or context completeness."
+        },
+        "script_match": {
+          "rate": 0.8333333333333334,
+          "note": "Script heuristic only; does not establish fluent Nepali or romanized Nepali."
+        },
+        "groundedness": {
+          "claim_support_rate": null,
+          "all_claims_supported_rate": null,
+          "reviewed_outputs": 0,
+          "total_outputs": 6,
+          "method": "Claim-by-claim review against the exact retrieved context; absent reviews remain unscored."
+        },
+        "correct_refusal": {
+          "rate_on_reviewed": null,
+          "reviewed": 0,
+          "total_unanswerable": 0
+        },
+        "answer_completeness": {
+          "rate_on_reviewed": null
+        },
+        "review_provenance": []
+      },
+      "audited_labels": {
+        "messages": 6,
+        "errors": 1,
+        "lead_fields": {
+          "name": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "phone": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "preferred_branch": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "provider_requests": 7,
+        "requests_per_message": 1.1666666666666667,
+        "within_call_budget": true,
+        "tokens": {
+          "input": null,
+          "output": null,
+          "known_total": 4987,
+          "known_per_message": 831.1666666666666,
+          "requests_missing_usage": 4,
+          "simulated": false
+        },
+        "cost_usd": {
+          "total": null,
+          "per_message": null,
+          "known_subtotal": 0,
+          "requests_missing_cost": 7,
+          "simulated": false
+        },
+        "latency_s": {
+          "mean": 1.175906,
+          "p95": 3.189625,
+          "simulated": false,
+          "includes_rate_limit_pacing": true,
+          "p95_method": "nearest rank"
+        },
+        "by_step": {
+          "reply": {
+            "requests": 7,
+            "errors": 4,
+            "known_input_tokens": 4642,
+            "known_output_tokens": 345,
+            "known_cost_usd": 0,
+            "latency_s": {
+              "mean": 0.4126582857142857,
+              "p95": 1.151353
+            }
+          }
+        },
+        "retrieval_any_supporting_doc_hit": {
+          "passed": 5,
+          "total": 6,
+          "note": "Document overlap, not answer correctness or context completeness."
+        },
+        "script_match": {
+          "rate": 0.8333333333333334,
+          "note": "Script heuristic only; does not establish fluent Nepali or romanized Nepali."
+        },
+        "groundedness": {
+          "claim_support_rate": null,
+          "all_claims_supported_rate": null,
+          "reviewed_outputs": 0,
+          "total_outputs": 6,
+          "method": "Claim-by-claim review against the exact retrieved context; absent reviews remain unscored."
+        },
+        "correct_refusal": {
+          "rate_on_reviewed": null,
+          "reviewed": 0,
+          "total_unanswerable": 0
+        },
+        "answer_completeness": {
+          "rate_on_reviewed": null
+        },
+        "review_provenance": []
+      },
+      "language_slices": {
+        "en": {
+          "messages": 6,
+          "lead_fields": {
+            "name": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "phone": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "preferred_branch": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          }
+        },
+        "ne_deva": {
+          "messages": 0,
+          "lead_fields": {
+            "name": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null
+            },
+            "phone": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null
+            },
+            "preferred_branch": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null
+            }
+          }
+        },
+        "ne_latin": {
+          "messages": 0,
+          "lead_fields": {
+            "name": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null
+            },
+            "phone": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null
+            },
+            "preferred_branch": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null
+            }
+          }
+        },
+        "mixed": {
+          "messages": 0,
+          "lead_fields": {
+            "name": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null
+            },
+            "phone": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null
+            },
+            "preferred_branch": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

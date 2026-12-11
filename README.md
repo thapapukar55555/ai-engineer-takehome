@@ -2,18 +2,20 @@
 
 **Solution:** Start with [NOTES.md](NOTES.md) for decisions/results and
 [SOLUTION.md](SOLUTION.md) for setup and commands. The original exercise follows.
-All 60 baseline/replacement message pairs are recorded in `results/groq_full/`.
-Independent groundedness/refusal review remains unscored; generation completion
-is not a claim that every answer is correct.
+The recorded first comparison is in `results/groq_full/`; the revised comparison
+is in `results/groq_final/` and remains incomplete pending free token quota.
+AI-assisted answer review is documented separately;
+independent groundedness/refusal scoring remains unvalidated.
 
 ```powershell
-python evaluate.py --provider groq --mock --out results/local_groq_final --resume
-python -m unittest discover -s tests -v
+python -X utf8 webui.py --provider groq
+# Open http://127.0.0.1:8765
+python -X utf8 run_groq.py --retry-errors
+python -X utf8 -m unittest discover -s tests -v
 ```
 
-Groq support is now available with `--provider groq`. Its model/data transfer is
-prepared for review in [GROQ_DATA_PREVIEW.md](GROQ_DATA_PREVIEW.md). The earlier
-OpenRouter run remains archived separately; its daily schedule was stopped.
+The browser UI is an optional local demo using the same engine. Keys stay in `.env`.
+See [SOLUTION.md](SOLUTION.md) for offline mode, privacy and reproducibility details.
 
 A multilingual customer-support bot has to answer questions from a small knowledge base and
 capture lead details, in English, Nepali (Devanagari) and romanized Nepali — cheaply, and
