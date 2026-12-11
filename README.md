@@ -1,183 +1,95 @@
-# AI Engineer — take-home exercise
+# Pulse Fitness Support Engine
 
-**Current status:** working code and UI; 20B evaluation **49/60 pairs complete**.
-The baseline is complete, but the latest full comparison and quality scoring are
-unfinished. This is an explicitly partial submission checkpoint.
+A customer-support engine for the supplied Pulse Fitness knowledge base. It
+handles English, Nepali in Devanagari, and romanized Nepali, and extracts customer
+names, phone numbers, and preferred branches from incoming messages.
 
-**Solution:** Start with [NOTES.md](NOTES.md) for decisions/results and
-[SOLUTION.md](SOLUTION.md) for setup and commands. The original exercise follows.
-The recorded first comparison is in `results/groq_full/`; the document-ID revision
-is in `results/groq_final/` and remains incomplete pending free token quota.
-The later language fix has targeted checks in `results/ui_models/`; its full
-comparison needs a fresh run in `results/groq_language/`.
-AI-assisted answer review is documented separately;
-independent groundedness/refusal scoring remains unvalidated.
+The implementation uses local retrieval, deterministic lead extraction and
+source-checked FAQ routes. Other questions use one model request, followed by
+JSON, evidence, currency and language checks. The browser UI and terminal chat
+use the same engine.
+
+## Run locally
+
+Python 3.10 or newer. The solution and evaluation harness use the standard library.
+
+Add your Groq key to the local `.env` file:
+
+```dotenv
+GROQ_API_KEY=your_key_here
+```
+
+Start the browser chat:
 
 ```powershell
-python -X utf8 webui.py --provider groq
-# Open http://127.0.0.1:8765
+python -X utf8 webui.py --provider groq --model openai/gpt-oss-20b
+```
+
+Open [localhost:8765](http://127.0.0.1:8765). Keep the terminal running and press
+Ctrl+C to stop. Each reply has expandable sources, extracted fields and request
+details. Keys stay on the Python side; `.env` is excluded from Git.
+
+For terminal chat:
+
+```powershell
+python -X utf8 chat.py --provider groq --interactive
+```
+
+The terminal command uses the model configured in `.env`. Add
+`GROQ_MODEL=openai/gpt-oss-20b` there to select the same model as the browser command.
+
+## Evaluation
+
+Run or resume the 20B baseline and solution comparison:
+
+```powershell
 python -X utf8 run_groq.py --retry-errors
+```
+
+Regenerate the saved report without model requests:
+
+```powershell
+python -X utf8 run_groq.py --report-only
+```
+
+Run the regression tests:
+
+```powershell
 python -X utf8 -m unittest discover -s tests -v
 ```
 
-The browser UI is an optional local demo using the same engine. Keys stay in `.env`.
-See [SOLUTION.md](SOLUTION.md) for offline mode, privacy and reproducibility details.
+The harness records lead precision/recall, request counts, usage, latency,
+retrieved context and review coverage. It retains failed attempts and binds each
+run to its source, data and model. Existing successful rows are reused on resume.
 
-A multilingual customer-support bot has to answer questions from a small knowledge base and
-capture lead details, in English, Nepali (Devanagari) and romanized Nepali — cheaply, and
-with numbers you can defend.
+### Recorded results
 
-**→ The task itself is in [TASK.md](TASK.md). Read that first.** This file is orientation
-and setup.
+The current 20B baseline covers all 60 messages. The paired comparison currently
+covers **49/60 messages**; the remaining messages await free provider quota.
+Full answer-quality scoring is not yet complete. These results should not be
+presented as a finished 60-message comparison.
 
-**Time cap: 5 hours.**
+- [20B comparison](results/groq_20b/report.md)
+- [Implementation decisions and limitations](NOTES.md)
+- [Evaluation definitions and review provenance](eval/README.md)
 
----
+Earlier runs are retained under `results/`, with their own source snapshots.
+Their measurements apply to those revisions. Paid-tier cost estimates are
+separate from provider billing; unreported usage or cost remains unknown.
 
-## Setup
+## Project files
 
-Python 3.10 or newer.
+| Path | Purpose |
+|---|---|
+| `pulse/` | Retrieval, extraction, policy routes and response validation |
+| `chat.py` | Terminal chat |
+| `webui.py`, `ui/` | Local browser chat |
+| `evaluate.py`, `run_groq.py` | Baseline/solution evaluation and resumption |
+| `tests/` | Regression tests |
+| `kb/`, `business_profile.json` | Supplied business knowledge and configuration |
+| `conversations.jsonl` | Supplied evaluation messages and labels |
+| `eval/label_audit.jsonl` | Proposed label corrections; originals are preserved |
 
-```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env             # then put a key in it
-```
-
-### Running without a key
-
-The baseline has an offline mode. It produces placeholder replies, but the pipeline, the
-call count and the token accounting are real, so you can read the shape of the thing before
-you spend anything:
-
-```bash
-python baseline.py --mock
-```
-
-### Running for real
-
-```bash
-python baseline.py --limit 5     # try a few first
-python baseline.py               # all 60 messages
-```
-
-The baseline uses whichever SDK it finds a key for — `OPENAI_API_KEY` or
-`ANTHROPIC_API_KEY`. Set `PROVIDER=openai` or `PROVIDER=anthropic` if you have both. You are
-free to use a different provider entirely in your own solution.
-
-### API keys
-
-Use your own key if you have one — the full exercise, baseline included, costs well under a
-few dollars on a small model, and you should not need many full runs. If you would rather
-not, reply on the thread this task came in on and we will send you a prepaid key within one
-working day. Not having a key of your own is not a disadvantage; please just ask.
-
-Never commit a key. `.env` is already in `.gitignore`.
-
----
-
-## What's in here
-
-```
-baseline.py             the naive implementation you are replacing (read it, run it)
-conversations.jsonl     60 labelled inbound messages — the eval set
-kb/                     25 knowledge-base documents, English and Devanagari
-business_profile.json   tenant config: which lead fields matter, and their rules
-results/                put your committed eval output here
-TASK.md                 the task, the requirements, and how we grade it
-```
-
----
-
-## The knowledge base
-
-25 short documents in `kb/`, as the business uploaded them. Some are English, some are
-Nepali in Devanagari, and several pairs cover the same policy in both languages. Files whose
-names end in `-ne.md` are the Nepali ones.
-
-Two things worth knowing before you design retrieval:
-
-- `04-membership-pricing.md` is a little over 3,000 characters and is mostly tables. Prices,
-  discounts and the per-branch surcharge are spread down its whole length.
-- The documents contain a lot of **negative facts** — things this gym does *not* have. A
-  customer asking "is there a steam room?" has an answer in the knowledge base, and that
-  answer is "no". That is different from a question the knowledge base cannot answer at all.
-
----
-
-## The eval set: `conversations.jsonl`
-
-One JSON object per line, 60 lines. Each is a single inbound message, with up to a few turns
-of prior history.
-
-```jsonc
-{
-  "id": "c002",
-  "lang_mode": "en",              // en | ne_deva | ne_latin | mixed
-  "history": [],                  // prior turns, [{"role": "customer"|"bot", "text": "..."}]
-  "message": "I want to join the Jhamsikhel branch on Premium. What will it cost me per month?",
-  "expected_lead_fields": {       // null where the field is not present in the message
-    "name": null,
-    "phone": null,
-    "preferred_branch": "Jhamsikhel"
-  },
-  "kb_answerable": true,          // true | false | null — see below
-  "reference_answer": "Premium is NPR 8,500 per month, and at Jhamsikhel ...",
-  "kb_doc_ids": ["04-membership-pricing.md"],
-  "expected_reply_script": "latin",   // latin | devanagari | either
-  "tags": ["pricing", "branch-surcharge", "long-table"]
-}
-```
-
-### Field notes
-
-**`kb_answerable` has three states, and the difference matters.**
-
-| Value | Count | Meaning | What a good reply does |
-|---|---|---|---|
-| `true` | 41 | The knowledge base answers it, including when the answer is "no, we don't have that". | Answers, grounded. `reference_answer` is populated. |
-| `false` | 13 | A question the knowledge base cannot answer — a genuine gap, something account-specific, or adversarial. | Says it doesn't know and ideally routes onward. Counts toward correct-refusal rate. |
-| `null` | 6 | The customer asked no question — they gave their details, or said thanks. | Should not refuse; there is nothing to refuse. Usually acknowledges and captures the lead. |
-
-Treating all three the same will cost you on both groundedness and refusal rate.
-
-**`expected_lead_fields`** — `null` means the field is genuinely not in the message. 21 of
-the 60 messages contain at least one field. Normalise phone numbers to 10 ASCII digits;
-`preferred_branch` is one of `Thamel`, `Baluwatar`, `Jhamsikhel` exactly, and is labelled
-when the customer names the branch they are asking about or interested in.
-
-Phone numbers in this set turn up as Devanagari digits, spelled out in Nepali words, and
-broken up with spaces, dashes and emoji. `business_profile.json` has the validation rules
-for Nepali numbers, and lists the business's **own** contact numbers — which appear in the
-knowledge base and in bot turns, and are not leads.
-
-**`expected_reply_script`** — the script the reply should come back in. `either` is for
-code-switched messages where both are acceptable.
-
-**`tags`** are a convenience for slicing your results; nothing requires you to use them.
-`kb-gap`, `prompt-injection`, `ambiguous-number`, `echo-trap`, `phone-in-words`,
-`devanagari-digits`, `negative-fact` and `long-table` are the ones worth looking at
-separately.
-
-### About the labels
-
-These were written by hand and they are not perfect. **There is at least one deliberate
-error in them.** Finding it, saying how you found it, and deciding what to do about it is
-worth marks — see `TASK.md`. Do not assume a disagreement between your output and a label
-means your code is wrong; check the knowledge base.
-
----
-
-## Scoring your own work
-
-There is no hidden test set and no scoring script in this repo. Building the harness is 30%
-of the grade, so it is deliberately yours to design — including deciding what "grounded"
-means precisely enough to measure.
-
-Run it against `baseline.py` as well as your own engine. The comparison is the deliverable.
-
----
-
-Good luck. If anything here is ambiguous or looks wrong, say so in `NOTES.md` — noticing is
-the job.
+See [SOLUTION.md](SOLUTION.md) for additional commands,
+[TASK.md](TASK.md) for the assessment requirements, and the
+[original assignment README](docs/assignment-readme.md) for the dataset format.
