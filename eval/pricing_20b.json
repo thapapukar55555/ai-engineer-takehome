@@ -1,0 +1,10 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "verified_date": "2026-12-11",
+  "source": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+  "input_usd_per_million": 0.17,
+  "cached_input_usd_per_million": 0.09,
+  "output_usd_per_million": 0.36,
+  "note": "Hypothetical standard paid-tier token prices, not the free account's bill. Actual cache hits and provider billing are not exposed; report known subtotals and a range."
+}

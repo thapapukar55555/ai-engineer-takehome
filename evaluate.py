@@ -192,6 +192,8 @@ def summarize(rows: list[dict], labels: list[dict], reviews: list[dict], mock: b
         "correct_refusal": {"rate_on_reviewed": sum(a["refusal_correct"] is True for a in audited_gaps) / len(audited_gaps) if audited_gaps and not mock else None,
                             "reviewed": len(audited_gaps), "total_unanswerable": len(unanswerable)},
         "answer_completeness": {"rate_on_reviewed": sum(a["answer_complete"] is True for a in audited if lookup[a["id"]]["kb_answerable"] is True) / sum(lookup[a["id"]]["kb_answerable"] is True for a in audited) if any(lookup[a["id"]]["kb_answerable"] is True for a in audited) and not mock else None},
+        "reviewed_language_match": {"rate": sum(a.get("language_match") is True for a in audited) / len(audited) if audited and not mock else None,
+                                    "reviewed": len(audited), "note": "Review-based language fit, distinct from the script-only heuristic."},
         "review_provenance": sorted({a.get("reviewer", "unspecified") for a in audited}),
     }
 
@@ -199,13 +201,18 @@ def summarize(rows: list[dict], labels: list[dict], reviews: list[dict], mock: b
 def build_report(directory: Path, records: list[dict], mock: bool) -> dict:
     corrected, changes = audit_labels(records)
     all_reviews = read_jsonl(directory / "reviews.jsonl")
+    validation_path = directory / "review_validation.json"
+    validation = json.loads(validation_path.read_text(encoding="utf-8")) if validation_path.exists() else None
+    if any(r.get("review_method") == "codex_source_audit" for r in all_reviews):
+        if not validation or not validation.get("calibration", {}).get("passed") or validation.get("reviews_sha256") != hashlib.sha256((directory / "reviews.jsonl").read_bytes()).hexdigest():
+            raise ValueError("AI-assisted reviews need matching calibration/validation evidence; run review_checks.py")
     saved = {name: {r["id"]: r for r in read_jsonl(directory / (name + ".jsonl"))} for name in ("baseline", "solution")}
     paired = [r["id"] for r in records if all(r["id"] in saved[name] and not saved[name][r["id"]].get("error") for name in saved)]
     report = {"mode": "mock" if mock else "live", "requested_messages": len(records),
               "successful_paired_ids": paired, "complete_comparison": len(paired) == len(records),
               "label_corrections": changes, "indexing": {"provider_requests": 0, "cost_usd": 0,
                 "refresh": "Rebuild local BM25 in memory when KB/glossary changes; included in startup metadata."},
-              "engines": {}}
+              "quality_review_validation": validation, "engines": {}}
     for name in ("baseline", "solution"):
         # Last row wins when explicitly retrying an error; cumulative attempts are in steps.
         latest = {r["id"]: r for r in read_jsonl(directory / (name + ".jsonl"))}
@@ -228,6 +235,19 @@ def build_report(directory: Path, records: list[dict], mock: bool) -> dict:
     lines += ["", "Full per-field metrics, language slices, original/audited labels, review coverage and step attribution are in `summary.json`.", "",
               "Missing reviews are unscored. Citation validity is not semantic groundedness. A refusal can be grounded while failing to answer an answerable question.", "",
               "Free models can have equal $0 bills: fewer calls/tokens are efficiency savings, not measured dollar savings."]
+    lines += ["", "## Answer quality", "", "Review scores are estimates with the provenance below, not guarantees. Missing reviews remain unscored.", "",
+              "| Engine | Reviewed | All claims supported | Claim support | Correct refusal | Complete answer | Language fit | Script heuristic |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for name, engine in report["engines"].items():
+        m = engine["audited_labels"]
+        lines.append(f"| {name} | {m['groundedness']['reviewed_outputs']}/{m['messages']} | {m['groundedness']['all_claims_supported_rate']} | {m['groundedness']['claim_support_rate']} | {m['correct_refusal']['rate_on_reviewed']} | {m['answer_completeness']['rate_on_reviewed']} | {m['reviewed_language_match']['rate']} | {m['script_match']['rate']} |")
+    lines += ["", "## Lead capture (audited labels)", "", "| Engine | Field | Precision | Recall |", "|---|---|---:|---:|"]
+    for name, engine in report["engines"].items():
+        for field, score in engine["audited_labels"]["lead_fields"].items():
+            lines.append(f"| {name} | {field} | {score['precision']} | {score['recall']} |")
+    if validation:
+        lines += ["", "Review method: " + validation.get("method", "See review_validation.json"),
+                  "", "Calibration, exact evidence references and limitations are recorded in `review_validation.json` and `reviews.jsonl`."]
     (directory / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     # Self-contained review packet. It is separate from anything passed to the engine.
     packet = []
@@ -270,10 +290,31 @@ def recorded_baseline(directory: Path, records: list[dict], manifest: dict) -> t
     return [rows[r["id"]] for r in records], provenance
 
 
+def compatible_baseline_resume(directory: Path, prior: dict, current: dict) -> bool:
+    """Solution-only edits cannot change a baseline-only run's behavior.
+
+    Keep data, transport, model and baseline logic exact. Harness revisions may
+    only be reused when the adapter AST is identical; record that provenance.
+    """
+    if prior.get("engine") != "baseline" or current.get("engine") != "baseline":
+        return False
+    if {k: v for k, v in prior.items() if k != "files"} != {k: v for k, v in current.items() if k != "files"}:
+        return False
+    def relevant(files):
+        return {k: v for k, v in files.items() if k in {"baseline.py", "pulse/provider.py", "conversations.jsonl", "business_profile.json"} or k.startswith("kb/")}
+    if relevant(prior["files"]) != relevant(current["files"]):
+        return False
+    def adapter(source):
+        return [ast.dump(n, include_attributes=False) for n in ast.parse(source).body
+                if isinstance(n, (ast.ClassDef, ast.FunctionDef)) and n.name in {"BaselineAdapter", "baseline_result"}]
+    return adapter((directory / "source/evaluate.py").read_text(encoding="utf-8")) == adapter(Path(__file__).read_text(encoding="utf-8"))
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mock", action="store_true")
     parser.add_argument("--provider", choices=("openrouter", "groq"), default="openrouter")
+    parser.add_argument("--model", help="Fixed model override; provider free-model restrictions still apply")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--ids", help="Explicit comma-separated pilot IDs, never silently sampled")
     parser.add_argument("--out", type=Path)
@@ -301,7 +342,7 @@ def main(argv=None) -> int:
     data_paths = [ROOT / "conversations.jsonl", ROOT / "business_profile.json", *sorted((ROOT / "kb").glob("*.md"))]
     manifest = {"mode": "mock" if args.mock else "live", "ids": [r["id"] for r in records], "engine": args.engine,
                 "provider": args.provider,
-                "model": "mock" if args.mock else os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b") if args.provider == "groq" else os.environ.get("OPENROUTER_MODEL", "nvidia/nemotron-3.5-super-vl:free"),
+                "model": "mock" if args.mock else args.model or (os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b") if args.provider == "groq" else os.environ.get("OPENROUTER_MODEL", "nvidia/nemotron-3.5-super-vl:free")),
                 "files": {str(p.relative_to(ROOT)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths + data_paths}}
     reused = []
     if args.recorded_baseline:
@@ -316,7 +357,13 @@ def main(argv=None) -> int:
     if existing_path.exists():
         existing = json.loads(existing_path.read_text(encoding="utf-8"))
         if existing["configuration"] != manifest:
-            parser.error("Run configuration/source/data changed. Use a new --out directory; do not mix runs.")
+            if compatible_baseline_resume(directory, existing["configuration"], manifest):
+                append_jsonl(directory / "baseline_resume_provenance.jsonl", {
+                    "at_utc": datetime.now(timezone.utc).isoformat(), "current_files": manifest["files"],
+                    "reason": "baseline-only resume; identical baseline/data/transport/model and adapter AST; solution files are unused"})
+                manifest = existing["configuration"]
+            else:
+                parser.error("Run configuration/source/data changed. Use a new --out directory; do not mix runs.")
         if not args.resume and not args.report_only:
             parser.error("Run exists. Use --resume, --report-only, or a new --out directory.")
     elif args.report_only:
@@ -335,7 +382,7 @@ def main(argv=None) -> int:
         print(f"Updated {directory / 'summary.json'}")
         return 0
     try:
-        client = Client(mock=args.mock, provider=args.provider)
+        client = Client(mock=args.mock, provider=args.provider, model=args.model)
     except ValueError as exc:
         parser.error(str(exc))
     startup = time.perf_counter()

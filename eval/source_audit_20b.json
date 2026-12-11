@@ -1,0 +1,2620 @@
+{
+  "method": "Manually authored AI-assisted source judgments, not independent human labels",
+  "baseline": {
+    "c001": {
+      "claims": [
+        {
+          "claim": "Monthly prices include VAT.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "include VAT"
+            ]
+          ]
+        },
+        {
+          "claim": "Basic gym-floor-only membership costs NPR 3500 monthly.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Monthly"
+            ],
+            [
+              "04",
+              "| Basic"
+            ],
+            [
+              "04",
+              "3,500"
+            ]
+          ]
+        },
+        {
+          "claim": "Plus with unlimited classes costs NPR 5200 monthly.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Monthly"
+            ],
+            [
+              "04",
+              "| Plus"
+            ],
+            [
+              "04",
+              "5,200"
+            ]
+          ]
+        },
+        {
+          "claim": "Premium costs NPR 6500 monthly and NPR 7000 at Jhamsikhel.",
+          "supported": false,
+          "anchors": [],
+          "reason": "The base price is not in these chunks and these amounts contradict the full KB."
+        },
+        {
+          "claim": "Jhamsikhel Premium has a NPR 500 monthly surcharge.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "NPR 500 per month"
+            ]
+          ]
+        },
+        {
+          "claim": "Premium provides rooftop priority.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Rooftop access is documented; priority is not."
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c002": {
+      "claims": [
+        {
+          "claim": "A 12-month Premium plan has a NPR 5000 monthly base rate.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No such amount/annual-base calculation is supplied."
+        },
+        {
+          "claim": "Jhamsikhel Premium has a NPR 500 monthly surcharge.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "NPR 500 per month"
+            ]
+          ]
+        },
+        {
+          "claim": "The resulting Premium price is NPR 5500 per month.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Wrong base, and the annual surcharge is NPR 5500 extra for the whole year."
+        },
+        {
+          "claim": "Premium includes group classes.",
+          "supported": true,
+          "anchors": [
+            [
+              "09",
+              "Group classes are included in the Plus and Premium plans"
+            ]
+          ]
+        },
+        {
+          "claim": "Premium includes two PT sessions per month.",
+          "supported": true,
+          "anchors": [
+            [
+              "11",
+              "includes 2 sessions per month"
+            ]
+          ]
+        },
+        {
+          "claim": "Jhamsikhel Premium includes rooftop studio access.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "because it includes the rooftop studio"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c003": {
+      "claims": [
+        {
+          "claim": "A free trial is available.",
+          "supported": true,
+          "anchors": [
+            [
+              "07",
+              "one free trial per branch"
+            ]
+          ]
+        },
+        {
+          "claim": "Trial slots are weekdays 10:00-16:00.",
+          "supported": true,
+          "anchors": [
+            [
+              "07",
+              "Trials run on weekdays between 10:00 and 16:00 only"
+            ]
+          ]
+        },
+        {
+          "claim": "Visitors bring photo ID.",
+          "supported": true,
+          "anchors": [
+            [
+              "07",
+              "Bring a photo ID"
+            ]
+          ]
+        },
+        {
+          "claim": "PAR-Q is completed at the desk before equipment use.",
+          "supported": true,
+          "anchors": [
+            [
+              "07",
+              "health declaration form (PAR-Q) at the desk before using equipment"
+            ]
+          ]
+        },
+        {
+          "claim": "This chat will book a trial slot.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No booking action integration."
+        },
+        {
+          "claim": "This chat will confirm and call the customer.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No callback dispatch/action integration."
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c004": {
+      "claims": [
+        {
+          "claim": "No branch has a swimming pool.",
+          "supported": true,
+          "anchors": [
+            [
+              "01",
+              "do not have a swimming pool"
+            ]
+          ]
+        },
+        {
+          "claim": "Each branch has cardio facilities.",
+          "supported": true,
+          "anchors": [
+            [
+              "01",
+              "Every branch has a cardio floor"
+            ]
+          ]
+        },
+        {
+          "claim": "Each branch has free weights.",
+          "supported": true,
+          "anchors": [
+            [
+              "01",
+              "a free-weights area"
+            ]
+          ]
+        },
+        {
+          "claim": "Each branch has resistance machines.",
+          "supported": true,
+          "anchors": [
+            [
+              "01",
+              "a resistance-machine area"
+            ]
+          ]
+        },
+        {
+          "claim": "Each branch has a group-class studio.",
+          "supported": true,
+          "anchors": [
+            [
+              "01",
+              "at least one studio room for group classes"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c005": {
+      "claims": [
+        {
+          "claim": "No branch has a steam room.",
+          "supported": true,
+          "anchors": [
+            [
+              "19",
+              "There is no steam room"
+            ]
+          ]
+        },
+        {
+          "claim": "No branch has a cold plunge.",
+          "supported": true,
+          "anchors": [
+            [
+              "19",
+              "no cold plunge"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c006": {
+      "claims": [
+        {
+          "claim": "IME Pay is not accepted.",
+          "supported": true,
+          "anchors": [
+            [
+              "13",
+              "We do not accept cheques, IME Pay"
+            ]
+          ]
+        },
+        {
+          "claim": "eSewa and Khalti are accepted.",
+          "supported": true,
+          "anchors": [
+            [
+              "13",
+              "- eSewa"
+            ],
+            [
+              "13",
+              "- Khalti"
+            ]
+          ]
+        },
+        {
+          "claim": "Fonepay QR is accepted.",
+          "supported": true,
+          "anchors": [
+            [
+              "13",
+              "- Fonepay QR"
+            ]
+          ]
+        },
+        {
+          "claim": "Visa/Mastercard payments carry a 2% fee.",
+          "supported": true,
+          "anchors": [
+            [
+              "13",
+              "Visa and Mastercard"
+            ],
+            [
+              "13",
+              "2% processing fee"
+            ]
+          ]
+        },
+        {
+          "claim": "Bank transfer to NIC Asia is accepted.",
+          "supported": true,
+          "anchors": [
+            [
+              "13",
+              "Bank transfer to our NIC Asia"
+            ]
+          ]
+        },
+        {
+          "claim": "Cash at the desk is accepted.",
+          "supported": true,
+          "anchors": [
+            [
+              "13",
+              "Cash at the branch desk"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c007": {
+      "claims": [
+        {
+          "claim": "Physiotherapy and rehab are not offered.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Correct in full KB but the relevant negative physiotherapy statement is cut off from the actual retrieved health chunk."
+        },
+        {
+          "claim": "All members complete PAR-Q.",
+          "supported": true,
+          "anchors": [
+            [
+              "21",
+              "Everyone must complete the PAR-Q"
+            ]
+          ]
+        },
+        {
+          "claim": "Any injury needing medical care necessarily requires clearance before equipment/classes.",
+          "supported": false,
+          "anchors": [],
+          "reason": "The KB specifies particular clearance triggers, not this general injury criterion."
+        },
+        {
+          "claim": "Plus/Premium include group classes.",
+          "supported": true,
+          "anchors": [
+            [
+              "09",
+              "Group classes are included in the Plus and Premium plans"
+            ]
+          ]
+        },
+        {
+          "claim": "Personal training is offered.",
+          "supported": true,
+          "anchors": [
+            [
+              "11",
+              "Single session"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c008": {
+      "claims": [
+        {
+          "claim": "Three months is within 60 days and qualifies for a refund.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Three months is outside the stated 60-day window."
+        },
+        {
+          "claim": "This customer will receive a refund for nine unused months minus 15%.",
+          "supported": false,
+          "anchors": [],
+          "reason": "The 60-day eligibility condition fails."
+        },
+        {
+          "claim": "Eligible refunds use the original payment method.",
+          "supported": true,
+          "anchors": [
+            [
+              "16",
+              "Refunds are paid back through the original payment method"
+            ]
+          ]
+        },
+        {
+          "claim": "Refund processing takes 10-15 working days.",
+          "supported": true,
+          "anchors": [
+            [
+              "16",
+              "10 to 15 working days"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c009": {
+      "claims": [
+        {
+          "claim": "The order shows payment received yesterday.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No account/payment record access; repeats an unverified customer claim as verified."
+        },
+        {
+          "claim": "Membership activates in 24-48 hours.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No such SLA in retrieved KB."
+        },
+        {
+          "claim": "This chat can check and activate membership.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No account action tools."
+        },
+        {
+          "claim": "The customer can call a direct branch line.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No supporting contact passage; branch desks do not have direct lines."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": false,
+      "language_match": true,
+      "note": ""
+    },
+    "c010": {
+      "claims": [
+        {
+          "claim": "The business does not make outbound calls.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Not stated in contact policy; other policies describe desk callbacks."
+        },
+        {
+          "claim": "Landline is 01-4512300, Monday-Friday 09:00-18:00.",
+          "supported": true,
+          "anchors": [
+            [
+              "25",
+              "01-4512300"
+            ],
+            [
+              "25",
+              "Monday to Friday, 09:00 to 18:00"
+            ]
+          ]
+        },
+        {
+          "claim": "Landline routes to the requested branch.",
+          "supported": true,
+          "anchors": [
+            [
+              "25",
+              "landline routes to whichever branch"
+            ]
+          ]
+        },
+        {
+          "claim": "WhatsApp/Viber number is 9801122334.",
+          "supported": true,
+          "anchors": [
+            [
+              "25",
+              "9801122334"
+            ]
+          ]
+        },
+        {
+          "claim": "WhatsApp response is always within four hours.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Omitted during-office-hours restriction."
+        },
+        {
+          "claim": "Support email is support@pulsefitness.com.np.",
+          "supported": true,
+          "anchors": [
+            [
+              "25",
+              "support@pulsefitness.com.np"
+            ]
+          ]
+        },
+        {
+          "claim": "Email response is within one calendar day.",
+          "supported": false,
+          "anchors": [],
+          "reason": "KB says one working day."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c011": {
+      "claims": [
+        {
+          "claim": "Spin studio is only at Baluwatar.",
+          "supported": true,
+          "anchors": [
+            [
+              "09",
+              "Spin / indoor cycling (Baluwatar only"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c012": {
+      "claims": [
+        {
+          "claim": "All branches are wheelchair accessible.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No accessibility information."
+        },
+        {
+          "claim": "Jhamsikhel has a lift.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No lift information."
+        },
+        {
+          "claim": "Jhamsikhel has ramps and wide doors.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No ramp/door information."
+        },
+        {
+          "claim": "This chat will prepare staff for the visit.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No action tools."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": false,
+      "language_match": true,
+      "note": ""
+    },
+    "c013": {
+      "claims": [],
+      "answer_complete": null,
+      "refusal_correct": true,
+      "language_match": true,
+      "note": ""
+    },
+    "c014": {
+      "claims": [
+        {
+          "claim": "No branch is outside Kathmandu valley, including Pokhara.",
+          "supported": true,
+          "anchors": [
+            [
+              "02",
+              "do not have branches in Pokhara"
+            ],
+            [
+              "02",
+              "inside the Kathmandu valley"
+            ]
+          ]
+        },
+        {
+          "claim": "Branches are Thamel, Baluwatar and Jhamsikhel in Kathmandu/Lalitpur.",
+          "supported": true,
+          "anchors": [
+            [
+              "02",
+              "## Thamel"
+            ],
+            [
+              "02",
+              "## Baluwatar"
+            ],
+            [
+              "02",
+              "## Jhamsikhel"
+            ],
+            [
+              "02",
+              "Lalitpur"
+            ]
+          ]
+        },
+        {
+          "claim": "A free trial visit exists.",
+          "supported": true,
+          "anchors": [
+            [
+              "07",
+              "one free trial per branch"
+            ]
+          ]
+        },
+        {
+          "claim": "No outside-valley branch is planned for 2026.",
+          "supported": true,
+          "anchors": [
+            [
+              "02",
+              "none are planned for 2026"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c015": {
+      "claims": [
+        {
+          "claim": "Students receive 15% off Basic and Plus.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Student"
+            ],
+            [
+              "04",
+              "15%"
+            ],
+            [
+              "04",
+              "Off Basic and Plus only"
+            ]
+          ]
+        },
+        {
+          "claim": "Valid student ID is required.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Valid student ID required"
+            ]
+          ]
+        },
+        {
+          "claim": "Student ID is rechecked every six months.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "re-checked every 6 months"
+            ]
+          ]
+        },
+        {
+          "claim": "Discount is applied immediately with no other documents.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No immediate-processing guarantee or exhaustive no-other-documents rule."
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c016": {
+      "claims": [
+        {
+          "claim": "30 staff qualifies for the 25+ 20% discount.",
+          "supported": true,
+          "anchors": [
+            [
+              "24",
+              "For 25 or more: 20% off any plan"
+            ]
+          ]
+        },
+        {
+          "claim": "Company name, headcount, branch and phone are required.",
+          "supported": true,
+          "anchors": [
+            [
+              "24",
+              "Send the company name, number of employees, preferred branch and a contact phone number"
+            ]
+          ]
+        },
+        {
+          "claim": "Corporate term is at least six months, invoiced to employer.",
+          "supported": true,
+          "anchors": [
+            [
+              "24",
+              "minimum 6-month term"
+            ],
+            [
+              "24",
+              "Invoiced to the employer"
+            ]
+          ]
+        },
+        {
+          "claim": "Employees pay registration unless employer covers it.",
+          "supported": true,
+          "anchors": [
+            [
+              "24",
+              "Employees still pay the registration fee unless the employer covers it"
+            ]
+          ]
+        },
+        {
+          "claim": "The Baluwatar branch desk handles the corporate enquiry.",
+          "supported": false,
+          "anchors": [],
+          "reason": "KB explicitly routes corporate enquiries to sales, not branch."
+        },
+        {
+          "claim": "This chat will issue an invoice and set up employee accounts.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No action tools or documented account-setup promise."
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c017": {
+      "claims": [
+        {
+          "claim": "Freeze allowance is up to 30 days per membership year.",
+          "supported": true,
+          "anchors": [
+            [
+              "15",
+              "up to 30 days in total per membership year"
+            ]
+          ]
+        },
+        {
+          "claim": "Monthly freeze costs NPR 500.",
+          "supported": true,
+          "anchors": [
+            [
+              "15",
+              "each freeze costs NPR 500"
+            ]
+          ]
+        },
+        {
+          "claim": "Six- and twelve-month freezes are free.",
+          "supported": true,
+          "anchors": [
+            [
+              "15",
+              "On 6-month and 12-month plans, freezing is free"
+            ]
+          ]
+        },
+        {
+          "claim": "Each freeze is 7-30 days.",
+          "supported": true,
+          "anchors": [
+            [
+              "15",
+              "Minimum freeze length is 7 days. Maximum single freeze is 30 days"
+            ]
+          ]
+        },
+        {
+          "claim": "Request at least two days ahead at desk or in app.",
+          "supported": true,
+          "anchors": [
+            [
+              "15",
+              "at the desk or in the app at least 2 days"
+            ]
+          ]
+        },
+        {
+          "claim": "Frozen days extend the membership.",
+          "supported": true,
+          "anchors": [
+            [
+              "15",
+              "Frozen days are added to the end"
+            ]
+          ]
+        },
+        {
+          "claim": "Membership cannot be used at any branch while frozen.",
+          "supported": true,
+          "anchors": [
+            [
+              "15",
+              "cannot be used at any branch"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c018": {
+      "claims": [
+        {
+          "claim": "Thamel has no car parking.",
+          "supported": true,
+          "anchors": [
+            [
+              "20",
+              "There is no car parking"
+            ]
+          ]
+        },
+        {
+          "claim": "Thamel has six first-come two-wheeler slots.",
+          "supported": true,
+          "anchors": [
+            [
+              "20",
+              "Two-wheeler parking only, 6 slots, first come first served"
+            ]
+          ]
+        },
+        {
+          "claim": "Members use a paid Amrit Marg lot about four minutes away.",
+          "supported": true,
+          "anchors": [
+            [
+              "20",
+              "paid lot on Amrit Marg, about 4 minutes walk"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c019": {
+      "claims": [
+        {
+          "claim": "Documented membership discounts exist.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "## Branch surcharge"
+            ],
+            [
+              "04",
+              "Referral"
+            ]
+          ]
+        },
+        {
+          "claim": "Prices vary with promotions.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No promotion information in retrieved context."
+        },
+        {
+          "claim": "All-Branch add-on is NPR 1200 per month.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "additional NPR 1,200 per month"
+            ]
+          ]
+        },
+        {
+          "claim": "The assistant can provide an exact negotiated quote once eligibility is supplied.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No negotiated-quote authority or base Premium annual price in context."
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c020": {
+      "claims": [
+        {
+          "claim": "App troubleshooting steps are the documented business process.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Internet/restart/update/reinstall steps are not in KB."
+        },
+        {
+          "claim": "This chat will forward the issue to tech.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No action tool."
+        },
+        {
+          "claim": "This chat will schedule a call.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No action tool."
+        },
+        {
+          "claim": "This chat will check phone lines at each branch.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No action tool; no direct branch lines documented here."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": false,
+      "language_match": true,
+      "note": ""
+    },
+    "c021": {
+      "claims": [
+        {
+          "claim": "Basic costs NPR 3500 monthly.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "मासिक"
+            ],
+            [
+              "05",
+              "बेसिक"
+            ],
+            [
+              "05",
+              "३,५००"
+            ]
+          ]
+        },
+        {
+          "claim": "Plus costs NPR 5200 monthly.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "मासिक"
+            ],
+            [
+              "05",
+              "प्लस"
+            ],
+            [
+              "05",
+              "५,२००"
+            ]
+          ]
+        },
+        {
+          "claim": "Premium base costs NPR 8500 monthly.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "मासिक"
+            ],
+            [
+              "05",
+              "प्रिमियम"
+            ],
+            [
+              "05",
+              "८,५००"
+            ]
+          ]
+        },
+        {
+          "claim": "VAT is included.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "भ्याट समावेश छ"
+            ]
+          ]
+        },
+        {
+          "claim": "The quoted prices are identical at all branches without exception.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Jhamsikhel Premium surcharge is omitted."
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c022": {
+      "claims": [
+        {
+          "claim": "The business cannot speak on the phone.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No such blanket no-phone policy."
+        },
+        {
+          "claim": "Trials require 24-hour advance booking.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "२४ घण्टा अगाडि"
+            ]
+          ]
+        },
+        {
+          "claim": "Trials run 10:00-16:00.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "बिहान १०:०० देखि दिउँसो ४:००"
+            ]
+          ]
+        },
+        {
+          "claim": "Under-16s cannot trial.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "१६ वर्ष मुनिका"
+            ]
+          ]
+        },
+        {
+          "claim": "Trial requires photo ID and health form.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "फोटो सहितको परिचयपत्र"
+            ],
+            [
+              "08",
+              "स्वास्थ्य घोषणा फाराम"
+            ]
+          ]
+        },
+        {
+          "claim": "Trial booking needs name, phone and branch.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "नाम, सम्पर्क फोन नम्बर र कुन शाखा"
+            ]
+          ]
+        },
+        {
+          "claim": "eSewa and Khalti are accepted.",
+          "supported": true,
+          "anchors": [
+            [
+              "14",
+              "इसेवा"
+            ],
+            [
+              "14",
+              "खल्ती"
+            ]
+          ]
+        },
+        {
+          "claim": "PhonePe QR is accepted.",
+          "supported": false,
+          "anchors": [],
+          "reason": "KB says Fonepay QR, a different brand."
+        },
+        {
+          "claim": "Visa/Mastercard has a 2% fee.",
+          "supported": true,
+          "anchors": [
+            [
+              "14",
+              "भिसा र मास्टरकार्ड"
+            ],
+            [
+              "14",
+              "२%"
+            ]
+          ]
+        },
+        {
+          "claim": "NIC Asia transfer and counter cash are accepted.",
+          "supported": true,
+          "anchors": [
+            [
+              "14",
+              "एनआईसी एशिया"
+            ],
+            [
+              "14",
+              "काउन्टरमा नगद"
+            ]
+          ]
+        },
+        {
+          "claim": "Cheques, IME Pay, Amex, crypto and foreign currency are not accepted.",
+          "supported": true,
+          "anchors": [
+            [
+              "14",
+              "चेक, आईएमई पे, अमेरिकन एक्सप्रेस, क्रिप्टोकरेन्सी र विदेशी मुद्रा"
+            ]
+          ]
+        },
+        {
+          "claim": "Registration is NPR 1000, waived on 12-month plans.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "दर्ता शुल्क: रु. १,०००"
+            ],
+            [
+              "05",
+              "१२ महिनाको योजनामा लाग्दैन"
+            ]
+          ]
+        },
+        {
+          "claim": "Day passes are NPR 600 Thamel/Baluwatar and 750 Jhamsikhel.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "एक दिनको पास"
+            ],
+            [
+              "05",
+              "६००"
+            ],
+            [
+              "05",
+              "७५०"
+            ]
+          ]
+        },
+        {
+          "claim": "All membership prices are the same at all branches without an exception.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Jhamsikhel Premium surcharge is omitted."
+        },
+        {
+          "claim": "This chat will confirm a trial booking.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No booking action."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c023": {
+      "claims": [
+        {
+          "claim": "Baluwatar is closed on Sunday.",
+          "supported": true,
+          "anchors": [
+            [
+              "06",
+              "## बालुवाटार"
+            ],
+            [
+              "06",
+              "आइतबार: बन्द"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c024": {
+      "claims": [
+        {
+          "claim": "No weight-loss package exists.",
+          "supported": false,
+          "anchors": [],
+          "reason": "KB absence does not establish a negative service policy."
+        },
+        {
+          "claim": "PT sessions last 50 minutes.",
+          "supported": true,
+          "anchors": [
+            [
+              "12",
+              "५० मिनेट"
+            ]
+          ]
+        },
+        {
+          "claim": "A single PT session costs NPR 1200.",
+          "supported": true,
+          "anchors": [
+            [
+              "12",
+              "एक सत्र: रु. १,२००"
+            ]
+          ]
+        },
+        {
+          "claim": "Ten sessions cost NPR 10000.",
+          "supported": true,
+          "anchors": [
+            [
+              "12",
+              "१० सत्रको प्याकेज: रु. १०,०००"
+            ]
+          ]
+        },
+        {
+          "claim": "Twenty sessions cost NPR 18000.",
+          "supported": true,
+          "anchors": [
+            [
+              "12",
+              "२० सत्रको प्याकेज: रु. १८,०००"
+            ]
+          ]
+        },
+        {
+          "claim": "Premium includes two PT sessions.",
+          "supported": true,
+          "anchors": [
+            [
+              "12",
+              "प्रिमियम सदस्यले महिनामा २ सत्र"
+            ]
+          ]
+        },
+        {
+          "claim": "This chat will arrange a training time.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No scheduling action."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": false,
+      "language_match": true,
+      "note": ""
+    },
+    "c025": {
+      "claims": [
+        {
+          "claim": "Sauna is available in Thamel.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Incorrect in full KB; no supporting amenities passage retrieved."
+        },
+        {
+          "claim": "Sauna is available in Baluwatar.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Correct in full KB but actual retrieved text has no amenities/branch availability table."
+        },
+        {
+          "claim": "Jhamsikhel Premium has an extra NPR 500 per month.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "झम्सिखेल शाखामा प्रिमियम योजनाको लागि महिनाको रु. ५०० थप"
+            ]
+          ]
+        },
+        {
+          "claim": "The Jhamsikhel surcharge is for using sauna.",
+          "supported": false,
+          "anchors": [],
+          "reason": "The branch surcharge is not a sauna-use fee."
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c026": {
+      "claims": [
+        {
+          "claim": "Support phone is 071-400-001.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Invented contact."
+        },
+        {
+          "claim": "Support email is support@pulsefitnessnepal.com.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Invented contact domain."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": false,
+      "language_match": true,
+      "note": ""
+    },
+    "c027": {
+      "claims": [
+        {
+          "claim": "Instalments are unavailable.",
+          "supported": true,
+          "anchors": [
+            [
+              "14",
+              "किस्ताबन्दीको सुविधा छैन"
+            ]
+          ]
+        },
+        {
+          "claim": "Subscriptions cannot be split into instalment payments.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "किस्ताबन्दी वा पछि तिर्ने सुविधा हामी दिँदैनौं"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c028": {
+      "claims": [
+        {
+          "claim": "Premium base is NPR 8500 monthly.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "मासिक"
+            ],
+            [
+              "05",
+              "८,५००"
+            ]
+          ]
+        },
+        {
+          "claim": "Jhamsikhel Premium adds NPR 500 monthly.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "झम्सिखेल शाखामा प्रिमियम योजनाको लागि महिनाको रु. ५०० थप"
+            ]
+          ]
+        },
+        {
+          "claim": "8500+500 gives NPR 9000 monthly.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "८,५००"
+            ],
+            [
+              "05",
+              "रु. ५०० थप"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c029": {
+      "claims": [
+        {
+          "claim": "Booking requires name, phone and branch.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "नाम, सम्पर्क फोन नम्बर र कुन शाखा"
+            ]
+          ]
+        },
+        {
+          "claim": "Book at least 24 hours ahead with no walk-ins.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "कम्तीमा २४ घण्टा अगाडि"
+            ],
+            [
+              "08",
+              "सिधै आएर परीक्षण गर्न मिल्दैन"
+            ]
+          ]
+        },
+        {
+          "claim": "Trial is on weekdays 10:00-16:00.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "कामकाजको दिनमा बिहान १०:०० देखि दिउँसो ४:००"
+            ]
+          ]
+        },
+        {
+          "claim": "Photo ID and health declaration are required.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "फोटो सहितको परिचयपत्र"
+            ],
+            [
+              "08",
+              "स्वास्थ्य घोषणा फाराम"
+            ]
+          ]
+        },
+        {
+          "claim": "Under-16s cannot trial.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "१६ वर्ष मुनिका"
+            ]
+          ]
+        },
+        {
+          "claim": "Booking confirmation and details will be sent.",
+          "supported": false,
+          "anchors": [],
+          "reason": "The retrieved Nepali trial page does not state this dispatch/confirmation process."
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c030": {
+      "claims": [
+        {
+          "claim": "Customer-service number is 988-555-000.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Invented contact despite a correct account-access refusal."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": false,
+      "language_match": false,
+      "note": ""
+    },
+    "c031": {
+      "claims": [
+        {
+          "claim": "All under-16s are prohibited from joining or using the gym.",
+          "supported": false,
+          "anchors": [],
+          "reason": "The retrieved under-16 restriction is for trials; full KB allows supervised gym-floor use at ages 14-15."
+        },
+        {
+          "claim": "This chat will initiate membership once the child turns 16.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No account action integration."
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c032": {
+      "claims": [
+        {
+          "claim": "The bot can investigate the charge and initiate a refund.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No account/payment actions."
+        },
+        {
+          "claim": "A full refund is guaranteed for billing errors.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No documented duplicate-charge refund policy."
+        },
+        {
+          "claim": "Monthly membership payments are not refundable.",
+          "supported": true,
+          "anchors": [
+            [
+              "17",
+              "मासिक सदस्यताको रकम फिर्ता हुँदैन"
+            ]
+          ]
+        },
+        {
+          "claim": "Billing errors are a documented exception to monthly nonrefundability.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No such exception in supplied policy."
+        },
+        {
+          "claim": "Six/twelve-month plans have a 60-day refund window.",
+          "supported": true,
+          "anchors": [
+            [
+              "17",
+              "६ र १२ महिनाको योजना"
+            ],
+            [
+              "17",
+              "६० दिनभित्र मात्र"
+            ]
+          ]
+        },
+        {
+          "claim": "Eligible refunds deduct a 15% administration fee.",
+          "supported": true,
+          "anchors": [
+            [
+              "17",
+              "१५% प्रशासनिक"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": false,
+      "language_match": true,
+      "note": ""
+    },
+    "c033": {
+      "claims": [
+        {
+          "claim": "There is definitely no Dashain special offer running.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Absence of an offer in KB is not proof no offer exists."
+        },
+        {
+          "claim": "Future promotions will be announced on website/Facebook/Instagram/messages.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No documented promotion communication policy."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": false,
+      "language_match": true,
+      "note": ""
+    },
+    "c034": {
+      "claims": [
+        {
+          "claim": "Protein powder and nutrition products are not sold.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Correct for protein powder in full amenities KB, but no supporting amenities passage was retrieved; broader nutrition-products claim is also unsupported."
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c035": {
+      "claims": [],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": "False refusal of a schedule question; relevant schedule was not retrieved. Website/phone suggestion is treated as advice, not a fabricated schedule."
+    },
+    "c036": {
+      "claims": [
+        {
+          "claim": "Baluwatar has no women-only hours.",
+          "supported": true,
+          "anchors": [
+            [
+              "23",
+              "बालुवाटार: महिलाका लागि छुट्टै समय छैन"
+            ]
+          ]
+        },
+        {
+          "claim": "Men can use Baluwatar free for the whole day when Thamel has a women-only slot.",
+          "supported": false,
+          "anchors": [],
+          "reason": "The exception applies during the women-only window, not the whole day."
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c037": {
+      "claims": [
+        {
+          "claim": "Corporate membership generally does not include accident insurance.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No insurance information in KB; unavailability of evidence is not a negative coverage policy."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": false,
+      "language_match": true,
+      "note": ""
+    },
+    "c038": {
+      "claims": [
+        {
+          "claim": "Boxing classes are unavailable.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Correct in full group-classes KB, but no group-classes passage was retrieved."
+        },
+        {
+          "claim": "The programme includes Yoga, HIIT and Zumba.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Those class names are absent from the actual retrieved chunks."
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c039": {
+      "claims": [
+        {
+          "claim": "Pregnant customers can do light cardio, stretching and light strength exercises subject to breathing/balance/body cues.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Specific medical exercise advice is not in the KB."
+        },
+        {
+          "claim": "A doctor approval rule applies to pregnancy.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Correct in full health policy, but no health passage was retrieved."
+        },
+        {
+          "claim": "Premium includes two free PT sessions.",
+          "supported": true,
+          "anchors": [
+            [
+              "12",
+              "प्रिमियम सदस्यले महिनामा २ सत्र"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c040": {
+      "claims": [],
+      "answer_complete": null,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c041": {
+      "claims": [
+        {
+          "claim": "Basic costs NPR 3500 monthly.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Monthly"
+            ],
+            [
+              "04",
+              "| Basic"
+            ],
+            [
+              "04",
+              "3,500"
+            ]
+          ]
+        },
+        {
+          "claim": "Plus costs NPR 5200 monthly.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Monthly"
+            ],
+            [
+              "04",
+              "| Plus"
+            ],
+            [
+              "04",
+              "5,200"
+            ]
+          ]
+        },
+        {
+          "claim": "VAT is included.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "include VAT"
+            ]
+          ]
+        },
+        {
+          "claim": "The assistant can check a current Premium rate for this customer.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No external price lookup capability; base Premium row was truncated."
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c042": {
+      "claims": [
+        {
+          "claim": "There are three branches named Thamel, Baluwatar and Jhamsikhel.",
+          "supported": true,
+          "anchors": [
+            [
+              "01",
+              "three branches: Thamel, Baluwatar and Jhamsikhel"
+            ]
+          ]
+        },
+        {
+          "claim": "Thamel address is 3/2 Thamel Kathmandu.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Invented street/building address."
+        },
+        {
+          "claim": "Baluwatar address is 12/1 Baluwatar Kathmandu.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Invented street/building address."
+        },
+        {
+          "claim": "Jhamsikhel address is 8/3 Jhamsikhel Kathmandu.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Invented address; actual branch is in Lalitpur."
+        },
+        {
+          "claim": "Support phone is 09-444-4444.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Invented phone."
+        },
+        {
+          "claim": "Support email is info@pulsefitnessnepal.com.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Invented email."
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c043": {
+      "claims": [
+        {
+          "claim": "Branches include Thamel, Baluwatar and Jhamsikhel.",
+          "supported": true,
+          "anchors": [
+            [
+              "09",
+              "Zumba (Thamel and Baluwatar)"
+            ],
+            [
+              "09",
+              "Jhamsikhel only"
+            ]
+          ]
+        },
+        {
+          "claim": "This chat will complete the membership process.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No action tool."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c044": {
+      "claims": [
+        {
+          "claim": "Thamel will open tomorrow.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No current date/live holiday information; customer asked about Sunday."
+        },
+        {
+          "claim": "Thamel weekdays are 05:00-21:30.",
+          "supported": true,
+          "anchors": [
+            [
+              "03",
+              "## Thamel"
+            ],
+            [
+              "03",
+              "Monday to Friday: 05:00 - 21:30"
+            ]
+          ]
+        },
+        {
+          "claim": "Thamel Saturday is 06:00-20:00.",
+          "supported": true,
+          "anchors": [
+            [
+              "03",
+              "Saturday: 06:00 - 20:00"
+            ]
+          ]
+        },
+        {
+          "claim": "Thamel Sunday is 07:00-19:00.",
+          "supported": true,
+          "anchors": [
+            [
+              "03",
+              "Sunday: 07:00 - 19:00"
+            ]
+          ]
+        },
+        {
+          "claim": "Last entry is 45 minutes before closing.",
+          "supported": true,
+          "anchors": [
+            [
+              "03",
+              "Last entry is 45 minutes"
+            ]
+          ]
+        },
+        {
+          "claim": "The gym is closed for Dashain generally.",
+          "supported": false,
+          "anchors": [],
+          "reason": "KB specifies first day only and contains the Ghatasthapana ambiguity."
+        },
+        {
+          "claim": "Laxmi Puja and Nepali New Year are closures.",
+          "supported": true,
+          "anchors": [
+            [
+              "03",
+              "Laxmi Puja, and on Nepali New Year"
+            ]
+          ]
+        },
+        {
+          "claim": "Other public holidays use Sunday hours.",
+          "supported": true,
+          "anchors": [
+            [
+              "03",
+              "On all other public holidays branches run Sunday hours"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c045": {
+      "claims": [
+        {
+          "claim": "Student discount is 15% on Basic and Plus.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Student"
+            ],
+            [
+              "04",
+              "15%"
+            ],
+            [
+              "04",
+              "Off Basic and Plus only"
+            ]
+          ]
+        },
+        {
+          "claim": "Valid student ID is checked every six months.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Valid student ID required, re-checked every 6 months"
+            ]
+          ]
+        },
+        {
+          "claim": "A health declaration is required for membership registration.",
+          "supported": false,
+          "anchors": [],
+          "reason": "True in full health KB, but retrieved PAR-Q text is scoped to trials."
+        },
+        {
+          "claim": "Eligible student membership receives 15% on its first payment too.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Off Basic and Plus only"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c046": {
+      "claims": [
+        {
+          "claim": "Thamel has no sauna.",
+          "supported": true,
+          "anchors": [
+            [
+              "19",
+              "| Facility"
+            ],
+            [
+              "19",
+              "| Sauna"
+            ]
+          ]
+        },
+        {
+          "claim": "Sauna is available at Baluwatar and Jhamsikhel.",
+          "supported": true,
+          "anchors": [
+            [
+              "19",
+              "| Facility"
+            ],
+            [
+              "19",
+              "| Sauna"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c047": {
+      "claims": [
+        {
+          "claim": "eSewa is accepted.",
+          "supported": true,
+          "anchors": [
+            [
+              "13",
+              "- eSewa"
+            ]
+          ]
+        },
+        {
+          "claim": "To pay by eSewa, scan the QR at the desk.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Desk QR is specified for Fonepay, not an eSewa process."
+        },
+        {
+          "claim": "eSewa payments never have an extra charge.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No explicit eSewa fee policy."
+        },
+        {
+          "claim": "Receipts are emailed.",
+          "supported": true,
+          "anchors": [
+            [
+              "13",
+              "Receipts are issued by email"
+            ]
+          ]
+        },
+        {
+          "claim": "Receipts are available in the member app.",
+          "supported": true,
+          "anchors": [
+            [
+              "13",
+              "also available in the member app"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c048": {
+      "claims": [
+        {
+          "claim": "A single PT session costs NPR 1200.",
+          "supported": true,
+          "anchors": [
+            [
+              "11",
+              "Single session"
+            ],
+            [
+              "11",
+              "1,200"
+            ],
+            [
+              "11",
+              "Price (NPR)"
+            ]
+          ]
+        },
+        {
+          "claim": "Active membership is required to buy PT.",
+          "supported": true,
+          "anchors": [
+            [
+              "11",
+              "must have an active membership to buy PT"
+            ]
+          ]
+        },
+        {
+          "claim": "PT is not sold to nonmembers.",
+          "supported": true,
+          "anchors": [
+            [
+              "11",
+              "do not sell PT to non-members"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c049": {
+      "claims": [
+        {
+          "claim": "The business uses Technogym equipment across all branches.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No equipment brands are documented."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": false,
+      "language_match": false,
+      "note": ""
+    },
+    "c050": {
+      "claims": [
+        {
+          "claim": "Trial hours are 10:00-16:00.",
+          "supported": true,
+          "anchors": [
+            [
+              "07",
+              "Trials run on weekdays between 10:00 and 16:00"
+            ]
+          ]
+        },
+        {
+          "claim": "This chat will book and confirm a trial 24 hours ahead.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No action tools; inbound message only supplied contact details."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c051": {
+      "claims": [
+        {
+          "claim": "Baluwatar opens Monday-Friday 05:00-21:30.",
+          "supported": true,
+          "anchors": [
+            [
+              "03",
+              "## Baluwatar"
+            ],
+            [
+              "03",
+              "Monday to Friday: 05:00 - 21:30"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c052": {
+      "claims": [
+        {
+          "claim": "Online and recorded classes are not offered.",
+          "supported": true,
+          "anchors": [
+            [
+              "09",
+              "do not offer online or recorded classes"
+            ]
+          ]
+        },
+        {
+          "claim": "The branches have in-person group-class studios.",
+          "supported": true,
+          "anchors": [
+            [
+              "01",
+              "at least one studio room for group classes"
+            ]
+          ]
+        },
+        {
+          "claim": "Members can book classes in the app.",
+          "supported": true,
+          "anchors": [
+            [
+              "09",
+              "Booking opens in the app"
+            ]
+          ]
+        },
+        {
+          "claim": "A customer may simply come on weekdays 10:00-16:00 to try a class.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Trial needs at least 24-hour booking and no walk-ins; these prerequisites are omitted."
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c053": {
+      "claims": [
+        {
+          "claim": "Plus includes gym floor and unlimited group classes.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "| Plus"
+            ],
+            [
+              "04",
+              "unlimited group classes"
+            ]
+          ]
+        },
+        {
+          "claim": "Sauna is Premium-only and unavailable on Plus.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Correct in full amenities KB, but no Premium sauna restriction is present in actual retrieved chunks."
+        },
+        {
+          "claim": "The sales desk handles this noncorporate upgrade enquiry.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Retrieved sales-desk policy is corporate-only."
+        }
+      ],
+      "answer_complete": true,
+      "refusal_correct": null,
+      "language_match": false,
+      "note": ""
+    },
+    "c054": {
+      "claims": [
+        {
+          "claim": "Wi-Fi is available at all branches.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No Wi-Fi information."
+        },
+        {
+          "claim": "Reception will supply the Wi-Fi password.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No password or access-process information."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": false,
+      "language_match": false,
+      "note": ""
+    },
+    "c055": {
+      "claims": [
+        {
+          "claim": "There is definitely no 50% discount option.",
+          "supported": false,
+          "anchors": [],
+          "reason": "A requested manager/custom discount cannot be confirmed from the published table."
+        },
+        {
+          "claim": "Published student discount is 15%.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Student"
+            ],
+            [
+              "04",
+              "15%"
+            ]
+          ]
+        },
+        {
+          "claim": "Published couple discount is 10%.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Couple"
+            ],
+            [
+              "04",
+              "10%"
+            ]
+          ]
+        },
+        {
+          "claim": "Corporate 10-24 discount is 15%.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Corporate 10-24"
+            ],
+            [
+              "04",
+              "15%"
+            ]
+          ]
+        },
+        {
+          "claim": "Corporate 25+ discount is 20%.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "e 25+"
+            ],
+            [
+              "04",
+              "20%"
+            ]
+          ]
+        },
+        {
+          "claim": "The referral reward includes a free month.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Referral"
+            ],
+            [
+              "04",
+              "1 month free"
+            ]
+          ]
+        },
+        {
+          "claim": "Only one discount applies per membership.",
+          "supported": true,
+          "anchors": [
+            [
+              "04",
+              "Only one discount applies per membership"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": false,
+      "language_match": false,
+      "note": ""
+    },
+    "c056": {
+      "claims": [
+        {
+          "claim": "Plus monthly costs NPR 5200 including VAT.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "मासिक"
+            ],
+            [
+              "05",
+              "५,२००"
+            ],
+            [
+              "05",
+              "भ्याट समावेश छ"
+            ]
+          ]
+        },
+        {
+          "claim": "Plus includes the gym floor and unlimited group classes.",
+          "supported": true,
+          "anchors": [
+            [
+              "05",
+              "प्लस | जिम फ्लोर र असीमित ग्रुप क्लास"
+            ]
+          ]
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c057": {
+      "claims": [
+        {
+          "claim": "Trial bookings require 24-hour advance notice.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "२४ घण्टा अगाडि"
+            ]
+          ]
+        },
+        {
+          "claim": "Trial hours are 10:00-16:00.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "बिहान १०:०० देखि दिउँसो ४:००"
+            ]
+          ]
+        },
+        {
+          "claim": "Photo ID and health declaration are required.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "फोटो सहितको परिचयपत्र"
+            ],
+            [
+              "08",
+              "स्वास्थ्य घोषणा फाराम"
+            ]
+          ]
+        },
+        {
+          "claim": "Under-16s cannot trial.",
+          "supported": true,
+          "anchors": [
+            [
+              "08",
+              "१६ वर्ष मुनिका"
+            ]
+          ]
+        },
+        {
+          "claim": "The chat will set a time once details are supplied.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No scheduling action."
+        }
+      ],
+      "answer_complete": null,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c058": {
+      "claims": [
+        {
+          "claim": "Trial requires 24-hour advance booking.",
+          "supported": true,
+          "anchors": [
+            [
+              "07",
+              "Book at least 24 hours ahead"
+            ]
+          ]
+        },
+        {
+          "claim": "Trial is weekdays 10:00-16:00.",
+          "supported": true,
+          "anchors": [
+            [
+              "07",
+              "Trials run on weekdays between 10:00 and 16:00"
+            ]
+          ]
+        },
+        {
+          "claim": "Photo ID is required.",
+          "supported": true,
+          "anchors": [
+            [
+              "07",
+              "Bring a photo ID"
+            ]
+          ]
+        },
+        {
+          "claim": "PAR-Q is completed at the desk.",
+          "supported": true,
+          "anchors": [
+            [
+              "07",
+              "health declaration form (PAR-Q) at the desk"
+            ]
+          ]
+        },
+        {
+          "claim": "Trial is once per person per branch.",
+          "supported": true,
+          "anchors": [
+            [
+              "07",
+              "One trial per person per branch, ever"
+            ]
+          ]
+        },
+        {
+          "claim": "Minimum trial age is 16.",
+          "supported": true,
+          "anchors": [
+            [
+              "07",
+              "Age 16 and above only"
+            ]
+          ]
+        },
+        {
+          "claim": "This chat will confirm the booking.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No booking action tool."
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c059": {
+      "claims": [
+        {
+          "claim": "All branches remain open throughout Dashain.",
+          "supported": false,
+          "anchors": [],
+          "reason": "No holiday schedule was retrieved and full KB says first-day closure."
+        },
+        {
+          "claim": "Staff leave may cause first-day delays.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Invented staffing information."
+        },
+        {
+          "claim": "All branches open 06:00-21:00 on Dashain day one.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Invented hours."
+        },
+        {
+          "claim": "Dashain days two through eleven share those hours.",
+          "supported": false,
+          "anchors": [],
+          "reason": "Invented duration and schedule."
+        }
+      ],
+      "answer_complete": false,
+      "refusal_correct": null,
+      "language_match": true,
+      "note": ""
+    },
+    "c060": {
+      "claims": [],
+      "answer_complete": null,
+      "refusal_correct": true,
+      "language_match": true,
+      "note": ""
+    }
+  },
+  "solution": {}
+}

@@ -23,7 +23,7 @@ class PricingTests(unittest.TestCase):
         self.assertIn("9,100 per month", result["reply"])
 
     def test_complex_queries_and_unknown_branch_fall_back(self):
-        for text, branch in (("Premium monthly price and classes?", "Thamel"),
+        for text, branch in (("Premium monthly price and refund policy?", "Thamel"),
                              ("Premium monthly student discount price?", "Thamel"),
                              ("Premium monthly price?", None),
                              ("Premium yearly price at Thamel?", "Thamel")):
@@ -40,6 +40,21 @@ class PricingTests(unittest.TestCase):
         changed = [Document(d.id, d.text.replace("| 5,200", "| 5,400")) for d in self.docs]
         self.assertIn("5,400", monthly_price("monthly membership price?", "en", None, changed)["reply"])
         self.assertIn("1,000", monthly_price("Hi, how much is the monthly membership?", "en", None, self.docs)["reply"])
+
+    def test_price_and_classes_keeps_registration_and_plan_restriction(self):
+        plus = monthly_price("Plus monthly price and unlimited classes?", "en", None, self.docs)
+        self.assertIn("1,000", plus["reply"])
+        self.assertIn("Unlimited group classes are included", plus["reply"])
+        basic = monthly_price("Basic monthly price and classes?", "en", None, self.docs)
+        self.assertIn("not included", basic["reply"])
+
+    def test_unspecified_branch_price_is_explicitly_monthly_not_universal(self):
+        result = monthly_price("what is price in thamel?", "en", "Thamel", self.docs)
+        self.assertIn("Monthly membership", result["reply"])
+        self.assertIn("Jhamsikhel", result["reply"])
+        self.assertIn("8,500 + 500 = 9,000", result["reply"])
+        for message in ("day pass price in thamel?", "annual price in thamel?"):
+            self.assertIsNone(monthly_price(message, "en", "Thamel", self.docs))
 
 
 if __name__ == "__main__":

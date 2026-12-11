@@ -41,6 +41,21 @@ class HarnessIntegrationTests(unittest.TestCase):
             self.assertIn("reused_from", copied[0])
             self.assertEqual(copied[0]["steps"], read_jsonl(previous / "baseline.jsonl")[0]["steps"])
 
+    def test_baseline_only_resume_ignores_unused_solution_change_but_not_provider(self):
+        with tempfile.TemporaryDirectory() as temporary, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            argv = ["--mock", "--engine", "baseline", "--ids", "c001", "--out", temporary]
+            self.assertEqual(main(argv), 0)
+            path = Path(temporary) / "manifest.json"
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            manifest["configuration"]["files"]["pulse/engine.py"] = "unused-earlier-solution"
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            self.assertEqual(main(argv + ["--resume"]), 0)
+            self.assertTrue((Path(temporary) / "baseline_resume_provenance.jsonl").exists())
+            manifest["configuration"]["files"]["pulse/provider.py"] = "different-provider-code"
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                main(argv + ["--resume"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -38,7 +38,9 @@ def estimate(rows: list[dict], pricing: dict) -> dict:
 
 
 def write_estimate(directory: Path) -> dict:
-    pricing = json.loads((ROOT / "eval" / "pricing.json").read_text(encoding="utf-8"))
+    model = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))["configuration"]["model"]
+    card = "pricing_20b.json" if model == "openai/gpt-oss-20b" else "pricing.json"
+    pricing = json.loads((ROOT / "eval" / card).read_text(encoding="utf-8"))
     result = {"kind": "hypothetical_paid_tier_estimate_not_actual_bill", "pricing": pricing, "engines": {}}
     for name in ("baseline", "solution"):
         rows = list({r["id"]: r for r in read_jsonl(directory / (name + ".jsonl"))}.values())

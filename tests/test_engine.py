@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from pulse.engine import Engine, compact, unsupported_amount, wrong_romanized_language, LANGUAGE_ERROR
 from pulse.retrieval import Retriever
@@ -20,6 +21,12 @@ class FakeClient:
 
 
 class EngineTests(unittest.TestCase):
+    def setUp(self):
+        # Exercise the general model validator even when a FAQ has a local route.
+        route = patch("pulse.engine.policy_reply", return_value=None)
+        route.start()
+        self.addCleanup(route.stop)
+
     def test_romanized_prompt_and_branch_spellings_override_english_history(self):
         client = FakeClient(json.dumps({"status": "answered", "reply": "Ho, eSewa bata tirna milchha.",
             "evidence": [{"doc_id": "13-payment-methods.md"}]}))

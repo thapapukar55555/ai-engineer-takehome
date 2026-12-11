@@ -9,7 +9,7 @@ Run from the repository root. The supplied baseline, dataset and KB are preserve
 Keep your existing `GROQ_API_KEY` in `.env` (never commit or paste it).
 
 ```powershell
-python -X utf8 webui.py --provider groq
+python -X utf8 webui.py --provider groq --model openai/gpt-oss-20b
 ```
 
 If the 120B model's free quota is exhausted, select the supported 20B model
@@ -71,11 +71,11 @@ One command runs/resumes the final comparison and writes cost estimates:
 python -X utf8 run_groq.py --retry-errors
 ```
 
-It starts/resumes a fresh `results/groq_language/` for the language revision,
-reusing the complete recorded baseline from
-`results/groq_full/` after verifying provider, model, data and baseline adapter.
+It runs/resumes the 20B baseline in `results/groq_20b_baseline/`, then the solution
+comparison in `results/groq_20b/`. Baseline provider/model/data and adapter identity
+are verified before reuse. Both engines use `openai/gpt-oss-20b`.
 This saves new baseline inference; original requests, failures and usage remain
-in accounting. The fixed model is `openai/gpt-oss-120b` for both engines. There is
+in accounting. The fixed model is `openai/gpt-oss-20b` for this run. There is
 no automatic model/provider fallback. Keep using your free-plan account; the
 program does not purchase credits or enable billing.
 
@@ -102,8 +102,8 @@ recorded price card, not the actual free-account bill.
 
 ## Results and review
 
-- `results/groq_language/`: destination for a full evaluation of current language
-  rules; not yet run. `--out` can choose another fresh directory.
+- `results/groq_20b/`: current 20B comparison, 49/60 pairs complete.
+- `results/groq_20b_baseline/`: complete new 20B baseline; earlier failed attempts retained.
 - `results/groq_final/`: preserved earlier document-ID revision, incomplete due to
   free quota. It predates the language fix; current source must not be mixed into it.
 - `results/groq_full/`: preserved first complete 60-message comparison.

@@ -96,4 +96,11 @@ class Retriever:
                 seen.add(prefix)
             if len(selected) == top_k:
                 break
+        # Refund answers refer to a separate transfer policy. Keep that dependency
+        # intact rather than letting a high keyword score drop its conditions.
+        refund = next((d for d in selected if d.id == "16-cancellation-refund.md"), None)
+        if refund and "see the transfer policy" in refund.text and query_tokens & {"refund", "cancel", "transfer"}:
+            transfer = by_prefix.get("18")
+            if transfer and transfer.id not in {d.id for d in selected}:
+                selected.append(transfer)
         return selected

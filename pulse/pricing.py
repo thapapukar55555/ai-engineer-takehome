@@ -14,13 +14,21 @@ from .retrieval import Document, tokens
 def monthly_price(message: str, mode: str, branch: str | None, documents: list[Document]) -> dict | None:
     query = set(tokens(message))
     raw_words = set(words(message))
+    # For an unspecified period, explicitly label the returned rates monthly.
+    # Never infer a month from day-pass, annual, numeric or opening-time requests.
+    if ("monthly" not in query and branch and raw_words & {"price", "prices", "pricing", "cost", "fee", "fees"}
+            and not re.search(r"\d", ascii_digits(message))
+            and not raw_words & {"annual", "year", "yearly", "years", "months", "day", "days", "pass", "week", "weekly"}
+            and not query & {"hours", "trial", "class", "personal", "payment"}):
+        query.add("monthly")
     if "monthly" not in query or not ("price" in query or {"how", "much"} <= raw_words):
         return None
-    if raw_words & {"and", "or", "including", "include", "includes", "र", "वा", "ra"}:
-        return None
-    if query & {"discount", "refund", "cancel", "freeze", "sauna", "class", "personal", "transfer", "payment", "corporate"}:
-        return None
     selected = query & {"premium", "plus", "basic"}
+    class_query = "class" in query and len(selected) == 1 and not query & {"yoga", "spin", "booking", "hours"}
+    if raw_words & {"or", "वा"} or (raw_words & {"and", "including", "include", "includes", "र", "ra"} and not class_query):
+        return None
+    if query & {"discount", "refund", "cancel", "freeze", "sauna", "personal", "transfer", "payment", "corporate"} or ("class" in query and not class_query):
+        return None
     if len(selected) > 1:
         return None
     plan = selected.pop().title() if selected else None
@@ -31,14 +39,18 @@ def monthly_price(message: str, mode: str, branch: str | None, documents: list[D
     if "Prices are the same at all three branches" not in doc.text or "Basic and Plus have no branch" not in doc.text:
         return None
     table = {}
+    benefits = {}
     for line in doc.text.splitlines():
         if line.startswith("|"):
             cells = [c.strip() for c in line.strip("|").split("|")]
             if len(cells) == 6 and cells[0] in {"Basic", "Plus", "Premium"}:
                 table[cells[0]] = int(cells[2].replace(",", "")) if re.fullmatch(r"[0-9,]+", cells[2]) else None
+                benefits[cells[0]] = cells[1]
     fee = re.search(r"\| Registration fee\s*\|\s*([0-9,]+)\s*\| One time, per member\. Waived on 12-month plans\.", doc.text)
     surcharge = re.search(r"Premium membership at \*\*([^*]+)\*\* costs an extra \*\*NPR ([0-9,]+) per month\*\*", doc.text)
     if any(not table.get(p) for p in ("Basic", "Plus", "Premium")) or not fee or not surcharge:
+        return None
+    if class_query and not (re.search(r"unlimited (?:group )?classes", benefits[plan], re.I) or "No group classes" in benefits[plan]):
         return None
     if plan is None:
         amounts = ", ".join(f"{p} NPR {table[p]:,}" for p in ("Basic", "Plus", "Premium"))
@@ -75,5 +87,13 @@ def monthly_price(message: str, mode: str, branch: str | None, documents: list[D
         text = f"{plan} at {place}: NPR {base:,}"
         text += f" + NPR {extra:,} branch surcharge = NPR {base + extra:,} per month." if extra else " per month."
         text += f" A one-time registration fee of NPR {registration:,} applies to monthly plans."
+    if class_query:
+        included = bool(re.search(r"unlimited (?:group )?classes", benefits[plan], re.I))
+        if mode == "ne_deva":
+            text += " असीमित समूह कक्षाहरू समावेश छन्।" if included else " समूह कक्षाहरू समावेश छैनन्।"
+        elif mode == "ne_latin":
+            text += " Unlimited group class haru samabesh chhan." if included else " Group class haru samabesh chhainan."
+        else:
+            text += " Unlimited group classes are included." if included else " Group classes are not included."
     return {"status": "answered", "reply": text, "evidence": [{"doc_id": doc.id, "quote": doc.text}],
             "route": "monthly_price", "validation_error": None, "rejected_response": None}

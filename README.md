@@ -1,5 +1,9 @@
 # AI Engineer — take-home exercise
 
+**Current status:** working code and UI; 20B evaluation **49/60 pairs complete**.
+The baseline is complete, but the latest full comparison and quality scoring are
+unfinished. This is an explicitly partial submission checkpoint.
+
 **Solution:** Start with [NOTES.md](NOTES.md) for decisions/results and
 [SOLUTION.md](SOLUTION.md) for setup and commands. The original exercise follows.
 The recorded first comparison is in `results/groq_full/`; the document-ID revision

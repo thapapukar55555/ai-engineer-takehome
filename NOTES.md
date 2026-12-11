@@ -1,12 +1,14 @@
 # Implementation notes
 
-All 60 original baseline/replacement pairs are preserved in `results/groq_full/`.
-The three observed refusal cases and two factual errors were fixed and verified
-in the complete intermediate run, `results/groq_reviewed/`. A final simplification
-of evidence selection is in current source; its fresh run, `results/groq_final/`,
-is incomplete because Groq's daily token allowance was reached. Do not attribute
-intermediate measurements to that revision. A subsequent language fix has only
-targeted 20B checks; its full evaluation needs a fresh run. No zero-error claim is made.
+Current push checkpoint: the free 20B baseline is complete (60/60), but only
+49/60 baseline/solution pairs are complete in `results/groq_20b/`. The run was
+stopped at the user's request to prepare a stable push. Groq's daily token quota
+is the remaining inference constraint. Resume with `python run_groq.py --retry-errors`.
+Quality scoring is unfinished: the saved baseline source audit is a draft, not a
+completed 120-output review. Do not claim full evaluation or zero-error quality.
+
+Older complete 120B runs remain in `results/groq_full/` and `results/groq_reviewed/`.
+Their historical measurements below do not describe the current 20B revision.
 
 ## Decisions and evidence
 

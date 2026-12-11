@@ -1,0 +1,113 @@
+{
+  "kind": "hypothetical_paid_tier_estimate_not_actual_bill",
+  "pricing": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "verified_date": "2026-12-11",
+    "source": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+    "input_usd_per_million": 0.17,
+    "cached_input_usd_per_million": 0.09,
+    "output_usd_per_million": 0.36,
+    "note": "Hypothetical standard paid-tier token prices, not the free account's bill. Actual cache hits and provider billing are not exposed; report known subtotals and a range."
+  },
+  "engines": {
+    "baseline": {
+      "messages": 60,
+      "total": {
+        "requests": 259,
+        "unknown_usage_requests": 1,
+        "known_input_tokens": 103528,
+        "known_output_tokens": 28267,
+        "known_subtotal_usd_all_input_cached": 0.01949364,
+        "known_subtotal_usd_no_input_cached": 0.02777588,
+        "total_usd_all_input_cached": null,
+        "total_usd_no_input_cached": null,
+        "no_cache_usd_per_message": null
+      },
+      "by_step": {
+        "extraction": {
+          "requests": 61,
+          "unknown_usage_requests": 0,
+          "known_input_tokens": 9403,
+          "known_output_tokens": 2718,
+          "known_subtotal_usd_all_input_cached": 0.00182475,
+          "known_subtotal_usd_no_input_cached": 0.0025769900000000004,
+          "total_usd_all_input_cached": 0.00182475,
+          "total_usd_no_input_cached": 0.0025769900000000004,
+          "no_cache_usd_per_message": 4.294983333333334e-05
+        },
+        "generation": {
+          "requests": 61,
+          "unknown_usage_requests": 0,
+          "known_input_tokens": 67748,
+          "known_output_tokens": 10925,
+          "known_subtotal_usd_all_input_cached": 0.01003032,
+          "known_subtotal_usd_no_input_cached": 0.015450160000000001,
+          "total_usd_all_input_cached": 0.01003032,
+          "total_usd_no_input_cached": 0.015450160000000001,
+          "no_cache_usd_per_message": 0.0002575026666666667
+        },
+        "language": {
+          "requests": 61,
+          "unknown_usage_requests": 0,
+          "known_input_tokens": 6661,
+          "known_output_tokens": 1777,
+          "known_subtotal_usd_all_input_cached": 0.0012392100000000001,
+          "known_subtotal_usd_no_input_cached": 0.0017720900000000003,
+          "total_usd_all_input_cached": 0.0012392100000000001,
+          "total_usd_no_input_cached": 0.0017720900000000003,
+          "no_cache_usd_per_message": 2.9534833333333337e-05
+        },
+        "shorten": {
+          "requests": 35,
+          "unknown_usage_requests": 1,
+          "known_input_tokens": 10040,
+          "known_output_tokens": 4214,
+          "known_subtotal_usd_all_input_cached": 0.00242064,
+          "known_subtotal_usd_no_input_cached": 0.00322384,
+          "total_usd_all_input_cached": null,
+          "total_usd_no_input_cached": null,
+          "no_cache_usd_per_message": null
+        },
+        "translate": {
+          "requests": 41,
+          "unknown_usage_requests": 0,
+          "known_input_tokens": 9676,
+          "known_output_tokens": 8633,
+          "known_subtotal_usd_all_input_cached": 0.00397872,
+          "known_subtotal_usd_no_input_cached": 0.004752800000000001,
+          "total_usd_all_input_cached": 0.00397872,
+          "total_usd_no_input_cached": 0.004752800000000001,
+          "no_cache_usd_per_message": 7.921333333333335e-05
+        }
+      }
+    },
+    "solution": {
+      "messages": 50,
+      "total": {
+        "requests": 25,
+        "unknown_usage_requests": 7,
+        "known_input_tokens": 34470,
+        "known_output_tokens": 1761,
+        "known_subtotal_usd_all_input_cached": 0.00373626,
+        "known_subtotal_usd_no_input_cached": 0.006493860000000001,
+        "total_usd_all_input_cached": null,
+        "total_usd_no_input_cached": null,
+        "no_cache_usd_per_message": null
+      },
+      "by_step": {
+        "reply": {
+          "requests": 25,
+          "unknown_usage_requests": 7,
+          "known_input_tokens": 34470,
+          "known_output_tokens": 1761,
+          "known_subtotal_usd_all_input_cached": 0.00373626,
+          "known_subtotal_usd_no_input_cached": 0.006493860000000001,
+          "total_usd_all_input_cached": null,
+          "total_usd_no_input_cached": null,
+          "no_cache_usd_per_message": null
+        }
+      }
+    }
+  }
+}

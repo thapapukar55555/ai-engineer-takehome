@@ -12,6 +12,7 @@ from .provider import Client
 from .retrieval import Retriever, tokens
 from .pricing import monthly_price
 from .hours import opening_hours
+from .policies import policy_reply
 
 SCHEMA = {
     "type": "json_schema",
@@ -198,7 +199,9 @@ class Engine:
             query += " " + " ".join(m["text"] for m in recent if m["role"] == "customer")
         context = self.retriever.retrieve(query)
         prepared = time.perf_counter()
-        price = opening_hours(message, mode, fields["preferred_branch"], context) or monthly_price(message, mode, fields["preferred_branch"], context)
+        price = (opening_hours(message, mode, fields["preferred_branch"], context)
+                 or monthly_price(message, mode, fields["preferred_branch"], context)
+                 or policy_reply(message, mode, fields, context))
         if price:
             return {**price, "lead_fields": fields, "language_mode": mode,
                     "retrieved": [d.id for d in context],
@@ -250,6 +253,8 @@ class Engine:
                 raise ValueError("currency amount absent from cited evidence or checked arithmetic")
             if result["status"] == "answered" and mode == "ne_latin" and wrong_romanized_language(result["reply"]):
                 raise ValueError(LANGUAGE_ERROR)
+            if result["status"] == "acknowledged" and re.search(r"\?|\b(?:fix|activate|refund|cancel|book)\b", message, re.I):
+                raise ValueError("action/question cannot be handled by a generic acknowledgment")
         except (ValueError, TypeError, KeyError) as exc:
             validation_error = str(exc) if isinstance(exc, ValueError) and not isinstance(exc, json.JSONDecodeError) else "invalid JSON/structure"
             rejected_response = raw
