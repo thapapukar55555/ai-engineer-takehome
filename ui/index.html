@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pulse — Ask your gym</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Pulse home"><span class="brand-mark" aria-hidden="true">p.</span><span>PULSE<span class="brand-sub">FITNESS NEPAL</span></span></a>
+    <div class="sidebar-main"><span class="eyebrow">A LITTLE LESS GUESSWORK.</span><h2>Your next move<br>starts here.</h2><p>Memberships, classes, and the details in between.</p>
+      <div class="branch-list"><span>OUR THREE BRANCHES</span><p>Thamel</p><p>Baluwatar</p><p>Jhamsikhel</p></div>
+    </div>
+    <div class="sidebar-bottom"><span class="languages">English &nbsp; नेपाली &nbsp; Romanized</span><p>Fictional business · assessment demo</p></div>
+  </aside>
+  <main>
+    <header><div><span class="header-title">The front desk</span><span class="header-sub">A little help before you show up.</span></div><button id="clear" class="quiet" type="button">New conversation</button></header>
+    <div class="chat-scroll" id="scroll">
+      <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+        <span class="welcome-mark" aria-hidden="true">p.</span><span class="eyebrow">MAKE YOURSELF AT HOME</span>
+        <h1 id="welcome-title">Good questions.<br><span>Clear answers.</span></h1><p>Ask about Pulse Fitness. We’ll check the knowledge base<br class="desktop-break"> and tell you when we don’t have the answer.</p>
+        <div class="suggestions">
+          <button type="button" data-question="What is the monthly price of Premium at Jhamsikhel?"><span class="suggestion-category">MEMBERSHIPS</span><strong>Find your fit</strong><span>Premium pricing at Jhamsikhel</span></button>
+          <button type="button" data-question="How do I book a free trial?"><span class="suggestion-category">FIRST VISIT</span><strong>Try it out</strong><span>How to book a free trial</span></button>
+          <button type="button" data-question="सौना कुन शाखामा छ?"><span class="suggestion-category">नेपालीमा सोध्नुहोस्</span><strong>सुविधाबारे बुझ्नुहोस्</strong><span>सौना कुन शाखामा छ?</span></button>
+          <button type="button" data-question="esewa bata tirna milcha?"><span class="suggestion-category">PAYMENTS</span><strong>Keep it simple</strong><span>eSewa bata tirna milcha?</span></button>
+        </div>
+      </section>
+      <section id="messages" class="messages" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></section>
+    </div>
+    <div class="composer-wrap"><div id="notice" class="notice" role="status">Connecting to your local engine…</div>
+      <form id="chat-form" class="composer"><label class="sr-only" for="question">Your message</label><textarea id="question" rows="1" maxlength="2000" placeholder="Ask a question, in your own words…" required disabled></textarea><button id="send" type="submit" disabled>Send message</button></form>
+      <div class="composer-footer"><span>Enter to send · Shift + Enter for a new line</span><span id="mode">LOCAL SESSION</span></div>
+      <p class="privacy" id="privacy">This tab keeps recent conversation in memory. No transcript is saved by this app.</p>
+    </div>
+  </main>
+</body>
+</html>
