@@ -12,100 +12,100 @@
   },
   "engines": {
     "baseline": {
-      "messages": 53,
+      "messages": 60,
       "total": {
-        "requests": 239,
+        "requests": 278,
         "unknown_usage_requests": 4,
-        "known_input_tokens": 95745,
-        "known_output_tokens": 32038,
-        "known_subtotal_usd_all_input_cached": 0.039023630000000004,
-        "known_subtotal_usd_no_input_cached": 0.05434283,
+        "known_input_tokens": 112340,
+        "known_output_tokens": 38362,
+        "known_subtotal_usd_all_input_cached": 0.046334820000000006,
+        "known_subtotal_usd_no_input_cached": 0.06430922,
         "total_usd_all_input_cached": null,
         "total_usd_no_input_cached": null,
         "no_cache_usd_per_message": null
       },
       "by_step": {
         "extraction": {
-          "requests": 56,
+          "requests": 64,
           "unknown_usage_requests": 2,
-          "known_input_tokens": 8280,
-          "known_output_tokens": 3396,
-          "known_subtotal_usd_all_input_cached": 0.00381876,
-          "known_subtotal_usd_no_input_cached": 0.005143559999999999,
+          "known_input_tokens": 9562,
+          "known_output_tokens": 3818,
+          "known_subtotal_usd_all_input_cached": 0.004336319999999999,
+          "known_subtotal_usd_no_input_cached": 0.00586624,
           "total_usd_all_input_cached": null,
           "total_usd_no_input_cached": null,
           "no_cache_usd_per_message": null
         },
         "generation": {
-          "requests": 54,
+          "requests": 62,
           "unknown_usage_requests": 1,
-          "known_input_tokens": 58434,
-          "known_output_tokens": 12432,
-          "known_subtotal_usd_all_input_cached": 0.0187605,
-          "known_subtotal_usd_no_input_cached": 0.028109940000000003,
+          "known_input_tokens": 67668,
+          "known_output_tokens": 14588,
+          "known_subtotal_usd_all_input_cached": 0.02186104,
+          "known_subtotal_usd_no_input_cached": 0.03268792,
           "total_usd_all_input_cached": null,
           "total_usd_no_input_cached": null,
           "no_cache_usd_per_message": null
         },
         "language": {
-          "requests": 53,
+          "requests": 61,
           "unknown_usage_requests": 0,
-          "known_input_tokens": 5735,
-          "known_output_tokens": 2067,
-          "known_subtotal_usd_all_input_cached": 0.00244252,
-          "known_subtotal_usd_no_input_cached": 0.00336012,
-          "total_usd_all_input_cached": 0.00244252,
-          "total_usd_no_input_cached": 0.00336012,
-          "no_cache_usd_per_message": 6.339849056603773e-05
+          "known_input_tokens": 6665,
+          "known_output_tokens": 2437,
+          "known_subtotal_usd_all_input_cached": 0.0028633200000000004,
+          "known_subtotal_usd_no_input_cached": 0.00392972,
+          "total_usd_all_input_cached": 0.0028633200000000004,
+          "total_usd_no_input_cached": 0.00392972,
+          "no_cache_usd_per_message": 6.549533333333334e-05
         },
         "shorten": {
-          "requests": 43,
+          "requests": 50,
           "unknown_usage_requests": 1,
-          "known_input_tokens": 13504,
-          "known_output_tokens": 5679,
-          "known_subtotal_usd_all_input_cached": 0.006327770000000001,
-          "known_subtotal_usd_no_input_cached": 0.00848841,
+          "known_input_tokens": 16066,
+          "known_output_tokens": 6767,
+          "known_subtotal_usd_all_input_cached": 0.00753579,
+          "known_subtotal_usd_no_input_cached": 0.01010635,
           "total_usd_all_input_cached": null,
           "total_usd_no_input_cached": null,
           "no_cache_usd_per_message": null
         },
         "translate": {
-          "requests": 33,
+          "requests": 41,
           "unknown_usage_requests": 0,
-          "known_input_tokens": 9792,
-          "known_output_tokens": 8464,
-          "known_subtotal_usd_all_input_cached": 0.00767408,
-          "known_subtotal_usd_no_input_cached": 0.009240799999999999,
-          "total_usd_all_input_cached": 0.00767408,
-          "total_usd_no_input_cached": 0.009240799999999999,
-          "no_cache_usd_per_message": 0.00017435471698113206
+          "known_input_tokens": 12379,
+          "known_output_tokens": 10752,
+          "known_subtotal_usd_all_input_cached": 0.00973835,
+          "known_subtotal_usd_no_input_cached": 0.01171899,
+          "total_usd_all_input_cached": 0.00973835,
+          "total_usd_no_input_cached": 0.01171899,
+          "no_cache_usd_per_message": 0.0001953165
         }
       }
     },
     "solution": {
-      "messages": 52,
+      "messages": 60,
       "total": {
-        "requests": 46,
+        "requests": 53,
         "unknown_usage_requests": 0,
-        "known_input_tokens": 77162,
-        "known_output_tokens": 8329,
-        "known_subtotal_usd_all_input_cached": 0.01903113,
-        "known_subtotal_usd_no_input_cached": 0.031377050000000004,
-        "total_usd_all_input_cached": 0.01903113,
-        "total_usd_no_input_cached": 0.031377050000000004,
-        "no_cache_usd_per_message": 0.0006034048076923078
+        "known_input_tokens": 89624,
+        "known_output_tokens": 9655,
+        "known_subtotal_usd_all_input_cached": 0.02209113,
+        "known_subtotal_usd_no_input_cached": 0.03643097,
+        "total_usd_all_input_cached": 0.02209113,
+        "total_usd_no_input_cached": 0.03643097,
+        "no_cache_usd_per_message": 0.0006071828333333334
       },
       "by_step": {
         "reply": {
-          "requests": 46,
+          "requests": 53,
           "unknown_usage_requests": 0,
-          "known_input_tokens": 77162,
-          "known_output_tokens": 8329,
-          "known_subtotal_usd_all_input_cached": 0.01903113,
-          "known_subtotal_usd_no_input_cached": 0.031377050000000004,
-          "total_usd_all_input_cached": 0.01903113,
-          "total_usd_no_input_cached": 0.031377050000000004,
-          "no_cache_usd_per_message": 0.0006034048076923078
+          "known_input_tokens": 89624,
+          "known_output_tokens": 9655,
+          "known_subtotal_usd_all_input_cached": 0.02209113,
+          "known_subtotal_usd_no_input_cached": 0.03643097,
+          "total_usd_all_input_cached": 0.02209113,
+          "total_usd_no_input_cached": 0.03643097,
+          "no_cache_usd_per_message": 0.0006071828333333334
         }
       }
     }

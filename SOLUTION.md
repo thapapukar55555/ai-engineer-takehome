@@ -7,7 +7,9 @@ candidate is `openai/gpt-oss-120b`, which supports strict JSON schema. Both engi
 use the same model in a NEW run; no OpenRouter outputs are mixed into Groq results.
 The exact proposed prompts are in `results/groq_payload_preview.jsonl`, described
 in [GROQ_DATA_PREVIEW.md](GROQ_DATA_PREVIEW.md). The user explicitly approved that
-data transfer on December 10, 2026; the pilot succeeded and the full run is started.
+data transfer on December 10, 2026. All 60 paired outputs completed on December 11.
+The continuation schedule was removed. `python run_groq.py --report-only`
+regenerates the recorded reports without inference requests.
 
 Local commands that do not send assignment data to a provider:
 

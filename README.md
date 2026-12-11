@@ -2,8 +2,9 @@
 
 **Solution:** Start with [NOTES.md](NOTES.md) for decisions/results and
 [SOLUTION.md](SOLUTION.md) for setup and commands. The original exercise follows.
-The code and local tests are ready; the live results are a small pilot, not a full
-60-message quality evaluation. Groundedness/refusal judgments remain unscored.
+All 60 baseline/replacement message pairs are recorded in `results/groq_full/`.
+Independent groundedness/refusal review remains unscored; generation completion
+is not a claim that every answer is correct.
 
 ```powershell
 python evaluate.py --provider groq --mock --out results/local_groq_final --resume
