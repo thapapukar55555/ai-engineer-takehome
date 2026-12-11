@@ -33,6 +33,28 @@ class HoursTests(unittest.TestCase):
         result = opening_hours("Thamel open Sunday?", "en", "Thamel", docs)
         self.assertIn("08:15 - 18:45", result["reply"])
 
+    def test_general_hours_and_order_id_use_source_without_model(self):
+        engine = Engine(ROOT, NoRequests())
+        for message in ("What are your opening hours at Thamel?", "My order ID is 9841234567. What are your opening hours?"):
+            result = engine.handle(message, [])
+            self.assertEqual(result["status"], "answered")
+            self.assertEqual(result["route"], "opening_hours")
+            self.assertIn("05:00 - 21:30", result["reply"])
+            self.assertIn("45 minutes", result["reply"])
+            self.assertIsNone(result["lead_fields"]["phone"])
+        self.assertIn("Baluwatar", result["reply"])
+        self.assertIn("Sunday: closed", result["reply"])
+
+    def test_general_schedule_is_parsed_and_localized(self):
+        docs = [Document(d.id, d.text.replace("Sunday: 07:00 - 19:00", "Sunday: 08:15 - 18:45")) for d in self.docs]
+        for mode in ("en", "ne_latin", "ne_deva"):
+            result = opening_hours("Thamel opening hours?", mode, "Thamel", docs)
+            self.assertIn("08:15 - 18:45", result["reply"])
+            self.assertNotIn("07:00 - 19:00", result["reply"])
+        self.assertIn("आइतबार", result["reply"])
+        broken = [Document(d.id, d.text.replace("Sunday: 07:00 - 19:00", "Sunday: ask desk")) for d in self.docs]
+        self.assertIsNone(opening_hours("Thamel opening hours?", "en", "Thamel", broken))
+
     def test_ambiguous_holiday_does_not_invent_a_date(self):
         result = Engine(ROOT, NoRequests()).handle("Dashain ma gym khulcha? पहिलो दिन बन्द हुन्छ भनेको सुनेको थिएँ", [])
         self.assertEqual(result["status"], "refused")

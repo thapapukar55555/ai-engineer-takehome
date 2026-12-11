@@ -30,8 +30,6 @@ def opening_hours(message, mode, branch, documents):
         return {"status": "refused", "reply": text or "The holiday wording is ambiguous. Please contact support@pulsefitness.com.np.",
                 "evidence": [{"doc_id": doc.id, "quote": doc.text}], "route": "holiday_clarification",
                 "validation_error": None, "rejected_response": None}
-    if not branch or branch not in BRANCHES:
-        return None
     days = query & {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
     if len(days) > 1:
         return None
@@ -39,10 +37,12 @@ def opening_hours(message, mode, branch, documents):
     weekday = bool({"weekdays", "weekday"} & set(words(message)))
     if weekday and day:
         return None
-    if not day and not weekday:
-        return None
     # Only a short schedule query; other policies still need the general engine.
     if query & {"monthly", "membership", "parking", "booking", "discount", "health", "age"} or set(words(message)) & {"price", "cost", "charge"}:
+        return None
+    if not day and not weekday:
+        return regular_schedule(doc, mode, branch)
+    if not branch or branch not in BRANCHES:
         return None
     section = re.search(rf"^## {re.escape(branch)}\n(.*?)(?=\n## |\nLast entry|\Z)", doc.text, re.M | re.S)
     if not section:
@@ -69,5 +69,46 @@ def opening_hours(message, mode, branch, documents):
         text = f"{branch} branch {label} banda hunchha." if chosen == "closed" else f"{branch} branch {label} {chosen} samma khulchha."
     else:
         text = f"{branch} is closed on {label}." if chosen == "closed" else f"{branch} opens {chosen} on {label}."
+    return {"status": "answered", "reply": text, "evidence": [{"doc_id": doc.id, "quote": doc.text}],
+            "route": "opening_hours", "validation_error": None, "rejected_response": None}
+
+
+def regular_schedule(doc, mode, branch):
+    """Render a complete regular schedule; never choose an unstated day."""
+    names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    translated = dict(zip(names, ["सोमबार", "मङ्गलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार", "आइतबार"]))
+    lines = []
+    for place in ([branch] if branch in BRANCHES else BRANCHES):
+        section = re.search(rf"^## {re.escape(place)}\n(.*?)(?=\n## |\nLast entry|\Z)", doc.text, re.M | re.S)
+        if not section:
+            return None
+        rows = re.findall(r"^- ([A-Za-z ]+): (closed|[0-9:]+ - [0-9:]+)$", section[1], re.M)
+        covered, rendered = [], []
+        for label, value in rows:
+            parts = label.split(" to ")
+            if len(parts) > 2 or any(p not in names for p in parts):
+                return None
+            span = names[names.index(parts[0]):names.index(parts[-1]) + 1]
+            if not span:
+                return None
+            covered.extend(span)
+            if mode == "ne_deva":
+                label = "देखि ".join(translated[p] for p in parts)
+                value = "बन्द" if value == "closed" else value
+            elif mode == "ne_latin" and value == "closed":
+                value = "banda"
+            rendered.append(f"{label}: {value}")
+        if covered != names:
+            return None
+        if mode == "ne_deva":
+            place = next(a for a in BRANCHES[place] if any("\u0900" <= c <= "\u097f" for c in a))
+        lines.append(f"{place} — " + "; ".join(rendered) + ".")
+    prefix = {"ne_deva": "नियमित खुल्ने समय:", "ne_latin": "Niyamit khulne samaya:"}.get(mode, "Regular opening hours:")
+    text = prefix + "\n" + "\n".join(lines)
+    last = re.search(r"Last entry is (\d+) minutes before closing at every branch\.", doc.text)
+    if last:
+        minutes = last[1]
+        text += "\n" + {"ne_deva": f"सबै शाखामा अन्तिम प्रवेश बन्द हुनुभन्दा {minutes} मिनेटअघि हुन्छ।",
+                          "ne_latin": f"Sabai branch ma banda hunubhanda {minutes} minute agadi samma antim prabesh milchha."}.get(mode, f"Last entry is {minutes} minutes before closing at every branch.")
     return {"status": "answered", "reply": text, "evidence": [{"doc_id": doc.id, "quote": doc.text}],
             "route": "opening_hours", "validation_error": None, "rejected_response": None}

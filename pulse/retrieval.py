@@ -96,6 +96,12 @@ class Retriever:
                 seen.add(prefix)
             if len(selected) == top_k:
                 break
+        # Generic opening-hours queries otherwise favor short documents that
+        # merely mention hours. Keep the actual schedule in the retrieved set.
+        schedule = by_prefix.get("03")
+        if schedule and "hours" in query_tokens and not query_tokens & {"women", "class", "yoga", "trial", "sauna", "spin", "training"}:
+            if schedule.id not in {d.id for d in selected}:
+                selected = [schedule, *selected][:top_k]
         # Refund answers refer to a separate transfer policy. Keep that dependency
         # intact rather than letting a high keyword score drop its conditions.
         refund = next((d for d in selected if d.id == "16-cancellation-refund.md"), None)

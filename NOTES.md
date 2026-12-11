@@ -3,9 +3,16 @@
 Current push checkpoint: the free 20B baseline is complete (60/60), but only
 49/60 baseline/solution pairs are complete in `results/groq_20b/`. The run was
 stopped at the user's request to prepare a stable push. Groq's daily token quota
-is the remaining inference constraint. Resume with `python run_groq.py --retry-errors`.
+is the remaining inference constraint for that recorded revision.
 Quality scoring is unfinished: the saved baseline source audit is a draft, not a
 completed 120-output review. Do not claim full evaluation or zero-error quality.
+
+Subsequent UI testing found false refusals for generic opening-hours questions.
+The latest code retrieves the schedule explicitly and parses complete regular
+hours locally when no day is specified. Regression tests cover branch hours,
+all-branch hours with an order ID, and changed source times. The saved 49/60 run
+predates this fix; source checks prevent resuming it with changed code. A new
+output directory is required to evaluate the latest revision.
 
 Older complete 120B runs remain in `results/groq_full/` and `results/groq_reviewed/`.
 Their historical measurements below do not describe the current 20B revision.

@@ -48,10 +48,10 @@ are respected. See [UI checks](docs/ui-checks.md) for breakpoints and verificati
 
 ## Evaluation
 
-Run or resume the 20B baseline and solution comparison:
+Run the 20B baseline and solution comparison in a new output directory:
 
 ```powershell
-python -X utf8 run_groq.py --retry-errors
+python -X utf8 run_groq.py --out results/groq_20b_hours --retry-errors
 ```
 
 Regenerate the saved report without model requests:
@@ -74,6 +74,8 @@ run to its source, data and model. Existing successful rows are reused on resume
 
 The current 20B baseline covers all 60 messages. The paired comparison currently
 covers **49/60 messages**; the remaining messages await free provider quota.
+That saved run predates the latest opening-hours fix; it does not measure this
+revision. Source checks prevent combining outputs from different revisions.
 Full answer-quality scoring is not yet complete. These results should not be
 presented as a finished 60-message comparison.
 
